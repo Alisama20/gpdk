@@ -1,0 +1,4657 @@
+{
+  "date": "2026-12-16",
+  "command": [
+    "/home/cdaunt/.pixi/envs/signal_integrity/bin/python",
+    "packages/gpdk-va-models/verification/optical_waves.py",
+    "--openvaf",
+    "/home/cdaunt/code/circulox/build/gpdk-migration/openvaf-source/target/release/openvaf-r",
+    "--vacask",
+    "/home/cdaunt/code/vacask/VACASK/build/simulator/vacask",
+    "--library-dir",
+    "/home/cdaunt/code/vacask/VACASK/.pixi/envs/default/lib",
+    "--output",
+    "build/port-references-413-vacask-final"
+  ],
+  "scope": "VACASK native OP, physical AC and smooth transient; no Circulox runtime",
+  "vacask_sha256": "edd93149d192baa519a91a78413037c5de6f9675bfe43d62bcc5e0916160e986",
+  "runner_sha256": "c3fe19d446e6f8bf3afd673453b6e4a4db7236ac85597c45544494eb17ae3e91",
+  "vacask_version": "This is vacask 0.3.4-100-g29d99ad-dirty.",
+  "artifacts": {
+    "source": "e5bbf4deefae718a234bcf34807a5c3d239de63d7b1d7425d58263a488c8ac23",
+    "waveguide": "9583a2a6ebf17b204a7aa82be8024eab575f74320fa2eed0ed0979f9c2b069f0",
+    "attenuator": "8fdb8d28c5d9aa0a7658f5ae0ab53989a1359b92785337b28e474ecdf11cecf2",
+    "reflector": "d4a88377c9558fd5b8ae65fe2929cebe0e394ee62f75ac7a61a0e3158471585a",
+    "rc_source": "4fd144b3c8043e887f1646ad0ec23ea646bd418050f58e69dad6b5c0864c3690",
+    "matched_source": "cd27d43e99a8a0a55c23b74b63b2041fb6932e4318c66a4e09f0018b5c2aa640",
+    "constant_waveguide": "83f77607a315cf7d6d1aff651f461ca6582d0fedd8f3c8ed222e8deb1b0d0b89",
+    "asymmetric": "51b43b6aa995ee19f5c2e959cc3605ac7096e80ea5d3cad36d3de59bd7dc8c48",
+    "coupler": "50a2c45bf6c569fb2105c77a695ee1fc9bc8c18003ceb643efd088063b24ee9a"
+  },
+  "sources": {
+    "asymmetric.va": "be6558c3ff23980b5fd8e1cb4049f70378db9720ed34b4f50747042bcc123eaf",
+    "matched_source.va": "b1f42d52811fa38ca876960128f66500be8ebbe4e3395fe034128fe28b65e439",
+    "attenuator.va": "2b9d34ce6361367fc8e43d762a77515af203c1a0dc303f0223f61a824bf8403b",
+    "reflector.va": "6792f5e306bb2a819a3cd7adbd370b1b1583c0447c7473cccfb795cdbf7c36aa",
+    "source.va": "25b495a955fff46c9d308be13755864feff705c5404ee9813e14c6e87ac4722e",
+    "coupler.va": "724d7c7527f37209452fc33a6ceaf94590b7bbbfc5d5be0fe3678465aea13431",
+    "waveguide.va": "73ddfcfdee675a7d73b2d5863fb3ff39f1775374d76d75f305de423828d42ed3",
+    "rc_source.va": "0ba21899587d379885e624a52842b4c37a50bfa35dfec8d21c2e5245b47f8e19",
+    "constant_waveguide.va": "9cab0f7fcab5b6762f8a083629d43c2c289d04d2ca2ba864fc38c98b2de0589c",
+    "optical_waves.vams": "6b09f72430b5152b418b5c24db7a39229f7e90118c4479ab7e957cb12b204a3b",
+    "optical_math.vams": "00c822bd81eecacfb5f3ee57b2a3c32d2a86973380ef55875bf440da56eaafe5"
+  },
+  "disciplines_sha256": "ee16af72309aeb7392868aa3d038f8d4f1a3bbca07bd4c5bcd91933d2b688250",
+  "runtime_models": [
+    "source",
+    "waveguide",
+    "attenuator",
+    "reflector",
+    "rc_source",
+    "constant_waveguide",
+    "asymmetric",
+    "coupler"
+  ],
+  "checks": [
+    {
+      "name": "0.25 waveguide OP port 0",
+      "error": 1.476690529607678e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC qr",
+      "error": 9.626212872657465e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC qi",
+      "error": 5.98302641312442e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide transient port 0",
+      "error": 1.482314054089925e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 waveguide transient port 1",
+      "error": 7.923301050383369e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 attenuator OP port 0",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator OP port 1",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC pi",
+      "error": 6.938893903907228e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC qr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC qi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator transient port 0",
+      "error": 2.008910799322473e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 attenuator transient port 1",
+      "error": 1.768257564758124e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 reflected OP port 0",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 reflected OP port 1",
+      "error": 1.1443916996305594e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source OP port 1",
+      "error": 4.090739793373035e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC pr",
+      "error": 2.2247786310271853e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC qr",
+      "error": 9.636735853935602e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC qi",
+      "error": 5.987055915151802e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source transient port 0",
+      "error": 6.200209012874325e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 rc_source transient port 1",
+      "error": 6.18594665174149e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 waveguide OP port 0",
+      "error": 1.476690529607678e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide OP port 1",
+      "error": 4.090566413051983e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC qr",
+      "error": 9.637217986891353e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC qi",
+      "error": 5.982793997565415e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide transient port 0",
+      "error": 1.482314054089925e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 waveguide transient port 1",
+      "error": 7.923301123797265e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 attenuator OP port 0",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator OP port 1",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC pi",
+      "error": 2.0816681711721685e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC qr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC qi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator transient port 0",
+      "error": 2.0164125333951446e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 attenuator transient port 1",
+      "error": 1.7642967796159475e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 reflected OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 reflected OP port 1",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source OP port 1",
+      "error": 4.090393032738734e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC pr",
+      "error": 1.1188630228279524e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC qr",
+      "error": 9.636735853935867e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC qi",
+      "error": 6.020367977786873e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source transient port 0",
+      "error": 6.20020901842544e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 rc_source transient port 1",
+      "error": 6.185946656360653e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 waveguide OP port 0",
+      "error": 1.47676356414518e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC qr",
+      "error": 9.626212872657465e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC qi",
+      "error": 5.989313659017274e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide transient port 0",
+      "error": 1.4770374114975617e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 waveguide transient port 1",
+      "error": 7.745857778366274e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 attenuator OP port 0",
+      "error": 1.0007415106216802e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator OP port 1",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC pi",
+      "error": 3.469446951953614e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC qr",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC qi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator transient port 0",
+      "error": 2.0197844816346754e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 attenuator transient port 1",
+      "error": 1.745442315394255e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 reflected OP port 0",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 reflected OP port 1",
+      "error": 7.850462293418876e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source OP port 0",
+      "error": 1.1443916996305594e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC pr",
+      "error": 1.1188630228279524e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC qr",
+      "error": 9.6256336236901e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC qi",
+      "error": 5.998141811262107e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source transient port 0",
+      "error": 6.20020901842544e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 rc_source transient port 1",
+      "error": 6.185946660521013e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 waveguide OP port 0",
+      "error": 1.479465910994942e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide AC qr",
+      "error": 9.626212872657465e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide AC qi",
+      "error": 5.989313659017274e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 waveguide transient port 0",
+      "error": 1.4823582286980187e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 waveguide transient port 1",
+      "error": 6.981415482484502e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 attenuator OP port 0",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator OP port 1",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator AC pi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator AC qr",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator AC qi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 attenuator transient port 0",
+      "error": 2.0177962247899062e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 attenuator transient port 1",
+      "error": 1.763909238723293e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 reflected OP port 0",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 reflected OP port 1",
+      "error": 7.850462293418876e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source AC pr",
+      "error": 2.2247786310271853e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source AC qr",
+      "error": 9.6256336236901e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source AC qi",
+      "error": 5.998141811262107e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "unequal-0.25-50 rc_source transient port 0",
+      "error": 6.200209012874325e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "unequal-0.25-50 rc_source transient port 1",
+      "error": 6.185946661163337e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "scattering-0-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 p outgoing",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 p U/J",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 p outgoing",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 p U/J",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 q outgoing",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-2 q power",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 q outgoing",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-3 q power",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 p outgoing",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 p U/J",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 p power",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-0-4 q power",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 p outgoing",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 p U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 q incident",
+      "error": 2.948009306981136e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 q outgoing",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 q U/J",
+      "error": 3.1401849173675503e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-0 q power",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 p outgoing",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 p U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 q incident",
+      "error": 2.948009306981136e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 q outgoing",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 q U/J",
+      "error": 3.1401849173675503e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-1 q power",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 q incident",
+      "error": 6.591949208711866e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 q outgoing",
+      "error": 1.249000902703301e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-2 q power",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 q incident",
+      "error": 6.591949208711866e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 q outgoing",
+      "error": 1.249000902703301e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-3 q power",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 p outgoing",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 p U/J",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 p power",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 q outgoing",
+      "error": 9.71445146547012e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 q U/J",
+      "error": 6.753223014464259e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-0-1-4 q power",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-0 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-1 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-2 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-3 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-4 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-5 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-6 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-7 lossless balance",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 p power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 q power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 r power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 s power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-0-8 lossless balance",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 q outgoing",
+      "error": 3.9252311467094367e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 q U/J",
+      "error": 2.775557561562891e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 q power",
+      "error": 1.540743955509788e-33,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 r outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 r U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 r power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 s incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 s outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 s power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-0 lossless balance",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 q outgoing",
+      "error": 3.9252311467094367e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 q U/J",
+      "error": 2.775557561562891e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 q power",
+      "error": 1.540743955509788e-33,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 r outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 r U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 r power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 s incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 s outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 s power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-1 lossless balance",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 p outgoing",
+      "error": 3.925231146709438e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 p U/J",
+      "error": 7.850462293418876e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 p power",
+      "error": 1.540743955509789e-33,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 r outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 r U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 r power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 s incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 s outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 s power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-2 lossless balance",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 p outgoing",
+      "error": 3.925231146709438e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 p U/J",
+      "error": 7.850462293418876e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 p power",
+      "error": 1.540743955509789e-33,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 r outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 r U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 r power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 s incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 s outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 s power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-3 lossless balance",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 q power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-4 lossless balance",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 q power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 s incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 s outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 s U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 s power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-5 lossless balance",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 p outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 p U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 p power",
+      "error": 3.3306690738754696e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 q power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 s incident",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 s outgoing",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 s power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-6 lossless balance",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 p outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 p U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 p power",
+      "error": 3.3306690738754696e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 q power",
+      "error": 1.6653345369377348e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 r outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 r U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 r power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 s incident",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 s outgoing",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 s U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 s power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-7 lossless balance",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 p power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 q power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 r incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 r outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 r U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 r power",
+      "error": 1.1796119636642288e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 s incident",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 s outgoing",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 s U/J",
+      "error": 1.3877787807814457e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 s power",
+      "error": 4.163336342344337e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-1-1-8 lossless balance",
+      "error": 2.983724378680108e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-0 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-1 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-0-2 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-0 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-1 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-2-1-2 lossless balance",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 p outgoing",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 p U/J",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 p power",
+      "error": 4.440892098500624e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-0-4 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-0 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-1 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 p outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 p U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 p power",
+      "error": 1.3322676295501873e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 q outgoing",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 q U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-3-1-4 q power",
+      "error": 2.220446049250313e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 p power",
+      "error": 3.885780586015382e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-0-4 q power",
+      "error": 3.885780586015382e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 q incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-0 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 q incident",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-1 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 p outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 p U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 p power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 p outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 p U/J",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 p power",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 p power",
+      "error": 3.885780586015382e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 q outgoing",
+      "error": 1.5700924586837752e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 q U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-4-1-4 q power",
+      "error": 1.6653345367658262e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 p power",
+      "error": 2.271001210707186e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-0-4 q power",
+      "error": 2.271001210707186e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 p power",
+      "error": 2.271001210707186e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 q outgoing",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 q U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-5-1-4 q power",
+      "error": 1.9933457958306965e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 p outgoing",
+      "error": 1.0007415106216802e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 p U/J",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 p power",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 q outgoing",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 q U/J",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-0-4 q power",
+      "error": 6.591949208711867e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 q outgoing",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 p outgoing",
+      "error": 1.0007415106216802e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 p U/J",
+      "error": 2.0014830212433605e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 p power",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 q outgoing",
+      "error": 1.8619006149354548e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 q U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-6-1-4 q power",
+      "error": 1.491862189340054e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-0 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-1 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 p outgoing",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 p U/J",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 p power",
+      "error": 4.440892098500624e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 q outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 q U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-0-4 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-0 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-1 q power",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-2 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 p outgoing",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 p U/J",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 p power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 q outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 q U/J",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-3 q power",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 p incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 p outgoing",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 p U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 p power",
+      "error": 1.3322676295501873e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 q incident",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 q outgoing",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 q U/J",
+      "error": 4.440892098500626e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "scattering-7-1-4 q power",
+      "error": 2.220446049250313e-17,
+      "limit": 1e-08
+    }
+  ],
+  "compiler_sha256": "61b3fcf2cb6c47f3e672acff2e7f9add5c0b137ef1195f2d75853f524bce1ce0"
+}

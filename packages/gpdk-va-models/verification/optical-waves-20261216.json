@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-16",
+  "scope": "VACASK native OP, physical AC and smooth transient; no Circulox runtime",
+  "vacask_sha256": "6f3ef4b28e5ec57c3fecdcd2d4f362488f8b4cd0c1d75dc1b15a10ee308e617b",
+  "runner_sha256": "59599fa6c91a9dd1f078a5921724a2b51aa41a646a80847202ca4b49f6aa5335",
+  "vacask_version": "This is vacask 0.3.4-105-gb6155a0.",
+  "artifacts": {
+    "source": "e2b33dea435a8a46a002b99b1518acf640361b335461356e202632cd2159eb8e",
+    "waveguide": "dd676924ba61aa8c9624c865b9724cf224a6e63d8821abb31c9567a23bfbf12e",
+    "attenuator": "a864ddd09e29232fab9dc731ab43e274f422d12ad3124d54ad18b184badbd00d",
+    "reflector": "3eef872a1dd84c67f44f0ae69ac03a3710fa96e2a09e5c9da077b67207c39a51",
+    "rc_source": "2ad94a2ba908aaffd592d33648776cc737cf78c310c8eaac1de0dd1353b4d3fd",
+    "matched_source": "a58fc21e2ad3d2e6d5ad7461b40a2b0ec0f3c520b13a7e18d3d3247292351c3c"
+  },
+  "sources": {
+    "matched_source.va": "80f7aea01aed8dcb1a560b2ea10658e9ab1144c3217fc34cc744563ae06b827f",
+    "attenuator.va": "6c9aa0f87fb27397bf0ff6888b8ee5ab212430fdf1d3d7ed23f20123729372fc",
+    "reflector.va": "40eef675c0aa895812d7cf74db07fe324d7e3ff033f211e99d48ca5b17cbc5bc",
+    "source.va": "2b85f33da9b48b3e26f981299b4ef12f16dd6156d0afb0a2a256799aad714df5",
+    "waveguide.va": "0cd647f1eee2a75e8d109251cdb31a8898c17c010d354cd33ca30a924dba18bb",
+    "rc_source.va": "a2390d50435a3d6e915f77688291b2eb525d14ce49e817bdda522c73c9ef10ce",
+    "optical_waves.vams": "3a9b92ec3d1c8304539158f468cc825401c3ec31cf47af51f4073997450b3878",
+    "optical_math.vams": "c6178507ba2c82b315fad42bade835a0e89c19318cc01a413489ff43445dcb8c"
+  },
+  "disciplines_sha256": "957fe11624b9d320d9010e9139074778879c432e2f819a5feb88bf3607e49cbf",
+  "runtime_models": [
+    "source",
+    "waveguide",
+    "attenuator",
+    "reflector",
+    "rc_source"
+  ],
+  "checks": [
+    {
+      "name": "0.25 waveguide OP port 0",
+      "error": 1.476690529607678e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC qr",
+      "error": 9.626212872657465e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide AC qi",
+      "error": 5.98302641312442e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 waveguide transient port 0",
+      "error": 1.482314054089925e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 waveguide transient port 1",
+      "error": 7.923301050383369e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 attenuator OP port 0",
+      "error": 8.326672684688674e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator OP port 1",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC pi",
+      "error": 6.938893903907228e-18,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC qr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator AC qi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 attenuator transient port 0",
+      "error": 2.008910799322473e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 attenuator transient port 1",
+      "error": 1.768257564758124e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 reflected OP port 0",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 reflected OP port 1",
+      "error": 1.1443916996305594e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source OP port 1",
+      "error": 4.090739793373035e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC pr",
+      "error": 2.2247786310271853e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC qr",
+      "error": 9.636735853935602e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source AC qi",
+      "error": 5.987055915151802e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "0.25 rc_source transient port 0",
+      "error": 6.200209012874325e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "0.25 rc_source transient port 1",
+      "error": 6.18594665174149e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 waveguide OP port 0",
+      "error": 1.476690529607678e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide OP port 1",
+      "error": 4.090566413051983e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC pr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC qr",
+      "error": 9.637217986891353e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide AC qi",
+      "error": 5.982793997565415e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 waveguide transient port 0",
+      "error": 1.482314054089925e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 waveguide transient port 1",
+      "error": 7.923301123797265e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 attenuator OP port 0",
+      "error": 2.7755575615628914e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator OP port 1",
+      "error": 5.551115123125783e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC pi",
+      "error": 2.0816681711721685e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC qr",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator AC qi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 attenuator transient port 0",
+      "error": 2.0164125333951446e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 attenuator transient port 1",
+      "error": 1.7642967796159475e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 reflected OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 reflected OP port 1",
+      "error": 6.206335383118183e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source OP port 0",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source OP port 1",
+      "error": 4.090393032738734e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC pr",
+      "error": 1.1188630228279524e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC qr",
+      "error": 9.636735853935867e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source AC qi",
+      "error": 6.020367977786873e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "4.0 rc_source transient port 0",
+      "error": 6.20020901842544e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "4.0 rc_source transient port 1",
+      "error": 6.185946656360653e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 waveguide OP port 0",
+      "error": 1.47676356414518e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC qr",
+      "error": 9.626212872657465e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide AC qi",
+      "error": 5.984102102939688e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 waveguide transient port 0",
+      "error": 1.4770374114975617e-14,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 waveguide transient port 1",
+      "error": 7.745857778366274e-10,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 attenuator OP port 0",
+      "error": 1.0007415106216802e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator OP port 1",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC pr",
+      "error": 2.220446049250313e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC pi",
+      "error": 3.469446951953614e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC qr",
+      "error": 1.1102230246251565e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator AC qi",
+      "error": 1.3877787807814457e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 attenuator transient port 0",
+      "error": 2.0197844816346754e-12,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 attenuator transient port 1",
+      "error": 1.745442315394255e-11,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 reflected OP port 0",
+      "error": 1.2412670766236366e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 reflected OP port 1",
+      "error": 7.850462293418876e-17,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source OP port 0",
+      "error": 1.1443916996305594e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source OP port 1",
+      "error": 4.0903893800310484e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC pr",
+      "error": 1.1188630228279524e-16,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC pi",
+      "error": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC qr",
+      "error": 9.6256336236901e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source AC qi",
+      "error": 5.998141811262107e-14,
+      "limit": 1e-08
+    },
+    {
+      "name": "50.0 rc_source transient port 0",
+      "error": 6.20020901842544e-08,
+      "limit": 2e-06
+    },
+    {
+      "name": "50.0 rc_source transient port 1",
+      "error": 6.185946660521013e-08,
+      "limit": 2e-06
+    }
+  ],
+  "upstream_manifest_sha256": "986e775174dc642bd1a97ad0feec77aa4c07f6dfdc16afc78da6aa8737c8b4cc",
+  "compiler_sha256": "61b3fcf2cb6c47f3e672acff2e7f9add5c0b137ef1195f2d75853f524bce1ce0"
+}

@@ -12,7 +12,7 @@ nature cl_optical_flow;
     access = OpticalFlow;
     abstol = 1e-13;
 endnature
-discipline cl_optical;
+discipline optical;
     potential cl_optical_potential;
     flow cl_optical_flow;
 enddiscipline
@@ -28,7 +28,7 @@ nature cl_wave_residual;
     access = OpticalResidual;
     abstol = 1e-12;
 endnature
-discipline cl_optical_amplitude;
+discipline optical_amplitude;
     potential cl_wave_amplitude;
     flow cl_wave_residual;
 enddiscipline

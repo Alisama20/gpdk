@@ -5,10 +5,11 @@
 
 module cl_terminator(p0_re, p0_im);
     inout p0_re, p0_im;
-    cl_optical p0_re, p0_im;
+    optical p0_re, p0_im;
     (* type="instance" *) parameter real r0=1;
+    (* type="instance" *) parameter real reference_p0=r0 from (0:inf);
     analog begin
-        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/r0;
-        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/r0;
+        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/reference_p0;
+        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/reference_p0;
     end
 endmodule

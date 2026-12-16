@@ -5,16 +5,17 @@
 
 module cl_source(p0_re, p0_im, drive);
     inout p0_re, p0_im, drive;
-    cl_optical p0_re, p0_im;
+    optical p0_re, p0_im;
     electrical drive;
     (* type="instance" *) parameter real r0=1;
+    (* type="instance" *) parameter real reference_p0=r0 from (0:inf);
     (* type="instance" *) parameter real ur=0;
     (* type="instance" *) parameter real ui=0;
     real b0,b1;
     analog begin
         b0=ur+V(drive);
         b1=ui;
-        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/r0-2*b0/sqrt(r0);
-        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/r0-2*b1/sqrt(r0);
+        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/reference_p0-2*b0/sqrt(reference_p0);
+        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/reference_p0-2*b1/sqrt(reference_p0);
     end
 endmodule

@@ -26,6 +26,16 @@ resistor = files("gpdk_va_models") / "electronics" / "resistor.va"
 waveguide = files("gpdk_va_models") / "photonics" / "waveguide.va"
 ```
 
+The reusable [optical wave includes and authoring examples](src-python/gpdk_va_models/photonics/examples/wave_helpers/README.md)
+cover complex S rows, nonlinear outgoing waves, independent matched sources and
+ordinary electrical branches/charge. Shared includes live in `photonics/`; the
+nine examples live in `photonics/examples/wave_helpers/`. They are packaged as
+source examples outside the production binary catalog. The standalone
+[VACASK checker](verification/optical_waves.py) can compile and execute them
+without Circulox, or verify the exact same artifacts used by its acceptance run.
+Adding sources/includes changes the source-closure pin; published artifact wheels
+still require fresh qualification against that closure.
+
 The manifest describes each OSDI 0.5 binary, its descriptor, terminals,
 parameters, target and checksum. A simulator can load these files directly.
 Descriptor names remain stable; the pack identity is
@@ -128,3 +138,24 @@ requires an installed artifact wheel and gives a clear error otherwise.
 Tag release workflows publish companion wheels before the main package and
 support retrying an existing tag. Package publication follows the repository's
 normal version-bump and release process.
+
+## Per-port coordinate references
+
+Photonic catalog sources retain `r0=1` for legacy broadcasting and declare one
+`reference_p0,...` scalar slot per ordered complex optical mode, each defaulting
+to `r0`. Native manifest model bindings export their ordered
+`optical_port_references` list. Logical host APIs may bind a `port_references`
+array to these slots; controls, quadratures and internal incident unknowns do not
+increase its cardinality. Array validation, explicit conflicting-input rejection,
+connection compatibility and retained preparation belong to the host. Raw VA
+parameter defaults provide legacy compatibility without implementing host policy.
+Source changes require rebuilt, freshly qualified artifacts and manifest pins;
+existing published artifact identities and production defaults are unchanged.
+The catalog's `canonical_contract` records the historical scalar-law comparison;
+the additive per-port source contract is declared at the model entry's top level.
+
+Browser pack generation deliberately omits the explicit scalar-slot metadata:
+its existing adapter retains scalar-r0 broadcast and the per-port extension is
+not qualified there. Keep all browser reference slots at their `r0` defaults;
+independently setting them requires separate browser transport and analysis
+qualification. Native compilation or verification does not extend that scope.

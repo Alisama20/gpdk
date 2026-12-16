@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+// Experimental authoring helpers. No runtime or compiler extension is installed.
+`ifndef OPTICAL_WAVES_VAMS
+`define OPTICAL_WAVES_VAMS
+`include "photonic_disciplines.vams"
+
+// N is a physical incident-wave node pair. AR/AI are assignable scalar destinations.
+`define READ_WAVE(AR,AI,N) \
+    AR = OpticalAmplitude(N[0]); \
+    AI = OpticalAmplitude(N[1]);
+
+// Scalar core needs no array syntax. N is one physical incident quadrature.
+`define WAVE_QUAD(P,N,B,R) \
+    OpticalFlow(P) <+ (OpticalAmplitude(N)-(B))/sqrt(R); \
+    OpticalResidual(N) <+ OpticalAmplitude(N)+(B)-OpticalPotential(P)/sqrt(R);
+
+// Flow enters the device. R must be real and positive; BR/BI are outgoing waves.
+`define WAVE_PORT(P,N,BR,BI,R) \
+    `WAVE_QUAD(P[0],N[0],BR,R) \
+    `WAVE_QUAD(P[1],N[1],BI,R)
+
+`define SOURCE_QUAD(P,B,R) \
+    OpticalFlow(P) <+ OpticalPotential(P)/(R)-2*(B)/sqrt(R);
+
+// Matched independent source: absorbs arbitrary incident waves, emits BR+j*BI.
+`define SOURCE(P,BR,BI,R) \
+    `SOURCE_QUAD(P[0],BR,R) \
+    `SOURCE_QUAD(P[1],BI,R)
+
+// One explicit two-input S row. General N-port rows use a sum of scalar products.
+// Function definitions come from optical_math.vams inside each using module.
+`define SROW2(BR,BI,S0R,S0I,A0R,A0I,S1R,S1I,A1R,A1I) \
+    BR = complex_mul_re(S0R,S0I,A0R,A0I)+complex_mul_re(S1R,S1I,A1R,A1I); \
+    BI = complex_mul_im(S0R,S0I,A0R,A0I)+complex_mul_im(S1R,S1I,A1R,A1I);
+`endif

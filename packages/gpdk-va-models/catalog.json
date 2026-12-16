@@ -453,12 +453,16 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "loss_dB": 3.0
+        "loss_dB": 3.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "loss_dB": "dB"
+        "loss_dB": "dB",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "attenuator",
@@ -533,8 +537,19 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "loss_dB": "nonnegative"
-      }
+        "loss_dB": "nonnegative",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "combiner",
@@ -551,12 +566,18 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "coupling": 0.5
+        "coupling": 0.5,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "coupling": "1"
+        "coupling": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm"
       },
       "canonical_contract": {
         "name": "combiner",
@@ -643,8 +664,22 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "coupling": "unit_interval"
-      }
+        "coupling": "unit_interval",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "complex_linear_attenuator",
@@ -660,13 +695,17 @@
       "parameters": {
         "r0": 1.0,
         "amplitude": 0.8,
-        "phase_rad": 0.3
+        "phase_rad": 0.3,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
         "amplitude": "1",
-        "phase_rad": "rad"
+        "phase_rad": "rad",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -681,8 +720,19 @@
       "parameter_domains": {
         "r0": "positive",
         "amplitude": "nonnegative",
-        "phase_rad": "finite"
-      }
+        "phase_rad": "finite",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "coupler",
@@ -701,12 +751,20 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "coupling": 0.5
+        "coupling": 0.5,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0,
+        "reference_p3": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "coupling": "1"
+        "coupling": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm",
+        "reference_p3": "Ohm"
       },
       "canonical_contract": {
         "name": "coupler",
@@ -815,8 +873,25 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "coupling": "unit_interval"
-      }
+        "coupling": "unit_interval",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive",
+        "reference_p3": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2",
+        "reference_p3"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0",
+        "reference_p3": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "edfa",
@@ -831,12 +906,16 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "gain_dB": 3.0
+        "gain_dB": 3.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "gain_dB": "dB"
+        "gain_dB": "dB",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "edfa",
@@ -901,8 +980,19 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "gain_dB": "nonnegative"
-      }
+        "gain_dB": "nonnegative",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "isolator",
@@ -917,12 +1007,16 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "isolation_dB": 20.0
+        "isolation_dB": 20.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "isolation_dB": "dB"
+        "isolation_dB": "dB",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "isolator",
@@ -997,8 +1091,19 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "isolation_dB": "nonnegative"
-      }
+        "isolation_dB": "nonnegative",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "laser",
@@ -1014,7 +1119,8 @@
         "power_dBm": 10.0,
         "wavelength_nm": 1550.0,
         "reference_wavelength_nm": 1550.0,
-        "phase_rad": 0.0
+        "phase_rad": 0.0,
+        "reference_p0": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -1022,7 +1128,8 @@
         "power_dBm": "dBm",
         "wavelength_nm": "nm",
         "reference_wavelength_nm": "nm",
-        "phase_rad": "rad"
+        "phase_rad": "rad",
+        "reference_p0": "Ohm"
       },
       "canonical_contract": {
         "name": "laser",
@@ -1081,8 +1188,16 @@
         "power_dBm": "finite",
         "wavelength_nm": "positive",
         "reference_wavelength_nm": "positive",
-        "phase_rad": "finite"
-      }
+        "phase_rad": "finite",
+        "reference_p0": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "legacy_reflective_splitter",
@@ -1102,7 +1217,10 @@
         "coupling": 0.5,
         "reflectionone": 0.1,
         "reflectiontwo1": 0.1,
-        "reflectiontwo2": 0.1
+        "reflectiontwo2": 0.1,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -1110,7 +1228,10 @@
         "coupling": "1",
         "reflectionone": "1",
         "reflectiontwo1": "1",
-        "reflectiontwo2": "1"
+        "reflectiontwo2": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm"
       },
       "canonical_contract": {
         "name": "legacy_reflective_splitter",
@@ -1223,8 +1344,22 @@
         "coupling": "unit_interval",
         "reflectionone": "finite",
         "reflectiontwo1": "finite",
-        "reflectiontwo2": "finite"
-      }
+        "reflectiontwo2": "finite",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "loopback",
@@ -1241,12 +1376,18 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "coupling": 0.5
+        "coupling": 0.5,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "coupling": "1"
+        "coupling": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm"
       },
       "canonical_contract": {
         "name": "loopback",
@@ -1333,8 +1474,22 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "coupling": "unit_interval"
-      }
+        "coupling": "unit_interval",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "mirror",
@@ -1349,12 +1504,16 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "reflection": 0.0
+        "reflection": 0.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "reflection": "1"
+        "reflection": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "mirror",
@@ -1429,8 +1588,19 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "reflection": "unit_interval"
-      }
+        "reflection": "unit_interval",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "nonlinear_attenuator",
@@ -1446,13 +1616,17 @@
       "parameters": {
         "r0": 1.0,
         "loss_dB": 0.0,
-        "gamma": 1.0
+        "gamma": 1.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
         "loss_dB": "dB",
-        "gamma": "1/W"
+        "gamma": "1/W",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -1465,8 +1639,19 @@
       "parameter_domains": {
         "r0": "positive",
         "loss_dB": "nonnegative",
-        "gamma": "nonnegative"
-      }
+        "gamma": "nonnegative",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "pcw",
@@ -1485,7 +1670,9 @@
         "neff": 2.31,
         "n_group": 20.0,
         "loss_dB_cm": 2.0,
-        "wavelength_nm": 1550.0
+        "wavelength_nm": 1550.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -1494,7 +1681,9 @@
         "neff": "1",
         "n_group": "1",
         "loss_dB_cm": "dB/cm",
-        "wavelength_nm": "nm"
+        "wavelength_nm": "nm",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "pcw",
@@ -1587,8 +1776,19 @@
         "neff": "finite",
         "n_group": "nonnegative",
         "loss_dB_cm": "nonnegative",
-        "wavelength_nm": "positive"
-      }
+        "wavelength_nm": "positive",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "pcw_phase_modulator",
@@ -1611,7 +1811,9 @@
         "wavelength_nm": 1550.0,
         "delta_neff_per_V": 0.0002,
         "delta_loss_per_m_V": 10.0,
-        "reference_n_group": 20.0
+        "reference_n_group": 20.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -1623,7 +1825,9 @@
         "wavelength_nm": "nm",
         "delta_neff_per_V": "1/V",
         "delta_loss_per_m_V": "1/(m*V)",
-        "reference_n_group": "1"
+        "reference_n_group": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "pcw_phase_modulator",
@@ -1728,8 +1932,19 @@
         "wavelength_nm": "positive",
         "delta_neff_per_V": "finite",
         "delta_loss_per_m_V": "finite",
-        "reference_n_group": "positive"
-      }
+        "reference_n_group": "positive",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "phase_modulator",
@@ -1751,7 +1966,9 @@
         "loss_dB_cm": 2.0,
         "wavelength_nm": 1550.0,
         "delta_neff_per_V": 0.0002,
-        "delta_loss_per_m_V": 10.0
+        "delta_loss_per_m_V": 10.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -1762,7 +1979,9 @@
         "loss_dB_cm": "dB/cm",
         "wavelength_nm": "nm",
         "delta_neff_per_V": "1/V",
-        "delta_loss_per_m_V": "1/(m*V)"
+        "delta_loss_per_m_V": "1/(m*V)",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "phase_modulator",
@@ -1865,8 +2084,19 @@
         "loss_dB_cm": "nonnegative",
         "wavelength_nm": "positive",
         "delta_neff_per_V": "finite",
-        "delta_loss_per_m_V": "finite"
-      }
+        "delta_loss_per_m_V": "finite",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "phase_shifter",
@@ -1881,12 +2111,16 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "phase_rad": 1.5707963267948966
+        "phase_rad": 1.5707963267948966,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "phase_rad": "rad"
+        "phase_rad": "rad",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "phase_shifter",
@@ -1961,8 +2195,19 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "phase_rad": "finite"
-      }
+        "phase_rad": "finite",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "photodetector",
@@ -1977,13 +2222,15 @@
       "parameters": {
         "r0": 1.0,
         "responsivity_A_per_W": 1.0,
-        "bandwidth_Hz": 30000000000.0
+        "bandwidth_Hz": 30000000000.0,
+        "reference_p0": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
         "responsivity_A_per_W": "A/W",
-        "bandwidth_Hz": "Hz"
+        "bandwidth_Hz": "Hz",
+        "reference_p0": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -1996,8 +2243,16 @@
       "parameter_domains": {
         "r0": "positive",
         "responsivity_A_per_W": "nonnegative",
-        "bandwidth_Hz": "positive"
-      }
+        "bandwidth_Hz": "positive",
+        "reference_p0": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "source",
@@ -2013,13 +2268,15 @@
       "parameters": {
         "r0": 1.0,
         "ur": 0.0,
-        "ui": 0.0
+        "ui": 0.0,
+        "reference_p0": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
         "ur": "sqrt(W)",
-        "ui": "sqrt(W)"
+        "ui": "sqrt(W)",
+        "reference_p0": "Ohm"
       },
       "canonical_contract": {
         "name": "source",
@@ -2080,8 +2337,16 @@
       "parameter_domains": {
         "r0": "positive",
         "ur": "finite",
-        "ui": "finite"
-      }
+        "ui": "finite",
+        "reference_p0": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "splitter",
@@ -2098,12 +2363,18 @@
       ],
       "parameters": {
         "r0": 1.0,
-        "coupling": 0.5
+        "coupling": 0.5,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
-        "coupling": "1"
+        "coupling": "1",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm"
       },
       "canonical_contract": {
         "name": "splitter",
@@ -2190,8 +2461,22 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "r0": "positive",
-        "coupling": "unit_interval"
-      }
+        "coupling": "unit_interval",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "terminator",
@@ -2203,11 +2488,13 @@
         "p0_im"
       ],
       "parameters": {
-        "r0": 1.0
+        "r0": 1.0,
+        "reference_p0": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
-        "r0": "Ohm"
+        "r0": "Ohm",
+        "reference_p0": "Ohm"
       },
       "canonical_contract": {
         "name": "terminator",
@@ -2258,8 +2545,16 @@
       "reference_parameter_names": {},
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
-        "r0": "positive"
-      }
+        "r0": "positive",
+        "reference_p0": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "tunable_filter",
@@ -2275,13 +2570,17 @@
       "parameters": {
         "r0": 1.0,
         "wavelength_nm": 1551.0,
-        "reference_wavelength_nm": 1550.0
+        "reference_wavelength_nm": 1550.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
         "r0": "Ohm",
         "wavelength_nm": "nm",
-        "reference_wavelength_nm": "nm"
+        "reference_wavelength_nm": "nm",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "tunable_filter",
@@ -2468,8 +2767,19 @@
       "parameter_domains": {
         "r0": "positive",
         "wavelength_nm": "positive",
-        "reference_wavelength_nm": "positive"
-      }
+        "reference_wavelength_nm": "positive",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "waveguide",
@@ -2489,7 +2799,9 @@
         "n_group": 4.34,
         "loss_dB_cm": 2.0,
         "wavelength_nm": 1550.0,
-        "center_wavelength_nm": 1550.0
+        "center_wavelength_nm": 1550.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0
       },
       "parameter_contract": "Declared names, defaults, units and domains below preserve the canonical law. Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. Electrical-line amplitude_transmission and legacy reflective-splitter reflections are unrestricted finite coefficients.",
       "parameter_units": {
@@ -2499,7 +2811,9 @@
         "n_group": "1",
         "loss_dB_cm": "dB/cm",
         "wavelength_nm": "nm",
-        "center_wavelength_nm": "nm"
+        "center_wavelength_nm": "nm",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm"
       },
       "canonical_contract": {
         "name": "waveguide",
@@ -2594,8 +2908,19 @@
         "n_group": "nonnegative",
         "loss_dB_cm": "nonnegative",
         "wavelength_nm": "positive",
-        "center_wavelength_nm": "positive"
-      }
+        "center_wavelength_nm": "positive",
+        "reference_p0": "positive",
+        "reference_p1": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
     {
       "id": "bessel1",
@@ -2841,7 +3166,10 @@
         "combiner_coupling": 0.5,
         "splitter_loss_dB": 0.0,
         "combiner_loss_dB": 0.0,
-        "arm_loss_dB": 0.0
+        "arm_loss_dB": 0.0,
+        "reference_p0": 1.0,
+        "reference_p1": 1.0,
+        "reference_p2": 1.0
       },
       "parameter_contract": "Reciprocal lumped two-output optical MZM. Unity-DC-gain Bessel3 electrical drive response; positive magnitude -3 dB electrical bandwidth. See docs/bandwidth-models.md for optical phase, loss and imbalance conventions.",
       "parameter_units": {
@@ -2853,7 +3181,10 @@
         "combiner_coupling": "1",
         "splitter_loss_dB": "dB",
         "combiner_loss_dB": "dB",
-        "arm_loss_dB": "dB"
+        "arm_loss_dB": "dB",
+        "reference_p0": "Ohm",
+        "reference_p1": "Ohm",
+        "reference_p2": "Ohm"
       },
       "canonical_contract": {
         "name": "push_pull_mzm",
@@ -2995,8 +3326,22 @@
         "combiner_coupling": "unit_interval",
         "splitter_loss_dB": "nonnegative",
         "combiner_loss_dB": "nonnegative",
-        "arm_loss_dB": "nonnegative"
-      }
+        "arm_loss_dB": "nonnegative",
+        "reference_p0": "positive",
+        "reference_p1": "positive",
+        "reference_p2": "positive"
+      },
+      "optical_port_references": [
+        "reference_p0",
+        "reference_p1",
+        "reference_p2"
+      ],
+      "parameter_default_bindings": {
+        "reference_p0": "r0",
+        "reference_p1": "r0",
+        "reference_p2": "r0"
+      },
+      "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     }
   ],
   "former_catalog_disposition": {

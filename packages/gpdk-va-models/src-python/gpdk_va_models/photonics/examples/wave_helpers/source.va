@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+`include "disciplines.vams"
+`include "optical_waves.vams"
+module helper_source(p, drive_re, drive_im);
+    inout [1:0] p;
+    inout drive_re, drive_im;
+    optical [1:0] p;
+    electrical drive_re, drive_im;
+    parameter real r0=1 from (0:inf);
+    parameter real reference_p=r0 from (0:inf);
+    parameter real ur=0;
+    parameter real ui=0;
+    analog begin
+        `SOURCE(p,ur+V(drive_re),ui+V(drive_im),reference_p)
+    end
+endmodule

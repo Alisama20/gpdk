@@ -32,10 +32,22 @@ class BaseModelsVa(unittest.TestCase):
         )
         for model in models:
             source = (SOURCES / model["source"]).read_text()
-            declared = {
-                k: float(v)
-                for k, v in re.findall(r"parameter real (\w+)=([^;]+);", source)
-            }
+            declared = {}
+            defaults = {}
+            for name, value in re.findall(r"parameter real (\w+)=([^;]+);", source):
+                value = value.split(" from ")[0]
+                if value == "r0":
+                    defaults[name] = value
+                    declared[name] = declared[value]
+                else:
+                    declared[name] = float(value)
+            self.assertEqual(model.get("parameter_default_bindings", {}), defaults)
+            if model["domain"] == "photonics":
+                count = sum(bool(re.fullmatch(r"p\d+_re", p)) for p in model["ports"])
+                self.assertEqual(
+                    model["optical_port_references"],
+                    [f"reference_p{i}" for i in range(count)],
+                )
             self.assertEqual(model["parameters"], declared, model["id"])
             self.assertEqual(set(declared), set(model["parameter_units"]))
             self.assertEqual(set(declared), set(model["parameter_domains"]))
@@ -83,6 +95,10 @@ class BaseModelsVa(unittest.TestCase):
             )
             source = next(model for model in data["models"] if model["id"] == "source")
             self.assertEqual(source["optical_role"], "matched_source")
+            self.assertNotIn("optical_port_references", source)
+            self.assertTrue(
+                all("optical_port_references" not in model for model in data["models"])
+            )
             self.assertEqual(
                 {a["target"] for a in data["artifacts"]}, {"wasm32-unknown-emscripten"}
             )
