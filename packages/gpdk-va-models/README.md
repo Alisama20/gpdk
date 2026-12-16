@@ -30,10 +30,8 @@ The reusable [optical wave includes and authoring examples](src-python/gpdk_va_m
 cover complex S rows, nonlinear outgoing waves, independent matched sources and
 ordinary electrical branches/charge. Shared includes live in `photonics/`; the
 nine examples live in `photonics/examples/wave_helpers/`. They are packaged as
-source examples outside the production binary catalog. The standalone
-[VACASK checker](verification/optical_waves.py) can compile and execute them
-without Circulox, or verify the exact same artifacts used by its acceptance run.
-Adding sources/includes changes the source-closure pin; published artifact wheels
+source examples outside the production binary catalog. Circulax is the
+verification host for them. Adding sources/includes changes the source-closure pin; published artifact wheels
 still require fresh qualification against that closure.
 
 The manifest describes each OSDI 0.5 binary, its descriptor, terminals,

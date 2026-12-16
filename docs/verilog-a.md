@@ -24,8 +24,7 @@ The file includes tolerances and an include guard. `optical_waves.vams` includes
 it, so authored models share one definition. The equivalent unit spellings on
 state/residual pairs are intentional compiler-compatibility choices. These
 natures are source declarations compiled into OSDI metadata, not definitions
-supplied by Circulox at simulation time. The same header is used in the VACASK
-demonstration.
+supplied by Circulax at simulation time.
 
 ## Authoring examples
 
@@ -34,7 +33,7 @@ demonstration.
 | `waveguide.va` | Reciprocal complex S rows, carrier phase/loss and envelope delay |
 | `attenuator.va` | Nonlinear outgoing waves depending on incident power from both directions |
 | `source.va` | Independent matched I/Q source with optional electrical modulation |
-| `matched_source.va` | Three-terminal form for the present Circulox carrier-SP source role |
+| `matched_source.va` | Three-terminal form for the present Circulax carrier-SP source role |
 | `rc_source.va` | Private electrical node, named branch and capacitor charge driving an optical field |
 | `reflector.va` | Reflection used to verify simultaneous nonlinear feedback |
 | `constant_waveguide.va` | Constant index, memoryless negative-phase transport |
@@ -59,17 +58,7 @@ The measured compiler requires separate real/imaginary planes and literal array
 indices. Includes cannot introduce a complex `a[port]` type or new `smatrix`
 grammar.
 
-From a checkout, run the examples in experimental VACASK without Circulox:
-
-```sh
-python packages/gpdk-va-models/verification/optical_waves.py \
-  --openvaf /absolute/trusted/openvaf-r \
-  --vacask /absolute/experimental/vacask \
-  --output build/NEW-optical-waves-vacask
-```
-
-The Linux experimental VACASK `b6155a0` run passed 78 OP/AC/smooth-time checks on
-the same binaries used by Circulox's 204-check acceptance run. Wider host/analysis
+Circulax is the verification host for these examples. Wider host/analysis
 support, driven optical HB and arbitrary state initialization remain separate
 qualification work. Reusable VA authoring is useful independently of adopting a
 CMOD frontend.
@@ -86,8 +75,6 @@ connected boundaries. Different ports can have different references without
 inserting physical reflection or silently renormalizing S data.
 
 The source examples add a constant-index negative-phase waveguide, an asymmetric
-complex two-port and a lossless four-port coupler. Fresh independent verification
-is recorded separately in `packages/gpdk-va-models/verification/port-references-20261216.json`.
-The catalog's first-order and delayed waveguide remains available. New source
+complex two-port and a lossless four-port coupler. The catalog's first-order and delayed waveguide remains available. New source
 and metadata need newly qualified artifacts; these edits do not publish wheels,
 change defaults or establish browser/performance qualification.

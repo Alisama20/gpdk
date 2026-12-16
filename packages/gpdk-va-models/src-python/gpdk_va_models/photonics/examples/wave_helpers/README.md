@@ -17,11 +17,11 @@ compiled model descriptors retain their established identities.
 
 | Source | Author writes | Verified native scope |
 | --- | --- | --- |
-| [waveguide.va](waveguide.va) | Reciprocal complex S rows, loss, carrier phase, envelope delay | Circulox DC/SP/AC/time; VACASK OP/AC/time |
-| [attenuator.va](attenuator.va) | Reciprocal outgoing waves with gain depending on both incident powers | DC/OP, biased AC, smooth time; reflected nonlinear DC in both hosts |
-| [source.va](source.va) | Independent outgoing I/Q field and optional electrical modulation | Emission and return absorption in both hosts |
-| [matched_source.va](matched_source.va) | Narrower matched boundary with one electrical drive | Grounded three-terminal Circulox carrier-SP role |
-| [rc_source.va](rc_source.va) | Private electrical node, named branch, `ddt(C*V)` and outgoing field | DC/OP, RC AC and smooth charge evolution in both hosts |
+| [waveguide.va](waveguide.va) | Reciprocal complex S rows, loss, carrier phase, envelope delay | Circulax DC/SP/AC/time |
+| [attenuator.va](attenuator.va) | Reciprocal outgoing waves with gain depending on both incident powers | DC/OP, biased AC, smooth time; reflected nonlinear DC |
+| [source.va](source.va) | Independent outgoing I/Q field and optional electrical modulation | Emission and return absorption |
+| [matched_source.va](matched_source.va) | Narrower matched boundary with one electrical drive | Grounded three-terminal Circulax carrier-SP role |
+| [rc_source.va](rc_source.va) | Private electrical node, named branch, `ddt(C*V)` and outgoing field | DC/OP, RC AC and smooth charge evolution |
 | [reflector.va](reflector.va) | `b=rho*a` | Reflected nonlinear operating-point reference |
 | [constant_waveguide.va](constant_waveguide.va) | Nondispersive, memoryless negative-phase transport | Independent OP zero-length/loss-to-zero limits |
 | [asymmetric.va](asymmetric.va) | Complex row-major two-port S | Every I/Q basis and coherent input |
@@ -53,19 +53,11 @@ end
 
 Ground the drives for an independent CW source, or connect ordinary electrical
 signals for controlled modulation. The example's fixed transduction is
-`1 sqrt(W)/V`. A VACASK source and matched load can be written as:
+`1 sqrt(W)/V`.
 
-```text
-load "source.osdi"
-model emitter helper_source r0=4 ur=0.3 ui=0.2
-model absorber helper_source r0=4 ur=0 ui=0
-s (pr pi 0 0) emitter
-t (pr pi 0 0) absorber
-```
-
-These unannotated VA parameters are model-scoped in the measured OpenVAF build;
-set them on VACASK `model` aliases. Declaring a parameter as instance-scoped is a
-separate authoring choice, and would require recompiling the artifact.
+These unannotated VA parameters are model-scoped in the measured OpenVAF build.
+Declaring a parameter as instance-scoped is a separate authoring choice, and
+would require recompiling the artifact.
 
 ## Shared optical natures and disciplines
 
@@ -110,7 +102,7 @@ The RC source demonstrates ordinary electrical charge using standard `electrical
 nodes; it does not turn a wave-amplitude unknown into accepted temporal storage.
 
 The compiler emits nature/discipline metadata through OSDI. The same declarations
-run in the tested VACASK branch and Circulox. Custom author-defined natures can
+run in Circulax. Custom author-defined natures can
 still require explicit host quantity/output support; changing names does not
 automatically establish optical-result or analysis capabilities.
 
@@ -161,24 +153,15 @@ lower it without VA array parameters. Native host capability still requires
 its own binding and analysis qualification.
 Opaque OSDI provides unknown Jacobians, not parameter AD or generated batch SIMD.
 
-Circulox's nonlinear carrier SP, positive optical-delay HB, and RC hard-event
+Circulax's nonlinear carrier SP, positive optical-delay HB, and RC hard-event
 cases reject explicitly. Constant-envelope memoryless H2 HB passes only a bounded
 `1e-5` absolute check; driven nonlinear periodic behavior is unqualified here.
-VACASK's own capability limits are separate; the local cross-host run qualifies
-only the named OP/AC/smooth-time cases. Browser and noise coverage remain open.
+Browser and noise coverage remain open.
 
-## Run independently in VACASK
+## Verify with Circulax
 
-From the GPDK repository, select trusted executables explicitly:
-
-```sh
-python packages/gpdk-va-models/verification/optical_waves.py \
-  --openvaf /absolute/trusted/openvaf-r \
-  --vacask /absolute/experimental/vacask \
-  --output build/NEW-optical-waves-vacask
-```
-
-For a compiler invocation on one example, pass the shared include directory:
+Circulax is the verification host for these examples. For a compiler invocation
+on one example, pass the shared include directory:
 
 ```sh
 openvaf-r -I packages/gpdk-va-models/src-python/gpdk_va_models/photonics \
@@ -186,23 +169,9 @@ openvaf-r -I packages/gpdk-va-models/src-python/gpdk_va_models/photonics \
   -o source.osdi
 ```
 
-The checker uses only Python's standard library and VACASK, with no Circulox
-runtime dependency. `--library-dir` can select an explicit directory of native
-VACASK dependencies. `--artifacts` instead of `--openvaf` reuses a pinned Circulox
-acceptance directory, checks artifact/source/include identities and loads those
-exact same binaries. It leaves plain `.sim` decks, raw outputs and `checks.json`.
-
-On Linux x86_64 on 16 December 2026, experimental VACASK
-`0.3.4-105-gb6155a0` passed **78 checks** on the exact OSDI artifacts used by the
-Circulox acceptance run. The latter passed 204 checks and 16 compiler probes,
-with 15 expected capability rejections, at `r0=0.25,4,50`. References are analytic
-wave transport and normalization, nonlinear loss/derivatives, a reflected-power
-root, and the RC initial-value solution. This is host-independent model evidence,
-not an alternate simulation backend for Circulox applications.
-
-VACASK compiles and fingerprints `matched_source.va` but does not instantiate it
-in these checks; its narrow carrier-SP role is exercised only through Circulox.
-The standalone `--openvaf` route also passed the same 78 VACASK checks.
+References are analytic wave transport and normalization, nonlinear loss and
+derivatives, a reflected-power root, and the RC initial-value solution. The
+`matched_source.va` carrier-SP role is exercised through Circulax.
 
 ## Per-port references (16 December 2026)
 
@@ -234,12 +203,5 @@ an explicit complex two-port matrix to expose transposition and quadrature error
 `coupler.va` supplies a lossless four-port with literal indices and independent
 references. All remain source examples outside the production binary catalog.
 
-The independent VACASK checker now compiles all nine examples. It verifies
-legacy scalar references and unequal two-port references `(0.25,50)` for the
-nonlinear, delayed and RC cases, plus every I/Q basis and coherent input for
-asymmetric S, the coupler, perfect reflection and constant-waveguide zero-length
-and loss-to-zero limits. It checks incident internal coordinates, outgoing waves,
-U/J and net power against independent analytic expectations, with matching
-boundaries. Current receipts are separate from the historical 78-check result;
-see `verification/port-references-20261216.json`. No production default, browser,
-noise, performance or general catalog numerical qualification follows from it.
+No production default, browser, noise, performance or general catalog numerical
+qualification follows from these examples.

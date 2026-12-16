@@ -2898,7 +2898,7 @@
       "delay": true,
       "storage": false,
       "absolute_time": false,
-      "provenance": "GPDK canonical Verilog-A waveguide. First-order carrier dispersion uses neff at center_wavelength_nm and n_group; absdelay retains envelope group delay. Supersedes the fixed-index carrier law copied from Circulox PR #89.",
+      "provenance": "GPDK canonical Verilog-A waveguide. First-order carrier dispersion uses neff at center_wavelength_nm and n_group; absdelay retains envelope group delay. Supersedes the earlier fixed-index carrier law.",
       "reference_parameter_names": {},
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
