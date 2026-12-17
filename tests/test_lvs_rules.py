@@ -12,6 +12,7 @@ import gdsfactory as gf
 import pytest
 
 gflvs = pytest.importorskip("gflvs")
+pytest.importorskip("kfnetlist")
 
 import gdstk  # noqa: E402
 from kfnetlist import morphnet  # noqa: E402

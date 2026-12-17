@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import gdsfactory as gf
 import pytest
-from doroutes.multilayer.port_keepouts import PortStackKeepouts
-from kfactory import kdb
 
-import gpdk
-import gpdk.routing_3d as routing_3d
-from gpdk.routing_3d import route_bundle_3d
+pytest.importorskip("doroutes")
+pytest.importorskip("kfactory")
+
+from doroutes.multilayer.port_keepouts import PortStackKeepouts  # noqa: E402
+from kfactory import kdb  # noqa: E402
+
+import gpdk  # noqa: E402
+import gpdk.routing_3d as routing_3d  # noqa: E402
+from gpdk.routing_3d import route_bundle_3d  # noqa: E402
 
 
 def _pads(

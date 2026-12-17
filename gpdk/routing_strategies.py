@@ -7,11 +7,9 @@ from functools import partial
 from typing import Any, Protocol
 
 import gdsfactory as gf
-from doroutes.bundles import add_bundle_astar
 from gdsfactory.routing.factories import support_nets
 
 from gpdk.cells.bends import bend_s as _bend_s
-from gpdk.routing_3d import route_bundle_3d
 from gpdk.tech import routing_strategies as _base_strategies
 
 route_single = partial(gf.routing.route_single, cross_section="strip")
@@ -66,23 +64,42 @@ route_bundle_sbend_metal3 = partial(
     port_name="e1",
 )
 
-route_astar = partial(
-    add_bundle_astar,
-    layers=["WG"],
-    bend="bend_euler",
-    straight="straight",
-    grid_unit=500,
-    spacing=3,
-)
 
-route_astar_metal3 = partial(
-    add_bundle_astar,
-    layers=["M3"],
-    bend="wire_corner",
-    straight="wire_straight",
-    grid_unit=500,
-    spacing=15,
-)
+# doroutes (and the kfactory-based 3D router built on it) are optional: they
+# are imported on first call, so ``import gpdk`` works without them.
+def route_astar(*args: Any, **kwargs: Any) -> Any:
+    """Route a bundle with the doroutes A* router on the ``WG`` layer."""
+    from doroutes.bundles import add_bundle_astar
+
+    defaults: dict[str, Any] = {
+        "layers": ["WG"],
+        "bend": "bend_euler",
+        "straight": "straight",
+        "grid_unit": 500,
+        "spacing": 3,
+    }
+    return add_bundle_astar(*args, **{**defaults, **kwargs})
+
+
+def route_astar_metal3(*args: Any, **kwargs: Any) -> Any:
+    """Route a bundle with the doroutes A* router on the ``M3`` layer."""
+    from doroutes.bundles import add_bundle_astar
+
+    defaults: dict[str, Any] = {
+        "layers": ["M3"],
+        "bend": "wire_corner",
+        "straight": "wire_straight",
+        "grid_unit": 500,
+        "spacing": 15,
+    }
+    return add_bundle_astar(*args, **{**defaults, **kwargs})
+
+
+def route_bundle_3d(*args: Any, **kwargs: Any) -> Any:
+    """Route a multi-layer electrical bundle (see ``gpdk.routing_3d``)."""
+    from gpdk.routing_3d import route_bundle_3d as _route_bundle_3d
+
+    return _route_bundle_3d(*args, **kwargs)
 
 
 def route_bundle_playdough(
