@@ -110,8 +110,8 @@ def transceiver_rings(fill: bool = True) -> gf.Component:
                 cross_section=xs_m2,
             )
 
-    ring_modulators: list[gf.ComponentReference] = []
-    srcs: list[gf.ComponentReference] = []
+    ring_modulators: list[gf.Instance] = []
+    srcs: list[gf.Instance] = []
 
     amzi_pos = [(-400, -100), (350, 100), (-400, 400), (350, 600)]
 

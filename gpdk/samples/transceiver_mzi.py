@@ -155,19 +155,19 @@ def transceiver_mzi(fill: bool = True) -> gf.Component:
                 cross_section=cross_section.metal3(layer=LAYER.M3),
             )
 
-    eams: list[gf.ComponentReference] = []
-    srcs: list[gf.ComponentReference] = []
-    mzm_pins: list[gf.ComponentReference] = []
-    src_det_pins: list[gf.ComponentReference] = []
-    mzm_det_pins: list[gf.ComponentReference] = []
-    br_det_pins: list[gf.ComponentReference] = []
-    ps_te_pins: list[gf.ComponentReference] = []
-    ps_tm_pins: list[gf.ComponentReference] = []
-    d_pd_pins: list[gf.ComponentReference] = []
-    m_pd_pins: list[gf.ComponentReference] = []
-    ecc_mpd_pins: list[gf.ComponentReference] = []
-    lb_mpd_pins: list[gf.ComponentReference] = []
-    mpd_fine_pins: list[gf.ComponentReference] = []
+    eams: list[gf.Instance] = []
+    srcs: list[gf.Instance] = []
+    mzm_pins: list[gf.Instance] = []
+    src_det_pins: list[gf.Instance] = []
+    mzm_det_pins: list[gf.Instance] = []
+    br_det_pins: list[gf.Instance] = []
+    ps_te_pins: list[gf.Instance] = []
+    ps_tm_pins: list[gf.Instance] = []
+    d_pd_pins: list[gf.Instance] = []
+    m_pd_pins: list[gf.Instance] = []
+    ecc_mpd_pins: list[gf.Instance] = []
+    lb_mpd_pins: list[gf.Instance] = []
+    mpd_fine_pins: list[gf.Instance] = []
 
     amzi_pos = [(-400, -100), (350, 100), (-400, 400), (350, 600)]
 
