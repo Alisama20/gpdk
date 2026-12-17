@@ -7,8 +7,8 @@ The shared [wave helpers](../../optical_waves.vams) and
 the sources. The examples are outside the 35-model production artifact catalog;
 their bounded local checks do not promote them into published binary inventory.
 
-The helper names are PDK-neutral: `READ_WAVE`, `WAVE_PORT`, `SOURCE`, and
-`SROW2`. `READ_WAVE(re, im, wave)` expands to reading
+The helper names are PDK-neutral: `READ_WAVE`, `WAVE_PORT`, `SOURCE`,
+`SROWN`, `SROW_TERM` and `SROW2`/`SROW3`/`SROW4`. `READ_WAVE(re, im, wave)` expands to reading
 `OpticalAmplitude(wave[0])` and `OpticalAmplitude(wave[1])`; it does not perform
 a solve or update history. Scalar math functions are `wave_power`,
 `complex_mul_re` and `complex_mul_im`. Other PDKs can use the same headers;
@@ -108,8 +108,37 @@ automatically establish optical-result or analysis capabilities.
 
 ## Linear and nonlinear outgoing waves
 
-The waveguide uses flattened `smatrix_re`/`smatrix_im` arrays and explicit
-`SROW2` calls. `WAVE_PORT` contributes the conservative port flow and the
+`SROWN` describes a row with any fixed number of authored complex terms. Omitted
+columns are zero; only listed terms are evaluated. For example, a row of a
+nine-port model with nonzero entries in columns 0, 4 and 8 is:
+
+```verilog
+`SROWN(b_re[0], b_im[0],
+    `SROW_TERM(b_re[0], b_im[0], s00r, s00i, a_re[0], a_im[0])
+    `SROW_TERM(b_re[0], b_im[0], s04r, s04i, a_re[4], a_im[4])
+    `SROW_TERM(b_re[0], b_im[0], s08r, s08i, a_re[8], a_im[8]))
+```
+
+This expands to ordinary assignments: zero both destinations, then accumulate
+the complex products. It resets on every evaluation; repeated columns add.
+Both destinations must be distinct from each other and from every coefficient
+and incoming-wave input. Each term must name the same destinations as its row.
+Include `optical_math.vams` inside the module for the scalar multiplication
+functions. An all-zero row uses `SROWN(b_re[0], b_im[0], ;)`: this compiler rejects
+a completely empty third macro argument.
+
+`SROW2`, `SROW3` and `SROW4` are convenience wrappers over the same implementation
+for two, three and four terms. Each takes `BR, BI`, followed by one
+`SR, SI, AR, AI` group per term; the number counts supplied terms, not port labels.
+The waveguide lists one transmission term per row and omits reflection; the
+four-port coupler lists two terms per row. Dense rows can list every term, with
+coefficients supplied as scalars or literal-index flattened array entries.
+The zero default applies to omitted mathematical S entries, not to unassigned
+Verilog-A array cells. There is no runtime sparse-index table or matrix loop;
+the fixed term list is expanded by the preprocessor. Passing a macro name as a
+row-generator callback was rejected by the measured compiler.
+
+`WAVE_PORT` contributes the conservative port flow and the
 algebraic incident-wave constraint. Its scalar core `WAVE_QUAD` works without
 array syntax. Declare physical incident nodes separately from arithmetic scratch:
 

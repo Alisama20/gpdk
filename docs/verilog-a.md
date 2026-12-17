@@ -58,10 +58,26 @@ The measured compiler requires separate real/imaginary planes and literal array
 indices. Includes cannot introduce a complex `a[port]` type or new `smatrix`
 grammar.
 
+`SROWN(br, bi, terms)` expands a statically authored row of any length. Nested
+`SROW_TERM(br, bi, sr, si, ar, ai)` calls list its nonzero complex products;
+omitted columns are zero. The row resets both outputs on every evaluation.
+`SROW2`, `SROW3` and `SROW4` are two-, three- and four-term convenience wrappers
+over the same implementation. This gives sparse equation
+generation without runtime matrix indexing or implicit array initialization.
+
 Circulax is the verification host for these examples. Wider host/analysis
 support, driven optical HB and arbitrary state initialization remain separate
 qualification work. Reusable VA authoring is useful independently of adopting a
 CMOD frontend.
+
+The separate `photonics/examples/inline_table/` experiment retains direct
+S-row authoring and adds optional inline 1D data tables. Hz/kHz/MHz/GHz and
+RI/MA/DB rows convert to Hz/RI before linear interpolation. Data stays in the
+authored VA source; no file I/O or runtime parser is needed. See its `README.md`
+for explicit units, degrees, strict bounds and the fixed-carrier limitation.
+The file-backed Touchstone prototype remains separate pending upstream compiler
+support and host qualification. These examples do not extend the published
+binary catalog or establish general Touchstone support.
 
 ## Per-port coordinate references
 

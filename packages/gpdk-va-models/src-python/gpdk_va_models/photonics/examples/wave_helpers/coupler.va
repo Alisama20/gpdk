@@ -17,17 +17,21 @@ module helper_coupler(p, q, r, s);
         `READ_WAVE(qar,qai,aq)
         `READ_WAVE(rar,rai,ar)
         `READ_WAVE(sar,sai,as)
-        pbr=complex_mul_re(0.7071067811865476,0.0,rar,rai)+complex_mul_re(0.0,0.7071067811865476,sar,sai);
-        pbi=complex_mul_im(0.7071067811865476,0.0,rar,rai)+complex_mul_im(0.0,0.7071067811865476,sar,sai);
+        `SROWN(pbr,pbi,
+            `SROW_TERM(pbr,pbi,0.7071067811865476,0.0,rar,rai)
+            `SROW_TERM(pbr,pbi,0.0,0.7071067811865476,sar,sai))
         `WAVE_PORT(p,ap,pbr,pbi,reference_p)
-        qbr=complex_mul_re(0.0,0.7071067811865476,rar,rai)+complex_mul_re(0.7071067811865476,0.0,sar,sai);
-        qbi=complex_mul_im(0.0,0.7071067811865476,rar,rai)+complex_mul_im(0.7071067811865476,0.0,sar,sai);
+        `SROWN(qbr,qbi,
+            `SROW_TERM(qbr,qbi,0.0,0.7071067811865476,rar,rai)
+            `SROW_TERM(qbr,qbi,0.7071067811865476,0.0,sar,sai))
         `WAVE_PORT(q,aq,qbr,qbi,reference_q)
-        rbr=complex_mul_re(0.7071067811865476,0.0,par,pai)+complex_mul_re(0.0,0.7071067811865476,qar,qai);
-        rbi=complex_mul_im(0.7071067811865476,0.0,par,pai)+complex_mul_im(0.0,0.7071067811865476,qar,qai);
+        `SROWN(rbr,rbi,
+            `SROW_TERM(rbr,rbi,0.7071067811865476,0.0,par,pai)
+            `SROW_TERM(rbr,rbi,0.0,0.7071067811865476,qar,qai))
         `WAVE_PORT(r,ar,rbr,rbi,reference_r)
-        sbr=complex_mul_re(0.0,0.7071067811865476,par,pai)+complex_mul_re(0.7071067811865476,0.0,qar,qai);
-        sbi=complex_mul_im(0.0,0.7071067811865476,par,pai)+complex_mul_im(0.7071067811865476,0.0,qar,qai);
+        `SROWN(sbr,sbi,
+            `SROW_TERM(sbr,sbi,0.0,0.7071067811865476,par,pai)
+            `SROW_TERM(sbr,sbi,0.7071067811865476,0.0,qar,qai))
         `WAVE_PORT(s,as,sbr,sbi,reference_s)
     end
 endmodule
