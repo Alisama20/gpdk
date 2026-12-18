@@ -135,3 +135,36 @@ def test_sample_schematic_builds(path: pathlib.Path) -> None:
         assert component.insts or component.get_polygons(), (
             f"{path.name} built no nested references or polygons"
         )
+
+
+# Size (width, height in um) of the two transceiver samples as built on gdsfactory 10.
+# The 9.51 GDS of ``transceiver_rings`` has the same box (7963.846 x 5035.5). The 9.51
+# ``transceiver_mzi`` was built with its M3 fill on and is 9969.75 x 5890.0; the fill
+# is off here (open question Q15), and the height is not asserted against that value.
+TRANSCEIVER_SIZES = {
+    "transceiver_rings": (7963.846, 5035.5),
+    "transceiver_mzi": (9969.75, 5753.0),
+}
+
+
+@pytest.mark.parametrize("name", sorted(TRANSCEIVER_SIZES))
+def test_transceiver_sample_builds(name: str) -> None:
+    """The ported transceiver samples build, with every route, to the expected size."""
+    module = importlib.import_module(f"gpdk.samples.{name}")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        component = getattr(module, name)()
+    failed = [str(w.message) for w in caught if "fail" in str(w.message).lower()]
+    assert not failed, f"{name}: a route or placement failed: {failed}"
+    assert len(component.insts) > 500
+    width, height = TRANSCEIVER_SIZES[name]
+    assert component.xsize == pytest.approx(width, abs=0.01)
+    assert component.ysize == pytest.approx(height, abs=0.01)
+
+
+@pytest.mark.parametrize("name", sorted(TRANSCEIVER_SIZES))
+def test_transceiver_fill_is_off_by_default(name: str) -> None:
+    """``fill=True`` needs ``kfactory.utils.fill_tiled``; it raises until Q15 is decided."""
+    module = importlib.import_module(f"gpdk.samples.{name}")
+    with pytest.raises(NotImplementedError, match="fill_tiled"):
+        getattr(module, name)(fill=True)
