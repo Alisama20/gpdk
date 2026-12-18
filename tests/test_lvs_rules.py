@@ -11,8 +11,13 @@ from pathlib import Path
 import gdsfactory as gf
 import pytest
 
-gflvs = pytest.importorskip("gflvs")
-pytest.importorskip("kfnetlist")
+gflvs = pytest.importorskip(
+    "gflvs", reason="gflvs is not installed (it is built on gdsfactory 9 / kfactory)"
+)
+pytest.importorskip(
+    "kfnetlist",
+    reason="kfnetlist is not installed (it is built on gdsfactory 9 / kfactory)",
+)
 
 import gdstk  # noqa: E402
 from kfnetlist import morphnet  # noqa: E402
@@ -23,12 +28,6 @@ from gpdk.lvs.rules import DEFAULT_LVS_CONFIG  # noqa: E402
 CORPUS = Path(__file__).parent / "lvs_corpus"
 # the fit accepts a 1e-3 XOR: its parameters agree with the drawn ones within a grid step (um)
 FIT_TOLERANCE = 1e-3
-
-
-@pytest.fixture(autouse=True)
-def activate_pdk() -> None:
-    """Activate gpdk: building its cells needs its cross-sections and layers."""
-    PDK.activate()
 
 
 def library_of(component: gf.Component, directory: Path) -> gdstk.Library:
@@ -68,8 +67,10 @@ def extracted_devices(
 @cache
 def corpus_component(name: str) -> gf.Component:
     """The gpdk layout of the corpus schematic *name*."""
-    PDK.activate()
-    return gf.read.from_yaml(CORPUS / f"{name}.pic.yml")
+    # gdsfactory 10 does not look a Pdk's routing strategies up: pass them in.
+    return gf.read.from_yaml(
+        CORPUS / f"{name}.pic.yml", routing_strategies=PDK.routing_strategies
+    )
 
 
 # corpus layout -> extracted device classes and counts. The routes (straight, wire_corner, taper cells) and

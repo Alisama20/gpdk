@@ -1,10 +1,12 @@
 """Technology definitions for the generic PDK."""
 
+import functools
+from collections.abc import Callable, Sequence
 from functools import partial
+from typing import Any
 
 import gdsfactory as gf
 from gdsfactory.cross_section import cross_sections
-from gdsfactory.routing.factories import support_nets
 from gdsfactory.technology import LayerViews
 from gdsfactory.typings import RoutingStrategy
 
@@ -13,6 +15,51 @@ from gpdk.layer_map import LAYER
 from gpdk.layer_stack import LAYER_STACK
 
 LAYER_VIEWS = LayerViews.from_yaml(PATH.lyp_yaml)
+
+
+def support_nets(func: Callable[..., Any]) -> RoutingStrategy:
+    """Adapt a ``ports1``/``ports2`` bundle router to the three ways it is called.
+
+    gdsfactory 10's own ``support_nets`` accepts ``(component, nets)`` and
+    ``(component, ports1=, ports2=)`` but not the form its ``from_yaml`` uses,
+    ``strategy(component, ports1, ports2, **settings)`` with the port lists
+    positional: that call raises, and ``from_yaml`` turns the error into a
+    "Routing failed" warning and skips the route (docs/adr/0002-gdsfactory-10.md,
+    item 8). This adapter accepts all three:
+
+    - ``strategy(component, nets)``, a schematic's list of ``(port1, port2)`` pairs;
+    - ``strategy(component, ports1, ports2)``, the YAML reader's form;
+    - ``strategy(component, ports1=..., ports2=...)``, the gdsfactory 9 form.
+
+    The router is always called with ``ports1=`` and ``ports2=`` keywords.
+    """
+
+    @functools.wraps(func)
+    def wrapper(
+        component: Any,
+        *args: Any,
+        ports1: Sequence[Any] | None = None,
+        ports2: Sequence[Any] | None = None,
+        nets: Sequence[tuple[Any, Any]] | None = None,
+        **kwargs: Any,
+    ) -> Any:
+        if len(args) == 1 and nets is None:
+            (nets,) = args
+        elif len(args) == 2 and ports1 is None and ports2 is None:
+            ports1, ports2 = args
+        elif args:
+            raise TypeError(
+                "expected (component, nets) or (component, ports1, ports2); got "
+                f"{len(args)} positional arguments after the component "
+                "together with keyword ports or nets"
+            )
+        if nets is not None:
+            ports1 = [net[0] for net in nets]
+            ports2 = [net[1] for net in nets]
+        return func(component, ports1=ports1, ports2=ports2, **kwargs)
+
+    return wrapper
+
 
 # Port types by marker / port layer. gdsfactory 10 knows three port domains
 # (optical, electrical, unspecified): a port of the old free-form type "dc" gets the

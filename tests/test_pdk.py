@@ -42,9 +42,12 @@ skip_test: set[str] = {
 
 # gdsfactory 10 keys `PDK.cells` by qualified name (`gpdk.cells.waveguides.straight`);
 # the references and test ids are by leaf name, as they were on gdsfactory 9, so the
-# leaf name must identify a cell.
+# leaf name must identify a cell. In a project folder `PDK.cells` also lists the sample
+# cells (`gpdk.samples...`), which are not PDK cells: tests/test_samples.py covers them.
 all_cells = {}
 for _qualified, _factory in {**PDK.cells, **PDK.containers}.items():
+    if "." in _qualified and not _qualified.startswith("gpdk.cells."):
+        continue
     _leaf = _qualified.rsplit(".", 1)[-1]
     assert all_cells.get(_leaf, _factory) is _factory, (
         f"leaf name {_leaf!r} is ambiguous"

@@ -22,7 +22,6 @@ import gdsfactory as gf
 import jax
 import playdough as pld
 
-import gpdk
 from gpdk.routing_strategies import route_bundle_playdough
 
 _CONFIGURED = False
@@ -32,7 +31,6 @@ def _ensure_configured() -> None:
     global _CONFIGURED  # noqa: PLW0603
     if _CONFIGURED:
         return
-    gpdk.PDK.activate()
     jax.config.update("jax_enable_x64", False)
     pld.config.BACKEND = "hlo"
     _CONFIGURED = True

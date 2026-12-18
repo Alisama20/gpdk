@@ -9,7 +9,7 @@ import gdsfactory as gf
 import jax
 import playdough as pld
 
-import gpdk
+import gpdk  # noqa: F401  (importing it declares the PDK's cells; no activation step)
 
 _SCALE = 2.0
 _N_PORTS = 3
@@ -22,7 +22,6 @@ def _ensure_configured() -> None:
     global _CONFIGURED  # noqa: PLW0603
     if _CONFIGURED:
         return
-    gpdk.PDK.activate()
     jax.config.update("jax_enable_x64", False)  # gpdk import enables x64 via SAX/klujax
     pld.config.BACKEND = "hlo"
     _CONFIGURED = True

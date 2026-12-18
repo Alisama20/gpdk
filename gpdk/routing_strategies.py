@@ -7,10 +7,10 @@ from functools import partial
 from typing import Any, Protocol
 
 import gdsfactory as gf
-from gdsfactory.routing.factories import support_nets
 
 from gpdk.cells.bends import bend_s as _bend_s
 from gpdk.tech import routing_strategies as _base_strategies
+from gpdk.tech import support_nets
 
 route_single = partial(gf.routing.route_single, cross_section="strip")
 route_bundle = partial(gf.routing.route_bundle, cross_section="strip")
