@@ -30,10 +30,13 @@ route_bundle_metal1 = partial(route_bundle, cross_section="metal1")
 route_bundle_metal2 = partial(route_bundle, cross_section="metal2")
 route_bundle_metal3 = partial(route_bundle, cross_section="metal3")
 
+# gdsfactory 10's `route_bundle` pairs ports by geometry and no longer has
+# `allow_width_mismatch` (it raises GdsfDivergenceWarning when given): the mismatch
+# the old `True` allowed is simply not checked (docs/adr/0002-gdsfactory-10.md,
+# "Geometry differences").
 route_bundle_electrical = partial(
     gf.routing.route_bundle,
     bend="wire_corner",
-    allow_width_mismatch=True,
     cross_section="metal_routing",
 )
 
@@ -57,11 +60,13 @@ route_bundle_sbend_nitride = partial(
     bend_s=_bend_s,
 )
 
+# gdsfactory 10's `bend_s` names its ports `o1`/`o2` whatever the cross-section, so
+# `port_name` keeps its default `"o1"` (this strategy passed `port_name="e1"` on 9.51,
+# which now raises KeyError).
 route_bundle_sbend_metal3 = partial(
     gf.routing.route_bundle_sbend,
     cross_section="metal3",
     bend_s=_bend_s,
-    port_name="e1",
 )
 
 

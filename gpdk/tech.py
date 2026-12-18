@@ -100,8 +100,10 @@ routing_strategies: dict[str, RoutingStrategy] = {
     "route_bundle_sbend_nitride": partial(
         gf.routing.route_bundle_sbend, cross_section="nitride"
     ),
+    # `bend_s` ports are `o1`/`o2` in gdsfactory 10 whatever the cross-section, so no
+    # `port_name="e1"` (see gpdk/routing_strategies.py).
     "route_bundle_sbend_metal3": partial(
-        gf.routing.route_bundle_sbend, cross_section="metal3", port_name="e1"
+        gf.routing.route_bundle_sbend, cross_section="metal3"
     ),
 }
 
