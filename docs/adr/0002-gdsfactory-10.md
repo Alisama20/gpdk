@@ -19,7 +19,7 @@ The `.venv-gf10` environment has gdsfactory 10 and its own dependencies only. `p
 
 ## Probe results
 
-PASS means gdsfactory 10 supports what GPDK does today in the form the port needs. FAIL means the port needs a decision. Items 14 to 18 are extra evidence, not in the plan (18 was added in Step 9).
+PASS means gdsfactory 10 supports what GPDK does today in the form the port needs. FAIL means the port needs a decision. Items 14 to 18 are extra evidence, not in the plan (18 was added in Step 9). Items 19 to 21 (Steps 10 to 12) are decisions only and have no row below.
 
 | # | Item | Result | Decision |
 |---|---|---|---|
@@ -184,6 +184,24 @@ An anonymous `gf.Component()` created outside a cell, into which a library cell 
 `via3` and `stacked_transformer` (default `layer_winding_primary="M4"`) draw on two layers that are not in gdsfactory's generic layer map: `M4` (53, 0) and `VIA3` (48, 0). gdsfactory 9 registered the two pairs in its layout at import time (`gf.kcl.layer()`, per the docstring of both cells). gdsfactory 10 resolves a layer name in the map of the project that starts the build; its own table (`gdsfactory/component_functions/layers.py`, `LAYERS`, which has `M4` and `VIA3`) is only the fallback "when the build names no project". `gdsfactory.gpdk`'s own `LayerMap` has neither name (searched the whole package: only `layers.py` and the two cells mention them), so under GPDK the lookup has no entry for them.
 
 **Decision.** `gpdk/layer_map.py` declares `M4: (53, 0)` and `VIA3: (48, 0)` next to the real metals, with a comment that points here. They are not part of the PDK's metal stack: there is no `LAYER_STACK` level and no entry in `layers.yaml` (searched `gpdk/` for `M4` and `VIA3`: only the two cells and `layer_map.py`). The docstring warning of `stacked_transformer` (use `get_extended_layer_stack()` for simulation) stays true. GPDK now has 12 layer names that gdsfactory 10's `gdsfactory.gpdk` map lacks (the 10 of item 1 and these two); `tests/test_drift.py` only requires core's names to be contained in GPDK, so the superset is allowed. I did not run `stacked_transformer` without the two names to see the exact error; the reason is read from the sources above.
+
+### 19. Models (Step 10)
+
+`gpdk/models/declarations.py` declares every model of `gpdk_py_models.get_models()` (35 in an environment without circulax) with `@gf.model(engine="sax", name="gpdk.models.declarations.<model>", cells=[...])`. Each declaration wraps the model in a function with the same signature that calls it unchanged, because `gf.model` sets `model_name` and `engine` on the function it decorates and `gpdk_py_models` must stay free of gdsfactory. A model links to the GPDK cell of the same leaf name when there is one: 15 models do (the 14 SAX links of `gpdk/_schematic.py` and `straight_heater_metal`; counted from a probe listing, the cell names are `gpdk.cells.<module>.<name>`), 20 variant or building-block models (`straight_strip`, `mmi1x2_rib`, `directional_coupler`, ...) carry no link. `gpdk.models.declarations.MODELS` holds the wrappers by model name and replaces `PDK.models` in the tests.
+
+Not known: whether `"sax"` is the engine name gdsfactory expects for these models (**Q16**), and whether a tool that scans source files for `@gf.model` sees declarations made in a loop; only the in-process `gf.models()` was checked. The notebooks that read `PDK.models` are not changed yet (Step 17).
+
+### 20. Schematic metadata in the tests (Step 11)
+
+`tests/test_schematics.py` reads `gpdk._schematic.CELL_METADATA` (item 12) and looks the cells up with `PDK.cells[<qualified name>]`. Eight cells fail the per-port check "declared kind equals the GDS `port_type`" because the gdsfactory 10 core cell reports `unspecified` where the annotation says `optical` or `vertical_te`: `crossing_etched`, `grating_coupler_elliptical`, `grating_coupler_elliptical_arbitrary`, `grating_coupler_elliptical_lumerical`, `grating_coupler_elliptical_trenches`, `taper_nc_sc`, `taper_parabolic`, `taper_sc_nc`. That is the divergence of item 11, so the check stays for them as a strict `xfail` (it fails the day the ports report the annotated kind). The annotations and the cells are not changed. **waiting for Q4, Q5**
+
+### 21. GDS comparison in the tests (Step 12)
+
+- gdsfactory 10's own `gdsfactory.difftest.diff` works without klayout (Rust boolean) and returns a truthy `DiffResult` when the files differ, so the old `conftest.difftest` would have run. It is no longer the judge: the plan keeps the 9.51 references and wants an independent check, so `tests/conftest.py` compares with `klayout.db` (`gds_differences`: per-layer XOR of the flattened top cells, any non-empty result is a difference; text labels compared; cell names not compared). gdsfactory's `diff` is called only to write the old/new/xor review GDS.
+- Without klayout every `test_gds` is **skipped** with the reason "klayout is not installed ..." (`requires_klayout`), and `difftest` raises instead of passing. `klayout` is the `klayout` extra of `pyproject.toml` (`uv sync --extra klayout`); `dev` does not include it. A check on `straight` shows the committed reference and the gdsfactory 10 file are not byte-identical (16904 and 1480 bytes), so the byte shortcut of `difftest` rarely applies.
+- `tests/test_pdk.py` builds its cell names from the leaf of the qualified key (`PDK.cells` keys are `gpdk.cells.<module>.<name>`): references and test ids stay `straight`, `mmi1x2`, ... and the leaf must be unique (asserted). 362 names result. 18 have no GDS, settings or netlist reference (the 18 cells of item 4 that only gdsfactory 10 has), and 8 references have no cell (`add_electrical_pads_shortest`, `add_fiber_array`, `add_fiber_single`, `add_pads_bot`, `add_pads_top`, `fanout2x2`, `pack_doe`, `text_klayout`: the container cells left open under Q7 and Q8). The first run of `test_gds` (with klayout) writes a reference for a cell that has none and fails; run it again.
+- `PDK.activate()` fixtures are removed from `test_pdk.py` and `test_electrical_cells.py` (a no-op that warns on gdsfactory 10). `gf.get_component(name)` is kept (item 7).
+- `tests/test_tech.py` follows item 3: a copy is `dataclasses.replace`, the cards are dumped one by one, `ValidationError` still comes from the `TypeAdapter`. Containers are also keys of `PDK.cells` (qualified), so "containers are not in cells" no longer holds; the test checks the module of each container and that `pack_doe` is in neither.
 
 ## Geometry differences
 

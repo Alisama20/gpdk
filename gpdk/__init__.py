@@ -18,6 +18,7 @@ from gpdk import (
 )
 from gpdk.config import PATH
 from gpdk.material_cards import MATERIAL_CARDS
+from gpdk.models import declarations as _model_declarations  # noqa: F401
 from gpdk.routing_strategies import routing_strategies
 from gpdk.simulation_settings import materials_index
 from gpdk.tech import (
@@ -66,7 +67,8 @@ def get_pdk() -> _MaterialCardPdk:
 
     Its ``cells`` are the declarations under the ``gpdk`` prefix (the view gdsfactory
     10 gives a prefixed ``Pdk``); ``containers`` are those of ``gpdk.cells.containers``.
-    ``models`` is not a field: gdsfactory 10 declares models with ``@gf.model``.
+    ``models`` is not a field: gdsfactory 10 declares models with ``@gf.model``, which
+    ``gpdk.models.declarations`` does for every model of ``gpdk_py_models``.
     """
     return _MaterialCardPdk(
         name="gpdk",

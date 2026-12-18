@@ -12,12 +12,6 @@ from gpdk.cells.resistor import res_metal, res_poly
 from gpdk.layer_map import LAYER
 
 
-@pytest.fixture(autouse=True)
-def _activate_pdk() -> None:
-    """Other test modules may activate gdsfactory's own generic PDK."""
-    PDK.activate()
-
-
 def _layers(c) -> set[tuple[int, int]]:
     """The (layer, datatype) pairs a component draws on, instances included.
 
