@@ -30,19 +30,23 @@ class BaseModelsVa(unittest.TestCase):
             {m["source"] for m in models},
             {p.relative_to(SOURCES).as_posix() for p in SOURCES.glob("*/*.va")},
         )
+        defines = dict(
+            re.findall(
+                r"`define (GPDK_OPTICAL_REFERENCE) ([0-9.]+)",
+                (SOURCES / "photonics/photonic_disciplines.vams").read_text(),
+            )
+        )
         for model in models:
             source = (SOURCES / model["source"]).read_text()
             declared = {}
-            defaults = {}
             for name, value in re.findall(r"parameter real (\w+)=([^;]+);", source):
                 value = value.split(" from ")[0]
-                if value == "r0":
-                    defaults[name] = value
-                    declared[name] = declared[value]
-                else:
-                    declared[name] = float(value)
-            self.assertEqual(model.get("parameter_default_bindings", {}), defaults)
+                declared[name] = float(
+                    defines[value[1:]] if value.startswith("`") else value
+                )
             if model["domain"] == "photonics":
+                self.assertNotIn("r0", declared)
+                self.assertNotIn("parameter_default_bindings", model)
                 count = sum(bool(re.fullmatch(r"p\d+_re", p)) for p in model["ports"])
                 self.assertEqual(
                     model["optical_port_references"],
@@ -95,10 +99,17 @@ class BaseModelsVa(unittest.TestCase):
             )
             source = next(model for model in data["models"] if model["id"] == "source")
             self.assertEqual(source["optical_role"], "matched_source")
-            self.assertNotIn("optical_port_references", source)
-            self.assertTrue(
-                all("optical_port_references" not in model for model in data["models"])
-            )
+            self.assertEqual(source["optical_port_references"], ["reference_p0"])
+            catalog = json.loads((PACK / "catalog.json").read_text())
+            expected_references = {
+                model["id"]: model.get("optical_port_references")
+                for model in catalog["models"]
+            }
+            for model in data["models"]:
+                self.assertEqual(
+                    model.get("optical_port_references"),
+                    expected_references[model["id"]],
+                )
             self.assertEqual(
                 {a["target"] for a in data["artifacts"]}, {"wasm32-unknown-emscripten"}
             )

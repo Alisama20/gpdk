@@ -54,7 +54,7 @@
 // One table context per module. All variables are recomputed arithmetic scratch.
 `define S2P_DECLARE \
     real s2p_frequency, s2p_first, s2p_previous, s2p_weight; \
-    real s11r,s11i,s21r,s21i,s12r,s12i,s22r,s22i; \
+    real s2p_s11r,s2p_s11i,s2p_s21r,s2p_s21i,s2p_s12r,s2p_s12i,s2p_s22r,s2p_s22i; \
     real s2p_p11r,s2p_p11i,s2p_p21r,s2p_p21i; \
     real s2p_p12r,s2p_p12i,s2p_p22r,s2p_p22i; \
     integer s2p_rows;
@@ -64,10 +64,10 @@
     if (s2p_rows != 0 || !((F)>0)) \
         $fatal(1,"inline S2P: invalid first row"); \
     s2p_rows=1; s2p_first=(F); s2p_previous=(F); \
-    s11r=(R11); s2p_p11r=(R11); s11i=(I11); s2p_p11i=(I11); \
-    s21r=(R21); s2p_p21r=(R21); s21i=(I21); s2p_p21i=(I21); \
-    s12r=(R12); s2p_p12r=(R12); s12i=(I12); s2p_p12i=(I12); \
-    s22r=(R22); s2p_p22r=(R22); s22i=(I22); s2p_p22i=(I22);
+    s2p_s11r=(R11); s2p_p11r=(R11); s2p_s11i=(I11); s2p_p11i=(I11); \
+    s2p_s21r=(R21); s2p_p21r=(R21); s2p_s21i=(I21); s2p_p21i=(I21); \
+    s2p_s12r=(R12); s2p_p12r=(R12); s2p_s12i=(I12); s2p_p12i=(I12); \
+    s2p_s22r=(R22); s2p_p22r=(R22); s2p_s22i=(I22); s2p_p22i=(I22);
 
 `define S2P_BLEND(V,P,N) \
     if (s2p_weight==1) V=(N); \
@@ -83,10 +83,10 @@
         if (s2p_frequency <= s2p_previous) s2p_weight=0; \
         else if (s2p_frequency >= (F)) s2p_weight=1; \
         else s2p_weight=(s2p_frequency-s2p_previous)/((F)-s2p_previous); \
-        `S2P_BLEND(s11r,s2p_p11r,R11) `S2P_BLEND(s11i,s2p_p11i,I11) \
-        `S2P_BLEND(s21r,s2p_p21r,R21) `S2P_BLEND(s21i,s2p_p21i,I21) \
-        `S2P_BLEND(s12r,s2p_p12r,R12) `S2P_BLEND(s12i,s2p_p12i,I12) \
-        `S2P_BLEND(s22r,s2p_p22r,R22) `S2P_BLEND(s22i,s2p_p22i,I22) \
+        `S2P_BLEND(s2p_s11r,s2p_p11r,R11) `S2P_BLEND(s2p_s11i,s2p_p11i,I11) \
+        `S2P_BLEND(s2p_s21r,s2p_p21r,R21) `S2P_BLEND(s2p_s21i,s2p_p21i,I21) \
+        `S2P_BLEND(s2p_s12r,s2p_p12r,R12) `S2P_BLEND(s2p_s12i,s2p_p12i,I12) \
+        `S2P_BLEND(s2p_s22r,s2p_p22r,R22) `S2P_BLEND(s2p_s22i,s2p_p22i,I22) \
         s2p_previous=(F); s2p_rows=s2p_rows+1; \
     end
 

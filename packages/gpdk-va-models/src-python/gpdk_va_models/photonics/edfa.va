@@ -6,9 +6,8 @@
 module cl_edfa(p0_re, p0_im, p1_re, p1_im);
     inout p0_re, p0_im, p1_re, p1_im;
     optical p0_re, p0_im, p1_re, p1_im;
-    (* type="instance" *) parameter real r0=1;
-    (* type="instance" *) parameter real reference_p0=r0 from (0:inf);
-    (* type="instance" *) parameter real reference_p1=r0 from (0:inf);
+    (* type="instance" *) parameter real reference_p0=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    (* type="instance" *) parameter real reference_p1=`GPDK_OPTICAL_REFERENCE from (0:inf);
     (* type="instance" *) parameter real gain_dB=3;
     real amplitude_gain;
     analog begin

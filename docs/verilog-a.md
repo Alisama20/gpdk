@@ -43,11 +43,11 @@ supplied by Circulax at simulation time.
 For each quadrature, an independent matched source contributes:
 
 ```verilog
-OpticalFlow(p) <+ OpticalPotential(p)/r0 - 2*u/sqrt(r0);
+OpticalFlow(p) <+ OpticalPotential(p)/reference_p - 2*u/sqrt(reference_p);
 ```
 
-With `U=sqrt(r0)*(a+b)` and `J=(a-b)/sqrt(r0)`, this enforces `b=u` while absorbing
-returns. For complex `u=ur+j*ui`, emitted power is `ur*ur+ui*ui` watts. There is
+With `U=sqrt(reference_p)*(a+b)` and `J=(a-b)/sqrt(reference_p)`, this enforces
+`b=u` while absorbing returns. For complex `u=ur+j*ui`, emitted power is `ur*ur+ui*ui` watts. There is
 no special optical-source runtime primitive. Ordinary VA produces F/Q and unknown
 Jacobians, which OSDI hosts execute.
 
@@ -82,8 +82,14 @@ binary catalog or establish general Touchstone support.
 ## Per-port coordinate references
 
 The source catalog now declares `reference_p0,...`, one scalar for each complex
-optical mode, defaulting to legacy `r0=1`. Manifest bindings export the actual
-ordered names in `optical_port_references`; hosts lower the logical
+optical mode, defaulting directly to `GPDK_OPTICAL_REFERENCE`. The shared
+`photonic_disciplines.vams` defines this macro as `1.0` Ohm unless overridden
+before inclusion, for example with `` `define GPDK_OPTICAL_REFERENCE 50.0 ``
+in a wrapper that includes the model source.
+There is no shared `r0` parameter or reference circuit input. This alpha API
+change intentionally removes scalar-reference broadcasting. Manifest bindings
+for native and browser targets export the actual ordered names in
+`optical_port_references`; hosts lower the logical
 `port_references` array through that metadata. Example ports `p,q,r,s` use slots
 `reference_p,reference_q,reference_r,reference_s`. Each value covers both I/Q
 coordinates and must be finite and positive. The host validates conflicts and
@@ -93,4 +99,4 @@ inserting physical reflection or silently renormalizing S data.
 The source examples add a constant-index negative-phase waveguide, an asymmetric
 complex two-port and a lossless four-port coupler. The catalog's first-order and delayed waveguide remains available. New source
 and metadata need newly qualified artifacts; these edits do not publish wheels,
-change defaults or establish browser/performance qualification.
+establish browser/performance qualification or change already published artifacts.

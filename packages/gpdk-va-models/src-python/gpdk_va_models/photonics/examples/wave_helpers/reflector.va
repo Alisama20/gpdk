@@ -4,8 +4,7 @@ module helper_reflector(p);
     inout [1:0] p;
     optical [1:0] p;
     optical_amplitude [1:0] ap;
-    parameter real r0=1 from (0:inf);
-    parameter real reference_p=r0 from (0:inf);
+    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
     parameter real rho=0.5 from [-1:1];
     analog begin
         `WAVE_PORT(p,ap,rho*OpticalAmplitude(ap[0]),rho*OpticalAmplitude(ap[1]),reference_p)

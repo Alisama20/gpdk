@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// Optical coordinates retain the common-real-r0 power-wave normalization.
+// Optical coordinates use a real positive reference per complex port.
 `ifndef GPDK_PHOTONIC_DISCIPLINES
 `define GPDK_PHOTONIC_DISCIPLINES
+
+// Default coordinate reference in Ohm; callers may override before inclusion.
+`ifndef GPDK_OPTICAL_REFERENCE
+`define GPDK_OPTICAL_REFERENCE 1.0
+`endif
+
 nature cl_optical_potential;
     units = "sqrt(W*Ohm)";
     access = OpticalPotential;

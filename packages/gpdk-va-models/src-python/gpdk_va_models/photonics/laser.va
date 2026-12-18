@@ -6,8 +6,7 @@
 module cl_laser(p0_re, p0_im);
     inout p0_re, p0_im;
     optical p0_re, p0_im;
-    (* type="instance" *) parameter real r0=1;
-    (* type="instance" *) parameter real reference_p0=r0 from (0:inf);
+    (* type="instance" *) parameter real reference_p0=`GPDK_OPTICAL_REFERENCE from (0:inf);
     (* type="instance" *) parameter real power_dBm=10;
     (* type="instance" *) parameter real wavelength_nm=1550;
     (* type="instance" *) parameter real reference_wavelength_nm=1550;

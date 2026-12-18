@@ -139,21 +139,28 @@ normal version-bump and release process.
 
 ## Per-port coordinate references
 
-Photonic catalog sources retain `r0=1` for legacy broadcasting and declare one
-`reference_p0,...` scalar slot per ordered complex optical mode, each defaulting
-to `r0`. Native manifest model bindings export their ordered
-`optical_port_references` list. Logical host APIs may bind a `port_references`
-array to these slots; controls, quadratures and internal incident unknowns do not
-increase its cardinality. Array validation, explicit conflicting-input rejection,
-connection compatibility and retained preparation belong to the host. Raw VA
-parameter defaults provide legacy compatibility without implementing host policy.
-Source changes require rebuilt, freshly qualified artifacts and manifest pins;
-existing published artifact identities and production defaults are unchanged.
-The catalog's `canonical_contract` records the historical scalar-law comparison;
-the additive per-port source contract is declared at the model entry's top level.
+Photonic catalog sources declare one `reference_p0,...` parameter per ordered
+complex optical mode. Each defaults directly to `GPDK_OPTICAL_REFERENCE`, defined
+as `1.0` Ohm in `photonic_disciplines.vams`. There is no shared `r0` parameter.
+Set an individual reference through its declared parameter, or define the macro
+before inclusion to change the common compile-time default, for example with
+`` `define GPDK_OPTICAL_REFERENCE 50.0 `` in a wrapper that includes the model
+source. All references must be finite and
+positive; callers must use compatible references at connected boundaries.
+Changing a coordinate reference does not renormalize authored S data.
 
-Browser pack generation deliberately omits the explicit scalar-slot metadata:
-its existing adapter retains scalar-r0 broadcast and the per-port extension is
-not qualified there. Keep all browser reference slots at their `r0` defaults;
-independently setting them requires separate browser transport and analysis
-qualification. Native compilation or verification does not extend that scope.
+Native and browser manifest model bindings export the ordered
+`optical_port_references` parameter names. Logical host APIs may bind an array
+through that metadata; there are no reference circuit inputs or extra matrix
+unknowns. Controls, quadratures and internal incident unknowns do not increase
+the reference-array cardinality. Array validation, connection compatibility and
+retained preparation belong to the host.
+
+This is a breaking source API change during alpha. Hosts must bind the declared
+per-port parameters; scalar-reference broadcasting is no longer supported by
+these sources. Rebuild and qualify artifacts and refresh manifest pins before
+release. A custom compile-time default also requires matching catalog defaults
+and qualification for that build. The catalog's `canonical_contract` remains a
+historical law comparison; the current parameter interface is recorded at each
+model entry's top level. Browser transport and analysis require qualification
+with the new per-port interface; native checks do not establish browser support.

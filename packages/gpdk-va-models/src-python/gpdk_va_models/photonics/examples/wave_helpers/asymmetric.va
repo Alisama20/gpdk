@@ -5,9 +5,8 @@ module helper_asymmetric(p, q);
     inout [1:0] p, q;
     optical [1:0] p, q;
     optical_amplitude [1:0] ap, aq;
-    parameter real r0=1 from (0:inf);
-    parameter real reference_p=r0 from (0:inf);
-    parameter real reference_q=r0 from (0:inf);
+    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    parameter real reference_q=`GPDK_OPTICAL_REFERENCE from (0:inf);
     real par, pai, pbr, pbi, qar, qai, qbr, qbi;
     `include "optical_math.vams"
     analog begin

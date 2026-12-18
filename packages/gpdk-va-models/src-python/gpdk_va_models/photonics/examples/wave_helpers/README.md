@@ -32,22 +32,22 @@ compiled model descriptors retain their established identities.
 There is no optical-source keyword. For each quadrature, the macro expands to:
 
 ```verilog
-OpticalFlow(p) <+ OpticalPotential(p)/r0 - 2*u/sqrt(r0);
+OpticalFlow(p) <+ OpticalPotential(p)/reference_p - 2*u/sqrt(reference_p);
 ```
 
-With flow entering the device and positive real reference `r0`,
-`U=sqrt(r0)*(a+b)` and `J=(a-b)/sqrt(r0)`. Substitution gives **`b=u`**, independently
-of the returning wave `a`. The source emits `u_re+j*u_im` in `sqrt(W)` and absorbs
+With flow entering the device and positive real reference `reference_p`,
+`U=sqrt(reference_p)*(a+b)` and `J=(a-b)/sqrt(reference_p)`. Substitution gives
+**`b=u`**, independently of the returning wave `a`. The source emits `u_re+j*u_im` in `sqrt(W)` and absorbs
 returns. Its emitted power is `u_re*u_re+u_im*u_im` watts, with no factor of one
 half. Net power into any port is `Re(U*conj(J))=|a|^2-|b|^2`.
 This matched outgoing-wave source differs from an ideal total-field source
-fixing `U/sqrt(r0)`.
+fixing `U/sqrt(reference_p)`.
 
 The actual source's entire analog block is:
 
 ```verilog
 analog begin
-    `SOURCE(p,ur+V(drive_re),ui+V(drive_im),r0)
+    `SOURCE(p,ur+V(drive_re),ui+V(drive_im),reference_p)
 end
 ```
 
@@ -206,24 +206,30 @@ derivatives, a reflected-power root, and the RC initial-value solution. The
 
 The provider-independent logical input is `port_references`, one finite positive
 real per complex optical mode. In these examples, `p,q,r,s` correspond in order
-to `reference_p,reference_q,reference_r,reference_s`; each parameter defaults to
-legacy `r0`, which defaults to one. Each scalar applies to both I/Q terminals.
+to `reference_p,reference_q,reference_r,reference_s`. Each defaults directly to
+`GPDK_OPTICAL_REFERENCE`, defined as `1.0` Ohm in `photonic_disciplines.vams`.
+To change the common compile-time default, define the macro before inclusion:
+`` `define GPDK_OPTICAL_REFERENCE 50.0 `` in a wrapper that includes the model
+source.
+Each parameter can also be overridden individually and applies to both I/Q terminals.
+There is no shared `r0` parameter and no reference circuit input.
 The catalog instead names slots `reference_p0,...` after its `p0_re,p0_im,...`
-pairs. The generated native pack binding exports `optical_port_references`, the ordered
-actual parameter names. Empty metadata is the legacy scalar-r0 compatibility
-contract; a host must not infer this list from a spelling convention.
+pairs. Generated native and browser pack bindings export
+`optical_port_references`, the ordered actual parameter names. A host must use
+this metadata rather than infer the list from a spelling convention.
 
 For each port, `U_i=sqrt(R_i)*(a_i+b_i)` and `J_i=(a_i-b_i)/sqrt(R_i)`.
 These are coordinate references, distinct from physical modal impedance and the
 normalization of supplied S data. Changing a reference does not infer a taper
 reflection. Connected boundaries must use compatible declared conventions and
 references, or an explicitly qualified conversion. The examples insert none.
-Hosts own array cardinality/finite/positive validation, compatibility conflicts,
-connected-endpoint checks, prepared binding and observation invalidation. An
-explicit logical array conflicting with an explicitly supplied legacy scalar or
-scalar slot must reject; direct raw-VA parameter assignment does not implement
-that host policy. The examples retain model-scoped parameters; catalog parameters
-are instance-scoped. No OSDI ABI change or array parameter is required.
+Hosts own array cardinality/finite/positive validation, connected-endpoint
+checks, prepared binding and observation invalidation. An explicit logical
+array conflicting with explicitly supplied per-port parameters must reject;
+direct raw-VA parameter assignment does not implement that host policy. The examples retain model-scoped parameters; catalog parameters
+are instance-scoped. No OSDI ABI change or array parameter is required. This alpha API intentionally
+drops scalar-reference broadcasting. Custom macro defaults require matching
+catalog defaults and freshly qualified artifacts.
 
 `constant_waveguide.va` is the bounded nondispersive, memoryless negative-phase
 law, derived from the existing public Apache-2.0 GPDK waveguide example. It does

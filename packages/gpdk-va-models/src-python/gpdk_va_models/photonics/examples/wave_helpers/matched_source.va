@@ -7,8 +7,7 @@ module helper_matched_source(p, drive);
     inout drive;
     optical [1:0] p;
     electrical drive;
-    parameter real r0=1 from (0:inf);
-    parameter real reference_p=r0 from (0:inf);
+    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
     parameter real ur=0;
     parameter real ui=0;
     analog begin

@@ -1,6 +1,6 @@
 # Inline optical table experiment
 
-This is an uncommitted authoring experiment, outside the production catalog and
+This is an authoring experiment, outside the production catalog and
 the package-data inventory. It proposes no public GPDK API or publication.
 
 `device.va` contains its own synthetic optical S data at the top. It includes the
@@ -39,6 +39,10 @@ default; `outside=0` clamps. The table bounds are its first/last rows, here
 interpolates linearly in real/imaginary parts against Hz on adjacent intervals;
 exact knots and endpoint clamps assign the stored coefficients directly.
 `SROW2` consumes the scalar outputs and the existing wave macros stamp F/Q.
+The ordered port references are `reference_p,reference_q`; both default to the
+`GPDK_OPTICAL_REFERENCE` macro, defined as `1.0` Ohm in
+`photonic_disciplines.vams`. There is no shared `r0` parameter. Callers must bind
+the per-port parameters to the references used for the authored S data. Changing these parameters does not renormalize S.
 
 ## Explicit units and pair encodings
 
@@ -90,54 +94,28 @@ accepted temporal history. The caller must supply finite literal data, one
 reject missing/extra first rows, nonincreasing frequencies, too few rows and
 invalid policy. They do not validate finiteness of arbitrary macro expressions.
 
-There is **one table context per module**. The `s2p_*` variables and
-`s11r/s11i/.../s22r/s22i` destinations are reserved. Coefficients and query must
-not alias this scratch. No claim is made for all compilers; the exact pinned
-OpenVAF-r build and installed Circulox host are identified in the receipt.
+There is **one table context per module**. All helper variables, including the
+`s2p_s11r/s2p_s11i/.../s2p_s22r/s2p_s22i` destinations, use the reserved
+`s2p_*` prefix. Coefficients and query must not alias this scratch.
 
-From Circulox, choose fresh output and explicit source/compiler paths:
+## Compilation and verification
+
+Compile the example from the repository root with OpenVAF-r:
 
 ```sh
-pixi run python tools/inline_optical_table.py \
-  --openvaf /path/to/pinned/openvaf-r \
-  --compiler-source-root /path/to/its/source \
-  --sources /path/to/photonics/examples/inline_table \
-  --photonics /path/to/photonics \
-  --work build/NEW_INLINE_TABLE --evidence build/NEW_INLINE_TABLE.json
+openvaf-r \
+  -I packages/gpdk-va-models/src-python/gpdk_va_models/photonics \
+  packages/gpdk-va-models/src-python/gpdk_va_models/photonics/examples/inline_table/device.va \
+  -o /tmp/inline_table_device.osdi
 ```
 
-The main source is compiled unchanged. Python builds the trusted manifest,
-authors equivalent unit/encoding test fixtures and drives public analysis tests.
-It supplies no simulation implementation. The consumer needs OSDI
-binaries/metadata; it needs neither this source/include tree nor Python to
-evaluate the compiled model.
+Compiler success alone does not qualify a model for a simulation host or
+analysis. A compatible OSDI host must verify interpolation at knots and interior
+points, bounds policies, units and pair encodings, coefficient ordering, and
+power normalization with the declared per-port references. Host compatibility
+and numerical qualification are separate requirements from compilation.
 
-The bounded native proof passes 294 comparisons and seven expected setup
-rejections: nonuniform carrier-SP interpolation, complex reflection/transmission
-ordering, both bounds policies, coherent DC and power normalization at
-`r0=0.25,7,50`, retained nonmonotone rebinding, two compatible lanes, I/Q AC and
-smooth time, plus malformed-row and policy failures. The Circulox receipt is
-`specs/evidence/inline-optical-table-20261216.json`; its recorded study is
-`examples/studies/touchstone_va.ipynb`.
-
-The additive 17 December format proof retains those cases and checks all twelve
-frequency-unit/encoding combinations through public carrier SP, including
-nonmonotone rebinding, exact knots, interior points and both bounds policies.
-It also checks mixed row/query units and a +170/-170 degree phase-wrap fixture
-with zero reflection. It passes 1,138 comparisons and 37 expected rejections,
-including invalid unit/encoding selectors and negative MA magnitude. The separate receipt is
-`specs/evidence/inline-optical-table-formats-20261217.json` in Circulox. This does
-not admit the separate file reader or extend the two-port table to N ports.
-
-A separate rebuild of the latest local `mb-experimental-gdsf` at `7bd62267`
-compiles all 25 fixtures. The currently installed Circulox host rejects the newer
-artifact metadata before numerical evaluation; see Circulox issue #416 and
-`specs/evidence/inline-optical-table-latest-compiler-20261217.json`. The successful
-format receipt above uses the older pinned compiler, not this new binary. No
-artifact flags or host admission checks were altered to make the fixtures run.
-
-The model is deliberately **memoryless at a fixed carrier**. Physical AC/time
-checks exercise that interpretation; optical spectral dispersion, group delay,
-both physical modulation sidebands and causal broadband realization remain
-separate gates. The scalar OSDI adapter gives unknown Jacobians, not native D56
-batch arithmetic/SIMD or parameter AD. There is no new engine/provider admission.
+The model is deliberately **memoryless at a fixed carrier**. Optical spectral
+dispersion, group delay, both physical modulation sidebands and causal broadband
+realization require separate validation. The inline example remains outside the
+published binary catalog.

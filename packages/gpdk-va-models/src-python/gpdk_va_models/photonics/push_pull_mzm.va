@@ -9,10 +9,9 @@ module cl_push_pull_mzm(p0_re, p0_im, p1_re, p1_im, p2_re, p2_im, drive_p, drive
     optical p0_re, p0_im, p1_re, p1_im, p2_re, p2_im;
     electrical drive_p, drive_n, vf, x, z;
     optical_amplitude a0r,a0i,a1r,a1i,a2r,a2i;
-    (* type="instance" *) parameter real r0=1.0;
-    (* type="instance" *) parameter real reference_p0=r0 from (0:inf);
-    (* type="instance" *) parameter real reference_p1=r0 from (0:inf);
-    (* type="instance" *) parameter real reference_p2=r0 from (0:inf);
+    (* type="instance" *) parameter real reference_p0=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    (* type="instance" *) parameter real reference_p1=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    (* type="instance" *) parameter real reference_p2=`GPDK_OPTICAL_REFERENCE from (0:inf);
     (* type="instance" *) parameter real f3db_Hz=35000000000.0;
     (* type="instance" *) parameter real vpi_V=1.0;
     (* type="instance" *) parameter real bias_phase_rad=0.0;
