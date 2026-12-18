@@ -278,7 +278,9 @@ def write_project(root: pathlib.Path, gpdk_layer_map: pathlib.Path | None) -> No
     (root / "route.pic.yml.tmpl").write_text(YAML_ROUTE, encoding="utf-8")
 
 
-def parse_gpdk_layer_map(path: pathlib.Path | None) -> list[tuple[str, tuple[int, int]]]:
+def parse_gpdk_layer_map(
+    path: pathlib.Path | None,
+) -> list[tuple[str, tuple[int, int]]]:
     """``(name, (layer, datatype))`` of every ``NAME: Layer = (a, b)`` in ``class LAYER``."""
     if path is None or not path.is_file():
         return []
@@ -296,8 +298,10 @@ def parse_gpdk_layer_map(path: pathlib.Path | None) -> list[tuple[str, tuple[int
 
 
 def find_repo_root() -> pathlib.Path | None:
-    """The checkout this file sits in: the nearest parent with ``gpdk/layer_map.py``
-    *and* a ``pyproject.toml`` (a copy under ``plan-gf10/proposed`` has no pyproject).
+    """Find the checkout this file sits in.
+
+    It is the nearest parent with ``gpdk/layer_map.py`` *and* a ``pyproject.toml``
+    (a copy under ``plan-gf10/proposed`` has no pyproject).
     """
     for parent in pathlib.Path(__file__).resolve().parents:
         if (parent / "pyproject.toml").is_file() and (
@@ -309,7 +313,11 @@ def find_repo_root() -> pathlib.Path | None:
 
 def find_baseline(root: pathlib.Path | None) -> pathlib.Path | None:
     """The 9.51 build's meta.json (``build_cells.py --out build/gf10/baseline-9.51``)."""
-    candidates = [pathlib.Path(os.environ["PROBE_BASELINE"])] if os.environ.get("PROBE_BASELINE") else []
+    candidates = (
+        [pathlib.Path(os.environ["PROBE_BASELINE"])]
+        if os.environ.get("PROBE_BASELINE")
+        else []
+    )
     if root is not None:
         candidates += [
             root / "build" / "gf10" / "baseline-9.51" / "meta.json",
@@ -327,20 +335,24 @@ class Result:
     """Evidence of one item: ``expect`` lines decide PASS/FAIL, ``note`` lines do not."""
 
     def __init__(self, informational: bool = False) -> None:
+        """Start with no evidence; ``informational`` items never FAIL."""
         self.ok = True
         self.informational = informational
         self.lines: list[str] = []
 
     def note(self, text: str) -> None:
+        """Record a line of evidence that does not decide the result."""
         self.lines.append(f"     {text}")
 
     def expect(self, condition: object, text: str) -> bool:
+        """Record a line of evidence; a false ``condition`` makes the item FAIL."""
         self.lines.append(f"  {'ok  ' if condition else 'FAIL'} {text}")
         self.ok = self.ok and bool(condition)
         return bool(condition)
 
     @property
     def status(self) -> str:
+        """``PASS``, ``FAIL`` or ``INFO``."""
         if self.informational:
             return "INFO"
         return "PASS" if self.ok else "FAIL"
@@ -350,6 +362,8 @@ ITEMS: list[tuple[int, str, bool, object]] = []
 
 
 def item(number: int, title: str, informational: bool = False):
+    """Register a probe function as item ``number`` of the report."""
+
     def decorate(func):
         ITEMS.append((number, title, informational, func))
         return func
@@ -366,11 +380,15 @@ def recording():
 
 
 def fmt_warnings(caught, limit: int = 3) -> str:
+    """Format the first ``limit`` recorded warnings on one line."""
     texts = [f"{w.category.__name__}: {str(w.message)[:300]}" for w in caught]
-    return "; ".join(texts[:limit]) + (f" (+{len(texts) - limit} more)" if len(texts) > limit else "")
+    return "; ".join(texts[:limit]) + (
+        f" (+{len(texts) - limit} more)" if len(texts) > limit else ""
+    )
 
 
 def short(exc: BaseException, limit: int = 220) -> str:
+    """One-line text of an exception, cut at ``limit`` characters."""
     return f"{type(exc).__name__}: {str(exc)[:limit]}".replace("\n", " ")
 
 
@@ -409,6 +427,7 @@ def gpdk_like_layer_map():
 
 @item(1, "LayerMap declaration form (class form, aliases, iteration)")
 def probe_layer_map(r: Result) -> None:
+    """Item 1: how a ``LayerMap`` is declared, aliases, iteration."""
     import gdsfactory as gf
     import gdsfactory.gpdk.layer_map as core_map
     from gdsfactory.technology.layer_map import Layer, LayerMap
@@ -426,7 +445,10 @@ def probe_layer_map(r: Result) -> None:
         PORT: Layer = (1, 10)
         WG_PIN: Layer = (1, 10)
 
-    r.expect(not isinstance(Small, type), f"`class X(LayerMap)` evaluates to a value: {type(Small).__name__}")
+    r.expect(
+        not isinstance(Small, type),
+        f"`class X(LayerMap)` evaluates to a value: {type(Small).__name__}",
+    )
     r.expect(
         len(Small) == 5 if hasattr(Small, "__len__") else False,
         f"all 5 annotated entries kept, including 2 aliased pairs (len={len(Small) if hasattr(Small, '__len__') else '?'})",
@@ -435,12 +457,21 @@ def probe_layer_map(r: Result) -> None:
     r.note(f"X.WG -> {wg!r} ({type(wg).__name__})")
     r.expect(pair_of(wg) == (1, 0), "X.WG reads as the pair (1, 0)")
     r.expect(wg == (1, 0), "X.WG == (1, 0)")
-    r.expect(hash(wg) == hash((1, 0)), "hash(X.WG) == hash((1, 0)) (usable as dict key next to tuples)")
+    r.expect(
+        hash(wg) == hash((1, 0)),
+        "hash(X.WG) == hash((1, 0)) (usable as dict key next to tuples)",
+    )
     table = {Small.PORT: "optical", Small.WG: "optical"}
-    r.expect(table.get((1, 10)) == "optical", "dict keyed by X.PORT is found with the tuple (1, 10)")
+    r.expect(
+        table.get((1, 10)) == "optical",
+        "dict keyed by X.PORT is found with the tuple (1, 10)",
+    )
 
     # 1b: two names for one pair.
-    r.expect(Small.M3 == Small.MTOP and Small.PORT == Small.WG_PIN, "aliases M3/MTOP and PORT/WG_PIN both readable and equal")
+    r.expect(
+        Small.M3 == Small.MTOP and Small.PORT == Small.WG_PIN,
+        "aliases M3/MTOP and PORT/WG_PIN both readable and equal",
+    )
     try:
         back = Small.get_layer_name((49, 0))
         r.note(f"reverse lookup of (49, 0) names it {back!r} (M3 or MTOP)")
@@ -452,8 +483,13 @@ def probe_layer_map(r: Result) -> None:
     try:
         elements = list(Small)
         r.note(f"iterating X yields {type(elements[0]).__name__}: {elements[:3]!r}")
-        has_attrs = all(hasattr(e, a) for e in elements for a in ("name", "layer", "datatype"))
-        r.expect(has_attrs, "iterating yields objects with .name .layer .datatype (test_drift as written)")
+        has_attrs = all(
+            hasattr(e, a) for e in elements for a in ("name", "layer", "datatype")
+        )
+        r.expect(
+            has_attrs,
+            "iterating yields objects with .name .layer .datatype (test_drift as written)",
+        )
     except Exception as exc:  # noqa: BLE001
         r.expect(False, f"iterating X raised {short(exc)}")
     try:
@@ -468,12 +504,19 @@ def probe_layer_map(r: Result) -> None:
     if ours:
         theirs = {k: pair_of(v) for k, v in gf.gpdk.LAYER.items()}
         missing = {k: v for k, v in theirs.items() if ours.get(k) != v}
-        r.note(f"core gf.gpdk.LAYER has {len(theirs)} names; GPDK's class LAYER has {len(ours)}")
-        r.expect(not missing, f"every core name is in GPDK with the same pair (differences: {missing})")
+        r.note(
+            f"core gf.gpdk.LAYER has {len(theirs)} names; GPDK's class LAYER has {len(ours)}"
+        )
+        r.expect(
+            not missing,
+            f"every core name is in GPDK with the same pair (differences: {missing})",
+        )
         extra = sorted(set(ours) - set(theirs))
         r.note(f"names only GPDK has ({len(extra)}): {extra}")
     else:
-        r.note("GPDK's gpdk/layer_map.py not found next to this file: core-vs-GPDK pair check skipped")
+        r.note(
+            "GPDK's gpdk/layer_map.py not found next to this file: core-vs-GPDK pair check skipped"
+        )
 
     # 1e: a project-level class LAYER(LayerMap) is the layer map its cells resolve names in.
     sys.path.insert(0, str(pathlib.Path.cwd()))
@@ -486,11 +529,14 @@ def probe_layer_map(r: Result) -> None:
             f"layer name only the project map knows (CUSTOM) resolves inside a project cell: layer_pairs={pairs}",
         )
     except BaseException as exc:  # noqa: BLE001
-        r.expect(False, f"project cell drawing on layer name 'CUSTOM' raised {short(exc)}")
+        r.expect(
+            False, f"project cell drawing on layer name 'CUSTOM' raised {short(exc)}"
+        )
 
 
 @item(2, "LogicalLayer operators (- & |), LayerLevel, LayerStack, processes")
 def probe_layer_stack(r: Result) -> None:
+    """Item 2: ``LogicalLayer`` operators and the layer stack API."""
     from gdsfactory.technology import DerivedLayer, LayerLevel, LayerStack, LogicalLayer
     from gdsfactory.technology.processes import (  # noqa: F401
         Anneal,
@@ -501,7 +547,10 @@ def probe_layer_stack(r: Result) -> None:
         ProcessStep,
     )
 
-    r.expect(True, "gdsfactory.technology.processes: Anneal Etch Grow ImplantPhysical Planarize ProcessStep import")
+    r.expect(
+        True,
+        "gdsfactory.technology.processes: Anneal Etch Grow ImplantPhysical Planarize ProcessStep import",
+    )
     layers = gpdk_like_layer_map()
     a = LogicalLayer(layer=layers.WG)
     b = LogicalLayer(layer=layers.M3)
@@ -515,7 +564,10 @@ def probe_layer_stack(r: Result) -> None:
     ):
         try:
             value = make()
-            r.expect(isinstance(value, DerivedLayer), f"{label} -> {type(value).__name__} operation={getattr(value, 'operation', '?')!r}")
+            r.expect(
+                isinstance(value, DerivedLayer),
+                f"{label} -> {type(value).__name__} operation={getattr(value, 'operation', '?')!r}",
+            )
         except Exception as exc:  # noqa: BLE001
             r.expect(False, f"{label} raised {short(exc)}")
     try:
@@ -531,11 +583,19 @@ def probe_layer_stack(r: Result) -> None:
             info={"ion": "P", "concentration": 5e17},
         )
         stack = LayerStack(layers={"core": level})
-        r.expect(stack.layers["core"].thickness == 0.22, "LayerLevel(... sidewall_angle, width_to_z, derived_layer, info) and LayerStack(layers=) build; .layers['core'].thickness reads back")
-        r.note(f"LayerStack members with 'dump': {[m for m in dir(stack) if 'dump' in m or m.startswith('to_')]}")
+        r.expect(
+            stack.layers["core"].thickness == 0.22,
+            "LayerLevel(... sidewall_angle, width_to_z, derived_layer, info) and LayerStack(layers=) build; .layers['core'].thickness reads back",
+        )
+        r.note(
+            f"LayerStack members with 'dump': {[m for m in dir(stack) if 'dump' in m or m.startswith('to_')]}"
+        )
         try:
             dumped = stack.model_dump()
-            r.expect("layers" in dumped, f"LayerStack.model_dump()['layers'] (tests/test_layer_stack.py:48) -> keys {list(dumped)[:4]}")
+            r.expect(
+                "layers" in dumped,
+                f"LayerStack.model_dump()['layers'] (tests/test_layer_stack.py:48) -> keys {list(dumped)[:4]}",
+            )
         except Exception as exc:  # noqa: BLE001
             r.expect(False, f"LayerStack.model_dump() raised {short(exc)}")
     except Exception as exc:  # noqa: BLE001
@@ -545,16 +605,24 @@ def probe_layer_stack(r: Result) -> None:
     map_path = os.environ.get("PROBE_GPDK_LAYER_MAP")
     stack_path = os.environ.get("PROBE_GPDK_LAYER_STACK")
     if not (map_path and stack_path and pathlib.Path(stack_path).is_file()):
-        r.note("gpdk/layer_stack.py not found next to this file: executing it unchanged was skipped")
+        r.note(
+            "gpdk/layer_stack.py not found next to this file: executing it unchanged was skipped"
+        )
         return
     import types
 
-    saved = {name: sys.modules.get(name) for name in ("gpdk", "gpdk.layer_map", "gpdk.layer_stack")}
+    saved = {
+        name: sys.modules.get(name)
+        for name in ("gpdk", "gpdk.layer_map", "gpdk.layer_stack")
+    }
     try:
         package = types.ModuleType("gpdk")
         package.__path__ = []
         sys.modules["gpdk"] = package
-        for name, path in (("gpdk.layer_map", map_path), ("gpdk.layer_stack", stack_path)):
+        for name, path in (
+            ("gpdk.layer_map", map_path),
+            ("gpdk.layer_stack", stack_path),
+        ):
             spec = importlib.util.spec_from_file_location(name, path)
             module = importlib.util.module_from_spec(spec)
             sys.modules[name] = module
@@ -564,28 +632,48 @@ def probe_layer_stack(r: Result) -> None:
         stack = stack_module.get_layer_stack()
         materials = {name: level.material for name, level in stack.layers.items()}
         r.expect(
-            len(materials) == 28 and materials["core"] == "Si" and materials["box"] == "SiO2" and materials["nitride"] == "SiN",
+            len(materials) == 28
+            and materials["core"] == "Si"
+            and materials["box"] == "SiO2"
+            and materials["nitride"] == "SiN",
             f"gpdk/layer_stack.py runs unchanged on {pathlib.Path(map_path).as_posix()}: {len(materials)} levels (tests/test_layer_stack.py expects 28), core={materials.get('core')}, box={materials.get('box')}, nitride={materials.get('nitride')}",
         )
         derived = stack.layers["np"]
-        r.note(f"a doping level built with `LogicalLayer(layer=...) & silicon`: layer={derived.layer!r}")
+        r.note(
+            f"a doping level built with `LogicalLayer(layer=...) & silicon`: layer={derived.layer!r}"
+        )
         steps = stack_module.get_process()
         r.expect(
             len(steps) > 0,
             f"get_process() builds {len(steps)} steps ({sorted({type(s).__name__ for s in steps})}); steps with .material: {sum(hasattr(s, 'material') for s in steps)} (test expects 5)",
         )
         serialized = stack.to_dict()
-        keys = list(serialized)[:6] if isinstance(serialized, dict) else type(serialized).__name__
+        keys = (
+            list(serialized)[:6]
+            if isinstance(serialized, dict)
+            else type(serialized).__name__
+        )
         r.note(f"LayerStack.to_dict() -> {type(serialized).__name__} with keys {keys}")
         try:
             # to_dict() is keyed by level name; model_dump() wrapped the same dict in {"layers": ...}
             levels = serialized.get("layers", serialized)
-            ok = [levels[n]["material"] for n in ("core", "box", "nitride")] == ["Si", "SiO2", "SiN"]
-            r.expect(ok, f"LayerStack.to_dict()[level]['material'] gives Si/SiO2/SiN for core/box/nitride (what test_layer_stack.py:48-52 reads from model_dump()['layers']); 'layers' wrapper present: {'layers' in serialized}")
+            ok = [levels[n]["material"] for n in ("core", "box", "nitride")] == [
+                "Si",
+                "SiO2",
+                "SiN",
+            ]
+            r.expect(
+                ok,
+                f"LayerStack.to_dict()[level]['material'] gives Si/SiO2/SiN for core/box/nitride (what test_layer_stack.py:48-52 reads from model_dump()['layers']); 'layers' wrapper present: {'layers' in serialized}",
+            )
         except Exception as exc:  # noqa: BLE001
-            r.expect(False, f"LayerStack.to_dict()[level]['material'] raised {short(exc)}")
+            r.expect(
+                False, f"LayerStack.to_dict()[level]['material'] raised {short(exc)}"
+            )
     except BaseException as exc:  # noqa: BLE001
-        r.expect(False, f"executing gpdk/layer_stack.py unchanged raised {short(exc, 300)}")
+        r.expect(
+            False, f"executing gpdk/layer_stack.py unchanged raised {short(exc, 300)}"
+        )
     finally:
         for name, value in saved.items():
             if value is None:
@@ -596,16 +684,21 @@ def probe_layer_stack(r: Result) -> None:
 
 @item(3, "gf.Pdk: fields, prefix, constructor keywords, subclassing")
 def probe_pdk(r: Result) -> None:
+    """Item 3: fields, keyword arguments and subclassing of ``gf.Pdk``."""
     import gdsfactory as gf
 
     importlib.import_module("probepkg.cells")
     names = [f.name for f in dataclasses.fields(gf.Pdk)]
-    r.note(f"gf.Pdk is a dataclass: {dataclasses.is_dataclass(gf.Pdk)}; fields: {names}")
+    r.note(
+        f"gf.Pdk is a dataclass: {dataclasses.is_dataclass(gf.Pdk)}; fields: {names}"
+    )
     r.expect(
         hasattr(gf.Pdk, "model_copy") and hasattr(gf.Pdk, "model_dump"),
         "gf.Pdk has the pydantic surface (model_copy, model_dump) that tests/test_tech.py:27-40 uses",
     )
-    r.note(f"pydantic installed in this environment: {importlib.util.find_spec('pydantic') is not None}")
+    r.note(
+        f"pydantic installed in this environment: {importlib.util.find_spec('pydantic') is not None}"
+    )
 
     # keyword acceptance; GPDK passes all of these today
     wanted = {
@@ -620,7 +713,14 @@ def probe_pdk(r: Result) -> None:
         "port_cross_sections": {},
         "prefix": "probepkg",
     }
-    must_work = {"cells", "constants", "layer_transitions", "connectivity", "routing_strategies", "materials_index"}
+    must_work = {
+        "cells",
+        "constants",
+        "layer_transitions",
+        "connectivity",
+        "routing_strategies",
+        "materials_index",
+    }
     for key, value in wanted.items():
         with recording() as caught:
             try:
@@ -631,7 +731,9 @@ def probe_pdk(r: Result) -> None:
             except Exception as exc:  # noqa: BLE001
                 outcome = short(exc)
         clean = outcome == "accepted" and not caught
-        text = f"Pdk({key}=...) -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else "")
+        text = f"Pdk({key}=...) -> {outcome}" + (
+            f"; warned: {fmt_warnings(caught)}" if caught else ""
+        )
         if key in must_work or key in ("containers", "models"):
             r.expect(clean, text)
         else:
@@ -640,11 +742,16 @@ def probe_pdk(r: Result) -> None:
     # prefix and the views
     with_prefix = gf.Pdk(name="p", prefix="probepkg")
     no_prefix = gf.Pdk(name="g")
-    r.note(f"Pdk(prefix='probepkg').cells = {with_prefix.cells!r}; names {list(with_prefix.cells)}")
+    r.note(
+        f"Pdk(prefix='probepkg').cells = {with_prefix.cells!r}; names {list(with_prefix.cells)}"
+    )
     r.note(f"Pdk() (no prefix).cells = {no_prefix.cells!r}")
     try:
         got = with_prefix.cells["straight"]
-        r.expect(got.cell_name == "probepkg.cells.straight", f"Pdk(prefix=...).cells['straight'] is unambiguous and is {got.cell_name}")
+        r.expect(
+            got.cell_name == "probepkg.cells.straight",
+            f"Pdk(prefix=...).cells['straight'] is unambiguous and is {got.cell_name}",
+        )
     except Exception as exc:  # noqa: BLE001
         r.expect(False, f"Pdk(prefix=...).cells['straight'] raised {short(exc)}")
     try:
@@ -655,7 +762,10 @@ def probe_pdk(r: Result) -> None:
 
     # constants
     pdk = gf.Pdk(name="c", constants={"wavelength": 1.55, "pad_size": (80.0, 80.0)})
-    r.expect(pdk.get_constant("wavelength") == 1.55, "Pdk(constants={dict}).get_constant('wavelength') == 1.55")
+    r.expect(
+        pdk.get_constant("wavelength") == 1.55,
+        "Pdk(constants={dict}).get_constant('wavelength') == 1.55",
+    )
 
     # subclassing, to carry material_cards
     @dataclasses.dataclass
@@ -686,7 +796,10 @@ def probe_pdk(r: Result) -> None:
 
     try:
         p2 = InitPdk(name="y", material_cards={"Si": 2})
-        r.expect(p2.material_cards == {"Si": 2}, "plain subclass with its own __init__ keeps an extra attribute")
+        r.expect(
+            p2.material_cards == {"Si": 2},
+            "plain subclass with its own __init__ keeps an extra attribute",
+        )
     except Exception as exc:  # noqa: BLE001
         r.expect(False, f"plain subclass with __init__ raised {short(exc)}")
 
@@ -703,24 +816,38 @@ def probe_pdk(r: Result) -> None:
             if needle in text and py.name not in ("pdk.py", "typings.py"):
                 hits.append(str(py.relative_to(root)).replace("\\", "/"))
         readers[needle] = sorted(hits)
-    r.note(f"files outside pdk.py/typings.py that mention layer_transitions: {readers['layer_transitions'][:8]}")
-    r.note(f"files outside pdk.py/typings.py that mention connectivity: {readers['connectivity'][:8]}")
+    r.note(
+        f"files outside pdk.py/typings.py that mention layer_transitions: {readers['layer_transitions'][:8]}"
+    )
+    r.note(
+        f"files outside pdk.py/typings.py that mention connectivity: {readers['connectivity'][:8]}"
+    )
 
 
 @item(4, "gdsfactory.containers module; where rotate90 / add_fiber_array live")
 def probe_containers(r: Result) -> None:
+    """Item 4: whether ``gdsfactory.containers`` exists and what covers its names."""
     import gdsfactory as gf
     from gdsfactory.get_factories import get_cells
 
     module = None
     try:
         module = importlib.import_module("gdsfactory.containers")
-        r.note(f"import gdsfactory.containers -> {module.__file__ if hasattr(module, '__file__') else module}")
+        r.note(
+            f"import gdsfactory.containers -> {module.__file__ if hasattr(module, '__file__') else module}"
+        )
     except Exception as exc:  # noqa: BLE001
         r.note(f"import gdsfactory.containers -> {short(exc)}")
     r.note(f"gf.containers attribute: {hasattr(gf, 'containers')}")
-    here = {name: hasattr(module, name) for name in ("rotate90", "add_fiber_array")} if module else {}
-    r.expect(module is not None and all(here.values()), f"gdsfactory.containers exists and has rotate90 and add_fiber_array: {here or 'no module'}")
+    here = (
+        {name: hasattr(module, name) for name in ("rotate90", "add_fiber_array")}
+        if module
+        else {}
+    )
+    r.expect(
+        module is not None and all(here.values()),
+        f"gdsfactory.containers exists and has rotate90 and add_fiber_array: {here or 'no module'}",
+    )
 
     candidates = {
         "gf.functions.rotate90": lambda: gf.functions.rotate90,
@@ -733,7 +860,9 @@ def probe_containers(r: Result) -> None:
     for label, get in candidates.items():
         try:
             obj = get()
-            r.note(f"{label}: found, __module__={getattr(obj, '__module__', '?')}, cell_name={getattr(obj, 'cell_name', None)}")
+            r.note(
+                f"{label}: found, __module__={getattr(obj, '__module__', '?')}, cell_name={getattr(obj, 'cell_name', None)}"
+            )
         except Exception as exc:  # noqa: BLE001
             r.note(f"{label}: {short(exc)}")
     try:
@@ -744,7 +873,9 @@ def probe_containers(r: Result) -> None:
     try:
         import gdsfactory.components.containers as cont
 
-        r.note(f"get_cells([gdsfactory.components.containers]) = {sorted(get_cells([cont]))}")
+        r.note(
+            f"get_cells([gdsfactory.components.containers]) = {sorted(get_cells([cont]))}"
+        )
     except Exception as exc:  # noqa: BLE001
         r.note(f"gdsfactory.components.containers: {short(exc)}")
     try:
@@ -755,11 +886,15 @@ def probe_containers(r: Result) -> None:
 
 @item(5, "gf.cell(check_instances=..., tags=...) and the removed schematic_function")
 def probe_cell_options(r: Result) -> None:
+    """Item 5: ``@gf.cell`` arguments GPDK's generated cells use."""
     import gdsfactory as gf
 
     with recording() as caught:
         module = importlib.import_module("probepkg.cells_ok_decorators")
-    r.expect(not caught, f"importing cells with tags=, check_instances='ignore'|True, symbol= raises no warning{': ' + fmt_warnings(caught) if caught else ''}")
+    r.expect(
+        not caught,
+        f"importing cells with tags=, check_instances='ignore'|True, symbol= raises no warning{': ' + fmt_warnings(caught) if caught else ''}",
+    )
     r.note(f"with_tags.tags = {getattr(module.with_tags, 'tags', None)!r}")
     try:
         comp = module.with_check_instances_str()
@@ -767,12 +902,14 @@ def probe_cell_options(r: Result) -> None:
     except BaseException as exc:  # noqa: BLE001
         r.expect(False, f"cell with check_instances builds: raised {short(exc)}")
     try:
-        names = [d for d in gf.factories_by_tag("probe")]
+        names = list(gf.factories_by_tag("probe"))
         r.note(f"gf.factories_by_tag('probe') -> {names}")
     except Exception as exc:  # noqa: BLE001
         r.note(f"gf.factories_by_tag raised {short(exc)}")
     # kfactory's CheckInstances enum, as the generated cells import it today
-    r.note(f"kfactory importable (generated cells import kfactory.conf.CheckInstances): {importlib.util.find_spec('kfactory') is not None}")
+    r.note(
+        f"kfactory importable (generated cells import kfactory.conf.CheckInstances): {importlib.util.find_spec('kfactory') is not None}"
+    )
 
     # schematic_function: documented as removed; look at what it does
     sys.modules.pop("probepkg.cells_legacy_decorator", None)
@@ -782,20 +919,32 @@ def probe_cell_options(r: Result) -> None:
             outcome = "accepted"
         except BaseException as exc:  # noqa: BLE001
             outcome = short(exc)
-    r.note(f"cell(schematic_function=...) -> {outcome}; warnings: {fmt_warnings(caught) or 'none'}")
-    r.expect(any(w.category.__name__ == "GdsfDivergenceWarning" for w in caught) or outcome != "accepted", "schematic_function= is reported (GdsfDivergenceWarning or an error), never silent")
+    r.note(
+        f"cell(schematic_function=...) -> {outcome}; warnings: {fmt_warnings(caught) or 'none'}"
+    )
+    r.expect(
+        any(w.category.__name__ == "GdsfDivergenceWarning" for w in caught)
+        or outcome != "accepted",
+        "schematic_function= is reported (GdsfDivergenceWarning or an error), never silent",
+    )
 
 
 @item(6, "generator inputs: getsourcefile + decorator AST + tags on core cells")
 def probe_generator_inputs(r: Result) -> None:
+    """Item 6: whether the generator can still read core cell source and decorators."""
     import gdsfactory as gf
     from gdsfactory.get_factories import get_cells
 
     fn = gf.components.bend_euler
     base = inspect.unwrap(fn)
-    r.note(f"gf.components.bend_euler: {type(fn).__name__}; unwrap is same object: {base is fn}; __module__={fn.__module__}")
+    r.note(
+        f"gf.components.bend_euler: {type(fn).__name__}; unwrap is same object: {base is fn}; __module__={fn.__module__}"
+    )
     path = inspect.getsourcefile(base)
-    r.expect(bool(path) and pathlib.Path(path).suffix == ".py", f"inspect.getsourcefile(bend_euler) -> {path}")
+    r.expect(
+        bool(path) and pathlib.Path(path).suffix == ".py",
+        f"inspect.getsourcefile(bend_euler) -> {path}",
+    )
     if not path:
         return
     tree = ast.parse(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -804,16 +953,21 @@ def probe_generator_inputs(r: Result) -> None:
         if isinstance(node, ast.FunctionDef) and node.name == base.__name__:
             decorators = [ast.unparse(d) for d in node.decorator_list]
             break
-    r.expect(bool(decorators) and any("cell" in d for d in decorators), f"AST finds `def {base.__name__}` and its decorators: {decorators}")
-    r.note(f"category by module path (`_category`): {fn.__module__.split('.')[2] if fn.__module__.count('.') >= 2 else fn.__module__}")
+    r.expect(
+        bool(decorators) and any("cell" in d for d in decorators),
+        f"AST finds `def {base.__name__}` and its decorators: {decorators}",
+    )
+    r.note(
+        f"category by module path (`_category`): {fn.__module__.split('.')[2] if fn.__module__.count('.') >= 2 else fn.__module__}"
+    )
 
     # over every core cell
     cells = get_cells([gf.components])
     total = len(cells)
-    with_source = with_def = with_tags_attr = with_deco_tags = with_legacy_kwargs = 0
+    with_source = with_def = with_tags_attr = with_deco_tags = 0
     legacy_names: dict[str, int] = {}
     parsed: dict[str, ast.Module] = {}
-    for name, obj in cells.items():
+    for obj in cells.values():
         b = inspect.unwrap(obj)
         while hasattr(b, "func"):
             b = b.func
@@ -827,7 +981,9 @@ def probe_generator_inputs(r: Result) -> None:
         if p not in parsed:
             parsed[p] = ast.parse(pathlib.Path(p).read_text(encoding="utf-8"))
         for node in ast.walk(parsed[p]):
-            if isinstance(node, ast.FunctionDef) and node.name == getattr(b, "__name__", None):
+            if isinstance(node, ast.FunctionDef) and node.name == getattr(
+                b, "__name__", None
+            ):
                 with_def += 1
                 for dec in node.decorator_list:
                     if isinstance(dec, ast.Call):
@@ -840,27 +996,46 @@ def probe_generator_inputs(r: Result) -> None:
                 break
         if getattr(obj, "tags", ()):
             with_tags_attr += 1
-    r.note(f"{total} core cells via get_cells([gf.components]); source file found for {with_source}; `def` found in AST for {with_def}")
-    r.note(f"cells whose decorator names tags=: {with_deco_tags}; cells with a non-empty `.tags` attribute: {with_tags_attr}")
-    r.note(f"decorator keywords the generator reads (schematic_function/check_instances) used by core cells: {legacy_names or 'none'}")
-    r.expect(total > 0 and with_def >= 0.95 * total, f"decorator AST is readable for >= 95% of core cells ({with_def}/{total})")
+    r.note(
+        f"{total} core cells via get_cells([gf.components]); source file found for {with_source}; `def` found in AST for {with_def}"
+    )
+    r.note(
+        f"cells whose decorator names tags=: {with_deco_tags}; cells with a non-empty `.tags` attribute: {with_tags_attr}"
+    )
+    r.note(
+        f"decorator keywords the generator reads (schematic_function/check_instances) used by core cells: {legacy_names or 'none'}"
+    )
+    r.expect(
+        total > 0 and with_def >= 0.95 * total,
+        f"decorator AST is readable for >= 95% of core cells ({with_def}/{total})",
+    )
 
 
 @item(7, "bare-name lookup when a project cell shadows a core cell")
 def probe_bare_names(r: Result) -> None:
+    """Item 7: bare-name lookup when a project cell and a core cell share a name."""
     import gdsfactory as gf
 
     importlib.import_module("probepkg.cells")
     core_name = gf.components.straight.cell_name
     r.note(f"core straight is declared as {core_name!r}")
-    for spec in ("straight", "straight_ref", "bend_euler", "probepkg.cells.straight", core_name):
+    for spec in (
+        "straight",
+        "straight_ref",
+        "bend_euler",
+        "probepkg.cells.straight",
+        core_name,
+    ):
         with recording() as caught:
             try:
                 comp = gf.get_component(spec)
                 outcome = f"ok, cell name {comp.name!r}"
             except BaseException as exc:  # noqa: BLE001
                 outcome = short(exc)
-        r.note(f"gf.get_component({spec!r}) -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""))
+        r.note(
+            f"gf.get_component({spec!r}) -> {outcome}"
+            + (f"; warned: {fmt_warnings(caught)}" if caught else "")
+        )
     try:
         bare = gf.get_component("straight")
         mine = gf.get_component("probepkg.cells.straight")
@@ -870,7 +1045,10 @@ def probe_bare_names(r: Result) -> None:
             f"get_component('straight') resolves to the project's wrapper, not core (bare={bare.name!r}, project={mine.name!r}, core={core.name!r})",
         )
     except BaseException as exc:  # noqa: BLE001
-        r.expect(False, f"get_component('straight') with a project `straight` and a core `straight`: {short(exc)}")
+        r.expect(
+            False,
+            f"get_component('straight') with a project `straight` and a core `straight`: {short(exc)}",
+        )
     try:
         f = gf.get_cell("straight")
         r.note(f"gf.get_cell('straight') -> {getattr(f, 'cell_name', f)!r}")
@@ -880,6 +1058,7 @@ def probe_bare_names(r: Result) -> None:
 
 @item(8, "gf.read.from_yaml with a routing_strategy resolved from a Python dict")
 def probe_from_yaml(r: Result) -> None:
+    """Item 8: ``from_yaml`` with routing strategies given as a Python dict."""
     from functools import partial
 
     import gdsfactory as gf
@@ -891,17 +1070,27 @@ def probe_from_yaml(r: Result) -> None:
     def build(strategy: str, strategies):
         with recording() as caught:
             try:
-                comp = gf.read.from_yaml(template.replace("STRATEGY", strategy), routing_strategies=strategies)
+                comp = gf.read.from_yaml(
+                    template.replace("STRATEGY", strategy),
+                    routing_strategies=strategies,
+                )
                 n = len(list(comp.insts))
                 err = None
             except BaseException as exc:  # noqa: BLE001
                 comp, n, err = None, -1, short(exc)
-        failed = [str(w.message)[:160] for w in caught if "Routing failed" in str(w.message)]
+        failed = [
+            str(w.message)[:160] for w in caught if "Routing failed" in str(w.message)
+        ]
         return n, err, failed, caught
 
     n0, err0, failed0, _ = build("route_bundle", None)
-    r.note(f"core strategy `route_bundle`, no dict: insts={n0} error={err0} routing-failed warnings={failed0}")
-    r.expect(err0 is None and not failed0 and n0 >= 3, "a gdsfactory.routing strategy name resolves with no dict (instances + route cell)")
+    r.note(
+        f"core strategy `route_bundle`, no dict: insts={n0} error={err0} routing-failed warnings={failed0}"
+    )
+    r.expect(
+        err0 is None and not failed0 and n0 >= 3,
+        "a gdsfactory.routing strategy name resolves with no dict (instances + route cell)",
+    )
 
     def positional_adapter(func):
         """What from_yaml calls: strategy(component, ports1, ports2, **settings)."""
@@ -919,10 +1108,17 @@ def probe_from_yaml(r: Result) -> None:
     }
     for key in strategies:
         n, err, failed, caught = build(key, strategies)
-        r.expect(err is None and not failed and n >= 3, f"routing_strategies={{'{key}': ...}} resolves: insts={n} error={err} routing-failed={failed}")
-    r.note("`probe_route_nets` is GPDK's current shape (gf.routing.factories.support_nets(partial(route_bundle, ...))); from_yaml calls strategy(component, ports1, ports2) positionally, support_nets' wrapper takes (component, nets=None, *, ports1, ports2)")
+        r.expect(
+            err is None and not failed and n >= 3,
+            f"routing_strategies={{'{key}': ...}} resolves: insts={n} error={err} routing-failed={failed}",
+        )
+    r.note(
+        "`probe_route_nets` is GPDK's current shape (gf.routing.factories.support_nets(partial(route_bundle, ...))); from_yaml calls strategy(component, ports1, ports2) positionally, support_nets' wrapper takes (component, nets=None, *, ports1, ports2)"
+    )
     try:
-        r.note(f"strategies on the context PDK (gf.get_active_pdk().routing_strategies): {sorted(gf.get_active_pdk().routing_strategies)}")
+        r.note(
+            f"strategies on the context PDK (gf.get_active_pdk().routing_strategies): {sorted(gf.get_active_pdk().routing_strategies)}"
+        )
     except Exception as exc:  # noqa: BLE001
         r.note(f"gf.get_active_pdk().routing_strategies raised {short(exc)}")
 
@@ -932,18 +1128,28 @@ def probe_from_yaml(r: Result) -> None:
         bool(failed) or err is not None,
         "an unknown strategy is reported (warning 'Routing failed' or an error); a build that only checks `insts` would still pass if it is a warning",
     )
-    r.note("source reading (read/from_yaml.py `_run_routes`): lookup order is the routing_strategies argument, then the context's generic PDK strategies, then gdsfactory.routing; a project Pdk value is not consulted")
-    r.note("so every GPDK sample that names a GPDK strategy needs routing_strategies=gpdk.PDK.routing_strategies passed explicitly (tests/test_samples.py:46)")
+    r.note(
+        "source reading (read/from_yaml.py `_run_routes`): lookup order is the routing_strategies argument, then the context's generic PDK strategies, then gdsfactory.routing; a project Pdk value is not consulted"
+    )
+    r.note(
+        "so every GPDK sample that names a GPDK strategy needs routing_strategies=gpdk.PDK.routing_strategies passed explicitly (tests/test_samples.py:46)"
+    )
 
 
 @item(9, "a @gf.cell that returns a component built by another cell")
 def probe_wrappers(r: Result) -> None:
+    """Item 9: a cell that returns or places another cell (the generated wrappers)."""
     import gdsfactory as gf
 
     cells = importlib.import_module("probepkg.cells")
     inner = gf.components.straight(length=7.0, width=0.5)
-    r.note(f"inner core cell: name={inner.name!r}, ports={[p.name for p in inner.ports]}")
-    for label, factory in (("returns inner directly", cells.straight), ("places inner, re-exports ports", cells.straight_ref)):
+    r.note(
+        f"inner core cell: name={inner.name!r}, ports={[p.name for p in inner.ports]}"
+    )
+    for label, factory in (
+        ("returns inner directly", cells.straight),
+        ("places inner, re-exports ports", cells.straight_ref),
+    ):
         with recording() as caught:
             try:
                 comp = factory(length=7.0)
@@ -953,7 +1159,9 @@ def probe_wrappers(r: Result) -> None:
         if comp is None:
             r.expect(False, f"{label}: raised {err}")
             continue
-        same_ports = sorted(p.name for p in comp.ports) == sorted(p.name for p in inner.ports)
+        same_ports = sorted(p.name for p in comp.ports) == sorted(
+            p.name for p in inner.ports
+        )
         same_area = abs(comp.area() - inner.area()) < 1e-9
         r.expect(
             not caught and same_ports and same_area,
@@ -970,7 +1178,9 @@ def probe_wrappers(r: Result) -> None:
     clash = importlib.import_module("probepkg.clash")
     core = gf.components.straight(length=10.0)
     mine = clash.straight(length=10.0)
-    r.note(f"same leaf + same signature: core name={core.name!r}, wrapper name={mine.name!r}")
+    r.note(
+        f"same leaf + same signature: core name={core.name!r}, wrapper name={mine.name!r}"
+    )
     top = clash.top_both()
     path = pathlib.Path("clash.gds")
     with recording() as caught:
@@ -991,11 +1201,18 @@ def probe_wrappers(r: Result) -> None:
 
 @item(10, "throwaway gf.Component() inside a cell body")
 def probe_scratch(r: Result) -> None:
+    """Item 10: throwaway components inside a cell body."""
     cells = importlib.import_module("probepkg.cells")
     for label, factory in (
         ("read polygons back from a scratch component", cells.scratch_polygons),
-        ("combine scratch components with gf.boolean and place the result as an instance", cells.scratch_boolean),
-        ("combine scratch components with gf.boolean and keep only its polygons", cells.scratch_boolean_polygons),
+        (
+            "combine scratch components with gf.boolean and place the result as an instance",
+            cells.scratch_boolean,
+        ),
+        (
+            "combine scratch components with gf.boolean and keep only its polygons",
+            cells.scratch_boolean_polygons,
+        ),
     ):
         with recording() as caught:
             try:
@@ -1006,19 +1223,32 @@ def probe_scratch(r: Result) -> None:
                 comp, area, err = None, 0.0, short(exc)
         r.expect(
             err is None and not caught and area > 0,
-            f"{label}: " + (f"area={area:.3f} um^2" if err is None else err) + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
+            f"{label}: "
+            + (f"area={area:.3f} um^2" if err is None else err)
+            + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
         )
 
 
-@item(17, "extra: anonymous top-level component that places a library cell", informational=True)
+@item(
+    17,
+    "extra: anonymous top-level component that places a library cell",
+    informational=True,
+)
 def probe_anonymous_top(r: Result) -> None:
+    """Item 17: an anonymous top component that places a library cell."""
     import gdsfactory as gf
 
     first = gf.components.straight(length=12.0)
     first.write_gds(gdspath="anon_first.gds")
     for label, place in (
-        ("placing a cell built once before", lambda: gf.components.straight(length=12.0)),
-        ("placing a cell built for the first time", lambda: gf.components.straight(length=13.0)),
+        (
+            "placing a cell built once before",
+            lambda: gf.components.straight(length=12.0),
+        ),
+        (
+            "placing a cell built for the first time",
+            lambda: gf.components.straight(length=13.0),
+        ),
     ):
         with recording() as caught:
             try:
@@ -1028,7 +1258,10 @@ def probe_anonymous_top(r: Result) -> None:
                 outcome = "written"
             except BaseException as exc:  # noqa: BLE001
                 outcome = short(exc)
-        r.note(f"anonymous gf.Component() outside any cell, {label}: write_gds -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""))
+        r.note(
+            f"anonymous gf.Component() outside any cell, {label}: write_gds -> {outcome}"
+            + (f"; warned: {fmt_warnings(caught)}" if caught else "")
+        )
     with recording() as caught:
         try:
             with gf.build():
@@ -1038,24 +1271,36 @@ def probe_anonymous_top(r: Result) -> None:
             outcome = "written"
         except BaseException as exc:  # noqa: BLE001
             outcome = short(exc)
-    r.note(f"same, inside `with gf.build():` -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""))
+    r.note(
+        f"same, inside `with gf.build():` -> {outcome}"
+        + (f"; warned: {fmt_warnings(caught)}" if caught else "")
+    )
 
 
 @item(11, "port types of grating couplers, pads, and free-form port types")
 def probe_port_types(r: Result) -> None:
+    """Item 11: port types and domains."""
     import gdsfactory as gf
 
     importlib.import_module("probepkg.cells")
     for label, make in (
-        ("grating_coupler_elliptical", lambda: gf.components.grating_coupler_elliptical()),
-        ("grating_coupler_rectangular", lambda: gf.components.grating_coupler_rectangular()),
+        (
+            "grating_coupler_elliptical",
+            lambda: gf.components.grating_coupler_elliptical(),
+        ),
+        (
+            "grating_coupler_rectangular",
+            lambda: gf.components.grating_coupler_rectangular(),
+        ),
         ("straight", lambda: gf.components.straight()),
         ("pad", lambda: gf.components.pad()),
         ("taper_electrical", lambda: gf.components.taper_electrical()),
     ):
         try:
             comp = make()
-            rows = [(p.name, p.port_type, getattr(p, "domain", None)) for p in comp.ports]
+            rows = [
+                (p.name, p.port_type, getattr(p, "domain", None)) for p in comp.ports
+            ]
             r.note(f"{label}: (name, port_type, domain) = {rows}")
         except BaseException as exc:  # noqa: BLE001
             r.note(f"{label}: raised {short(exc)}")
@@ -1063,7 +1308,10 @@ def probe_port_types(r: Result) -> None:
     try:
         te = gf.components.grating_coupler_elliptical()
         types = sorted({p.port_type for p in te.ports})
-        r.expect("vertical_te" in types, f"grating_coupler_elliptical reports a 'vertical_te' port as in 9.51 (gdsfactory 10 reports {types})")
+        r.expect(
+            "vertical_te" in types,
+            f"grating_coupler_elliptical reports a 'vertical_te' port as in 9.51 (gdsfactory 10 reports {types})",
+        )
     except BaseException as exc:  # noqa: BLE001
         r.expect(False, f"grating_coupler_elliptical raised {short(exc)}")
 
@@ -1079,7 +1327,8 @@ def probe_port_types(r: Result) -> None:
                 got, outcome = None, short(exc)
         r.expect(
             got == wanted and not caught,
-            f"add_port(port_type={wanted!r}) -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
+            f"add_port(port_type={wanted!r}) -> {outcome}"
+            + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
         )
     for wanted in ("dc", "vertical_te"):
         with recording() as caught:
@@ -1093,29 +1342,38 @@ def probe_port_types(r: Result) -> None:
                 got, outcome = None, short(exc)
         r.expect(
             got == wanted and not caught,
-            f"set_port_type('o1', {wanted!r}) -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
+            f"set_port_type('o1', {wanted!r}) -> {outcome}"
+            + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
         )
     for wanted in ("electrical", "vertical_te"):
         with recording() as caught:
             try:
-                xs = gf.CrossSection("probe_xs", [((1, 0), -0.25, 0.25)], port_type=wanted)
+                xs = gf.CrossSection(
+                    "probe_xs", [((1, 0), -0.25, 0.25)], port_type=wanted
+                )
                 outcome = f"domain={xs.domain!r}"
             except BaseException as exc:  # noqa: BLE001
                 outcome = short(exc)
-        r.note(f"CrossSection(port_type={wanted!r}) -> {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""))
+        r.note(
+            f"CrossSection(port_type={wanted!r}) -> {outcome}"
+            + (f"; warned: {fmt_warnings(caught)}" if caught else "")
+        )
 
 
 @item(12, "gf.kcl.metadata_for / gf.kcl.factories (Mosaic symbol metadata)")
 def probe_kcl(r: Result) -> None:
+    """Item 12: ``gf.kcl.metadata_for`` and ``gf.kcl.factories``."""
     import gdsfactory as gf
 
     kcl = gf.kcl
-    r.note(f"gf.kcl is {type(kcl).__name__}; public attributes: {[a for a in dir(kcl) if not a.startswith('_')][:12]}")
+    r.note(
+        f"gf.kcl is {type(kcl).__name__}; public attributes: {[a for a in dir(kcl) if not a.startswith('_')][:12]}"
+    )
     for attribute in ("metadata_for", "factories"):
         r.expect(hasattr(kcl, attribute), f"gf.kcl.{attribute} exists")
     with recording() as caught:
         try:
-            kcl.metadata_for
+            _ = kcl.metadata_for
             outcome = "attribute access ok"
         except BaseException as exc:  # noqa: BLE001
             outcome = short(exc, 300)
@@ -1133,12 +1391,22 @@ def probe_kcl(r: Result) -> None:
             ok = True
         except BaseException as exc:  # noqa: BLE001
             outcome, ok = short(exc, 300), False
-    r.expect(ok and not caught, f"@gf.kcl.metadata_for('probepkg.cells.straight') as a decorator: {outcome}" + (f"; warned: {fmt_warnings(caught)}" if caught else ""))
+    r.expect(
+        ok and not caught,
+        f"@gf.kcl.metadata_for('probepkg.cells.straight') as a decorator: {outcome}"
+        + (f"; warned: {fmt_warnings(caught)}" if caught else ""),
+    )
     for w in caught[:1]:
         r.note(f"full text of the warning: {w.message}")
     for label, read in (
-        ("gf.definition('probepkg.cells.straight')", lambda: gf.definition("probepkg.cells.straight")),
-        ("gf.kcl.metadata_for('probepkg.cells.straight') called alone", lambda: gf.kcl.metadata_for("probepkg.cells.straight")),
+        (
+            "gf.definition('probepkg.cells.straight')",
+            lambda: gf.definition("probepkg.cells.straight"),
+        ),
+        (
+            "gf.kcl.metadata_for('probepkg.cells.straight') called alone",
+            lambda: gf.kcl.metadata_for("probepkg.cells.straight"),
+        ),
     ):
         try:
             value = read()
@@ -1158,6 +1426,7 @@ def probe_kcl(r: Result) -> None:
 
 @item(13, "database unit of a written GDS")
 def probe_dbu(r: Result) -> None:
+    """Item 13: database unit of a written GDS."""
     import gdsfactory as gf
 
     out = pathlib.Path("probe_straight.gds")
@@ -1175,9 +1444,13 @@ def probe_dbu(r: Result) -> None:
         if length < 4:
             break
         pos += length
-    r.note(f"UNITS record of a written GDS: {units} (database unit in user units, in metres)")
+    r.note(
+        f"UNITS record of a written GDS: {units} (database unit in user units, in metres)"
+    )
     r.expect(
-        units is not None and abs(units[0] - 1e-3) < 1e-12 and abs(units[1] - 1e-9) < 1e-15,
+        units is not None
+        and abs(units[0] - 1e-3) < 1e-12
+        and abs(units[1] - 1e-9) < 1e-15,
         "default database unit is 1 nm (0.001 user units; 1e-9 m), as tests/gds_ref were written",
     )
     for attribute in ("dbu",):
@@ -1195,7 +1468,9 @@ def gds_cell_names(data: bytes) -> list[str]:
         if length < 4:
             break
         if data[pos + 2] == 0x06 and data[pos + 3] == 0x06:
-            names.append(data[pos + 4 : pos + length].rstrip(b"\x00").decode("ascii", "replace"))
+            names.append(
+                data[pos + 4 : pos + length].rstrip(b"\x00").decode("ascii", "replace")
+            )
         pos += length
     return names
 
@@ -1210,25 +1485,33 @@ def _gds_real8(raw: bytes) -> float:
 # ---- extras (not in the plan's 13): evidence for later steps ----------------- #
 
 
-@item(14, "extra: @gf.model declaration and gf.cell(symbol=, schematic=)", informational=True)
+@item(
+    14,
+    "extra: @gf.model declaration and gf.cell(symbol=, schematic=)",
+    informational=True,
+)
 def probe_models(r: Result) -> None:
+    """Item 14: the ``@gf.model`` declaration form."""
     import gdsfactory as gf
 
     with recording() as caught:
         try:
             module = importlib.import_module("probepkg.models")
             decls = [(d.name, d.engine, d.cells) for d in gf.models()]
-            r.note(f"@gf.model(engine='sax', cells=[...]) accepted; gf.models() -> {decls}")
+            r.note(
+                f"@gf.model(engine='sax', cells=[...]) accepted; gf.models() -> {decls}"
+            )
             r.note(f"decorated function unchanged: {module.straight_model(1.55, 10.0)}")
         except BaseException as exc:  # noqa: BLE001
             r.note(f"@gf.model(engine='sax', ...) raised {short(exc)}")
     if caught:
         r.note(f"warnings: {fmt_warnings(caught)}")
-    r.note(f"gf.cell signature has: {[p for p in inspect.signature(gf.cell).parameters][:14]}")
+    r.note(f"gf.cell signature has: {list(inspect.signature(gf.cell).parameters)[:14]}")
 
 
 @item(15, "extra: packages importable in this environment", informational=True)
 def probe_environment(r: Result) -> None:
+    """Item 15: which third-party packages are installed."""
     import gdsfactory as gf
 
     r.note(f"gdsfactory {gf.__version__} from {pathlib.Path(gf.__file__).parent}")
@@ -1251,10 +1534,16 @@ def probe_environment(r: Result) -> None:
         "pytest",
         "pytest_randomly",
     ):
-        r.note(f"{name}: {'importable' if importlib.util.find_spec(name) else 'NOT installed'}")
+        r.note(
+            f"{name}: {'importable' if importlib.util.find_spec(name) else 'NOT installed'}"
+        )
 
 
-@item(16, "extra: 9.51 cell names and port types against gdsfactory 10's core cells", informational=True)
+@item(
+    16,
+    "extra: 9.51 cell names and port types against gdsfactory 10's core cells",
+    informational=True,
+)
 def probe_baseline(r: Result) -> None:
     """Needs the 9.51 build written by tools/gf10_port/build_cells.py (meta.json)."""
     import collections
@@ -1265,23 +1554,38 @@ def probe_baseline(r: Result) -> None:
 
     path = os.environ.get("PROBE_BASELINE")
     if not path or not pathlib.Path(path).is_file():
-        r.note("no 9.51 baseline meta.json found (build/gf10/baseline-9.51/meta.json): skipped")
+        r.note(
+            "no 9.51 baseline meta.json found (build/gf10/baseline-9.51/meta.json): skipped"
+        )
         return
     meta = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     header = meta["header"]
     names = sorted(set(header["cells"]) | set(header["containers"]))
-    r.note(f"9.51 baseline: gdsfactory {header['gdsfactory']}, {len(header['cells'])} cells + {len(header['containers'])} containers (GPDK registry)")
+    r.note(
+        f"9.51 baseline: gdsfactory {header['gdsfactory']}, {len(header['cells'])} cells + {len(header['containers'])} containers (GPDK registry)"
+    )
     core = get_cells([gf.components])
     present = [n for n in names if n in core]
     missing = [n for n in names if n not in core]
-    r.note(f"names also in get_cells([gf.components]) of gdsfactory 10: {len(present)} of {len(names)}")
+    r.note(
+        f"names also in get_cells([gf.components]) of gdsfactory 10: {len(present)} of {len(names)}"
+    )
     where = {}
     for n in missing:
-        hits = [label for label, mod in (("gf.functions", gf.functions), ("gf.routing", gf.routing)) if hasattr(mod, n)]
+        hits = [
+            label
+            for label, mod in (
+                ("gf.functions", gf.functions),
+                ("gf.routing", gf.routing),
+            )
+            if hasattr(mod, n)
+        ]
         where[n] = hits
     r.note(f"names not among gdsfactory 10's cells ({len(missing)}): {where}")
     only_new = sorted(set(core) - set(names))
-    r.note(f"names gdsfactory 10 has that the 9.51 GPDK registry lacks ({len(only_new)}): {only_new}")
+    r.note(
+        f"names gdsfactory 10 has that the 9.51 GPDK registry lacks ({len(only_new)}): {only_new}"
+    )
 
     deadline = time.perf_counter() + 150
     categories: collections.Counter = collections.Counter()
@@ -1309,7 +1613,9 @@ def probe_baseline(r: Result) -> None:
             not_built += 1
             errors[n] = err
             continue
-        old = {p["name"]: p["port_type"] for p in meta["cells"].get(n, {}).get("ports", [])}
+        old = {
+            p["name"]: p["port_type"] for p in meta["cells"].get(n, {}).get("ports", [])
+        }
         new = {p.name: p.port_type for p in comp.ports}
         if old == new:
             same_ports += 1
@@ -1317,12 +1623,22 @@ def probe_baseline(r: Result) -> None:
             differ += 1
             for name, kind in old.items():
                 transitions[(kind, new.get(name, "<port missing>"))] += 1
-    r.note(f"default-argument builds of the shared cells: {len(present) - not_built - skipped_time} built, {not_built} raised, {skipped_time} not tried (time budget)")
-    r.note(f"warnings while building, by class: {dict(categories)}; first message per class: {first_messages}")
-    r.note(f"cells that emitted GdsfDivergenceWarning at default arguments ({len(divergent_cells)}): {divergent_cells[:40]}")
+    r.note(
+        f"default-argument builds of the shared cells: {len(present) - not_built - skipped_time} built, {not_built} raised, {skipped_time} not tried (time budget)"
+    )
+    r.note(
+        f"warnings while building, by class: {dict(categories)}; first message per class: {first_messages}"
+    )
+    r.note(
+        f"cells that emitted GdsfDivergenceWarning at default arguments ({len(divergent_cells)}): {divergent_cells[:40]}"
+    )
     r.note(f"cells that raised ({len(errors)}): {dict(list(errors.items())[:25])}")
-    r.note(f"port names and port types identical to 9.51: {same_ports} cells; different: {differ} cells")
-    r.note(f"port-type transitions on the differing cells (9.51 -> gdsfactory 10: count): {dict(transitions)}")
+    r.note(
+        f"port names and port types identical to 9.51: {same_ports} cells; different: {differ} cells"
+    )
+    r.note(
+        f"port-type transitions on the differing cells (9.51 -> gdsfactory 10: count): {dict(transitions)}"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -1345,28 +1661,45 @@ def run_child() -> int:
                 raise
             res.ok = False
             res.lines.append(f"  FAIL probe crashed: {short(exc, 300)}")
-            res.lines.append("     " + traceback.format_exc()[-700:].replace("\n", "\n     "))
-        results.append({"n": number, "title": title, "status": res.status, "lines": res.lines})
-    meta = {"gdsfactory": gf.__version__, "file": gf.__file__, "python": sys.version.split()[0]}
-    pathlib.Path("results.json").write_text(json.dumps({"meta": meta, "items": results}), encoding="utf-8")
+            res.lines.append(
+                "     " + traceback.format_exc()[-700:].replace("\n", "\n     ")
+            )
+        results.append(
+            {"n": number, "title": title, "status": res.status, "lines": res.lines}
+        )
+    meta = {
+        "gdsfactory": gf.__version__,
+        "file": gf.__file__,
+        "python": sys.version.split()[0],
+    }
+    pathlib.Path("results.json").write_text(
+        json.dumps({"meta": meta, "items": results}), encoding="utf-8"
+    )
     return 0
 
 
 def distribution_commit() -> str:
+    """Commit id the installed gdsfactory was built from (``direct_url.json``)."""
     try:
         text = md.distribution("gdsfactory").read_text("direct_url.json")
         if text:
             info = json.loads(text)
-            return str(info.get("vcs_info", {}).get("commit_id", "")) or "(no commit_id in direct_url.json)"
+            return (
+                str(info.get("vcs_info", {}).get("commit_id", ""))
+                or "(no commit_id in direct_url.json)"
+            )
     except Exception:  # noqa: BLE001
         pass
     return "(unknown: gdsfactory was not installed from a git URL)"
 
 
 def run_parent(out: pathlib.Path | None, keep: bool) -> int:
+    """Write the throwaway project, run the child in it and print the report."""
     root = find_repo_root()
     layer_map = root / "gpdk" / "layer_map.py" if root else None
-    if os.environ.get("PROBE_GPDK_LAYER_MAP"):  # e.g. a proposed file not yet in the repo
+    if os.environ.get(
+        "PROBE_GPDK_LAYER_MAP"
+    ):  # e.g. a proposed file not yet in the repo
         layer_map = pathlib.Path(os.environ["PROBE_GPDK_LAYER_MAP"])
     layer_stack = root / "gpdk" / "layer_stack.py" if root else None
     project = pathlib.Path(tempfile.mkdtemp(prefix="gf10_probe_"))
@@ -1393,7 +1726,11 @@ def run_parent(out: pathlib.Path | None, keep: bool) -> int:
             check=False,
         )
         results_path = project / "results.json"
-        data = json.loads(results_path.read_text(encoding="utf-8")) if results_path.is_file() else None
+        data = (
+            json.loads(results_path.read_text(encoding="utf-8"))
+            if results_path.is_file()
+            else None
+        )
         lines = format_report(data, proc, layer_map)
     finally:
         if keep:
@@ -1409,6 +1746,7 @@ def run_parent(out: pathlib.Path | None, keep: bool) -> int:
 
 
 def format_report(data, proc, layer_map) -> list[str]:
+    """Format the child's results as report lines."""
     lines = [
         "gdsfactory 10 probe",
         f"python: {sys.executable} {sys.version.split()[0]}",
@@ -1436,7 +1774,9 @@ def format_report(data, proc, layer_map) -> list[str]:
         lines.append(f"{i['n']:>2} {i['status']:<4} {i['title']}")
     lines.append(f"plan items 1-13: {counts['PASS']} PASS, {counts['FAIL']} FAIL")
     lines.append("")
-    lines.append("Evidence ('ok' = what the port needs holds, 'FAIL' = needs a decision, blank = note)")
+    lines.append(
+        "Evidence ('ok' = what the port needs holds, 'FAIL' = needs a decision, blank = note)"
+    )
     for i in data["items"]:
         lines.append("")
         lines.append(f"[{i['n']}] {i['status']} {i['title']}")
@@ -1447,9 +1787,14 @@ def format_report(data, proc, layer_map) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line entry point."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
-    parser.add_argument("--out", type=pathlib.Path, default=None, help="also write the report here")
-    parser.add_argument("--keep", action="store_true", help="keep the throwaway project")
+    parser.add_argument(
+        "--out", type=pathlib.Path, default=None, help="also write the report here"
+    )
+    parser.add_argument(
+        "--keep", action="store_true", help="keep the throwaway project"
+    )
     parser.add_argument("--child", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.child:

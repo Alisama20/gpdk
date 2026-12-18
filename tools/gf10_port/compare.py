@@ -107,6 +107,7 @@ def label_diff(ref: pathlib.Path, run: pathlib.Path) -> dict[str, list[str]]:
 
 
 def ports_diff(ref: list[dict], run: list[dict], tol_um: float) -> dict:
+    """Compare two port lists by name: missing, extra, geometry, port type."""
     rp = {p["name"]: p for p in ref}
     qp = {p["name"]: p for p in run}
     out: dict = {}
@@ -164,6 +165,7 @@ def _flatten(d, prefix="") -> dict:
 
 
 def settings_diff(ref: dict, run: dict) -> dict:
+    """Compare two settings dicts leaf by leaf, ignoring ``name`` keys."""
     a, b = _flatten(ref), _flatten(run)
     ignore = lambda k: k == "name" or k.endswith(".name")  # noqa: E731
     out: dict = {}
@@ -209,6 +211,7 @@ def compare(
     run_meta: dict | None = None,
     settings: bool = False,
 ) -> dict:
+    """Compare every cell found in ``ref`` and ``run``; return the per-cell report."""
     report: dict = {}
     for name, rp, qp in _pairs(ref, run, only or set()):
         entry: dict = {}
@@ -238,6 +241,7 @@ def compare(
 
 
 def summarize(report: dict) -> str:
+    """Return a short text summary of a report."""
     n = len(report)
     xor_bad = {k: v for k, v in report.items() if v.get("xor")}
     err = {k: v["error"] for k, v in report.items() if "error" in v}
@@ -250,7 +254,7 @@ def summarize(report: dict) -> str:
     ]
     for k, v in sorted(xor_bad.items())[:20]:
         lines.append(
-            f"  XOR {k}: " + ", ".join(f"{l}={a:.5g}" for l, a in v["xor"].items())
+            f"  XOR {k}: " + ", ".join(f"{key}={a:.5g}" for key, a in v["xor"].items())
         )
     for k, e in sorted(err.items())[:20]:
         lines.append(f"  ERR {k}: {e[:160]}")
@@ -282,6 +286,7 @@ def _load_meta(path: str | None) -> dict | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line entry point."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("ref", nargs="?", type=pathlib.Path)
     ap.add_argument("run", nargs="?", type=pathlib.Path)

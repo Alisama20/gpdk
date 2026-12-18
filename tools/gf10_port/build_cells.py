@@ -56,6 +56,7 @@ def _num(x):
 
 
 def port_record(p) -> dict:
+    """Return name, centre, orientation, width and port type of one port."""
     center = _get(p, "center", "dcenter")
     return {
         "name": str(_get(p, "name")),
@@ -72,6 +73,7 @@ def _ports(component) -> list[dict]:
 
 
 def write_gds(component, path: pathlib.Path) -> None:
+    """Write ``component`` to ``path`` (keyword form first, positional as fallback)."""
     try:
         component.write_gds(gdspath=str(path))
     except TypeError:
@@ -79,6 +81,7 @@ def write_gds(component, path: pathlib.Path) -> None:
 
 
 def build_one(name: str, factory, gds_dir: pathlib.Path) -> tuple[dict, dict]:
+    """Build one cell with default arguments; return its (status, meta) records."""
     status: dict = {"ok": False, "error": None, "warnings": [], "seconds": None}
     meta: dict = {}
     t0 = time.perf_counter()
@@ -114,6 +117,7 @@ def _resolve(dotted: str) -> type:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Build the cells selected on the command line and write the result files."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=pathlib.Path, required=True)
     ap.add_argument("--only", default="", help="comma separated cell names")

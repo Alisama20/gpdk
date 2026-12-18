@@ -12,7 +12,7 @@ from gpdk.config import PATH
 from gpdk.layer_map import LAYER
 from gpdk.layer_stack import LAYER_STACK
 
-LAYER_VIEWS = LayerViews(filepath=PATH.lyp_yaml)
+LAYER_VIEWS = LayerViews.from_yaml(PATH.lyp_yaml)
 
 PORT_MARKER_LAYER_TO_TYPE = {
     LAYER.PORT: "optical",
@@ -45,14 +45,15 @@ LAYER_CONNECTIVITY = [
 ]
 
 
-class GenericConstants(gf.Constants):
-    """Generic PDK constants."""
-
-    fiber_input_to_output_spacing: float = 200.0
-    metal_spacing: float = 10.0
-    pad_pitch: float = 100.0
-    pad_size: tuple[float, float] = (80.0, 80.0)
-    wavelength: float = 1.55
+# gdsfactory 10 has no ``Constants`` base class: a PDK carries a plain mapping and
+# reads it with ``Pdk.get_constant(name)`` (docs/adr/0002-gdsfactory-10.md, item 3).
+CONSTANTS: dict[str, float | tuple[float, float]] = {
+    "fiber_input_to_output_spacing": 200.0,
+    "metal_spacing": 10.0,
+    "pad_pitch": 100.0,
+    "pad_size": (80.0, 80.0),
+    "wavelength": 1.55,
+}
 
 
 layer_transitions = {
@@ -102,7 +103,7 @@ __all__ = [
     "LAYER_CONNECTIVITY",
     "LAYER_STACK",
     "LAYER_VIEWS",
-    "GenericConstants",
+    "CONSTANTS",
     "cross_sections",
     "layer_transitions",
     "routing_strategies",

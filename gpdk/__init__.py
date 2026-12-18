@@ -1,7 +1,8 @@
 """Generic PDK for gdsfactory."""
 
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
 from functools import lru_cache
-from typing import Any
 
 from gdsfactory.get_factories import get_cells
 from gdsfactory.pdk import Pdk
@@ -17,48 +18,60 @@ from gpdk import (
 )
 from gpdk.config import PATH
 from gpdk.material_cards import MATERIAL_CARDS
-from gpdk.models import get_models
 from gpdk.routing_strategies import routing_strategies
 from gpdk.simulation_settings import materials_index
 from gpdk.tech import (
+    CONSTANTS,
     LAYER,
     LAYER_CONNECTIVITY,
     LAYER_STACK,
     LAYER_VIEWS,
-    GenericConstants,
     cross_sections,
     layer_transitions,
 )
 
 __version__ = "0.0.1"
 
-_cells = get_cells([cells])
+# The cells of ``gpdk.cells.containers``, by leaf name. gdsfactory 10's ``Pdk`` has no
+# ``containers`` field and its ``cells`` is a view of every declaration under the
+# prefix (container cells included), so the split is made here.
 _containers = get_cells([cells.containers])
-_cells = {name: cell for name, cell in _cells.items() if name not in _containers}
 
 
 _material_cards_adapter = TypeAdapter(dict[str, MaterialCard])
 
 
+@dataclass
 class _MaterialCardPdk(Pdk):
-    """Declare project material cards on the pinned gdsfactory PDK."""
+    """Declare project material cards and containers on the gdsfactory PDK.
 
-    material_cards: dict[str, MaterialCard]
+    gdsfactory 10's ``Pdk`` is a dataclass, so the two extra fields are dataclass
+    fields. ``material_cards`` is validated on construction.
+    """
 
-    def __init__(self, *, material_cards: dict[str, MaterialCard], **data: Any) -> None:
-        # gdsfactory 9.51 constructs the base Pdk explicitly in its initializer.
-        # Validate and assign the subclass field separately so it is serialized.
-        super().__init__(**data)
-        self.material_cards = _material_cards_adapter.validate_python(material_cards)
+    containers: Mapping[str, Callable[..., object]] = field(default_factory=dict)
+    material_cards: dict[str, MaterialCard] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        """Build the base PDK, then validate the material cards."""
+        super().__post_init__()
+        self.material_cards = _material_cards_adapter.validate_python(
+            self.material_cards
+        )
 
 
 @lru_cache
 def get_pdk() -> _MaterialCardPdk:
-    """Return the generic PDK."""
+    """Return the generic PDK.
+
+    Its ``cells`` are the declarations under the ``gpdk`` prefix (the view gdsfactory
+    10 gives a prefixed ``Pdk``); ``containers`` are those of ``gpdk.cells.containers``.
+    ``models`` is not a field: gdsfactory 10 declares models with ``@gf.model``.
+    """
     return _MaterialCardPdk(
         name="gpdk",
         version=__version__,
-        cells=_cells,
+        prefix="gpdk",
         containers=_containers,
         cross_sections=cross_sections,
         layers=LAYER,
@@ -67,16 +80,19 @@ def get_pdk() -> _MaterialCardPdk:
         layer_transitions=layer_transitions,
         materials_index=materials_index,
         material_cards=MATERIAL_CARDS,
-        constants=GenericConstants(),
+        constants=CONSTANTS,
         connectivity=LAYER_CONNECTIVITY,
         routing_strategies=routing_strategies,
-        models=get_models(),
     )
 
 
 def activate_pdk() -> None:
-    """Activate the generic PDK."""
-    get_pdk().activate()
+    """Do nothing: gdsfactory 10 has no PDK activation.
+
+    A build resolves names in its project's context, and ``Pdk.activate()`` is a
+    no-op that warns there. The function stays so that code written for gdsfactory 9
+    (``gpdk.activate_pdk()``) keeps running; ``gpdk.PDK`` is a plain value.
+    """
 
 
 PDK = get_pdk()

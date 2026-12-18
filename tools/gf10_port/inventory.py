@@ -85,6 +85,7 @@ def _chain(node: ast.AST) -> str | None:
 
 
 def load_rows(index: pathlib.Path) -> dict[str, tuple[str, str]]:
+    """Read the name index table: name -> (status, note)."""
     rows = {}
     for line in index.read_text(encoding="utf-8").splitlines():
         m = re.match(r"\| `([^`]+)` \| ([^|]*) \| ([^|]*) \| (.*) \|$", line)
@@ -94,6 +95,7 @@ def load_rows(index: pathlib.Path) -> dict[str, tuple[str, str]]:
 
 
 def collect_files() -> list[pathlib.Path]:
+    """List the Python files that are scanned."""
     return [
         *sorted((REPO / "gpdk").rglob("*.py")),
         *sorted((REPO / "tests").rglob("*.py")),
@@ -103,6 +105,7 @@ def collect_files() -> list[pathlib.Path]:
 
 
 def scan(files: list[pathlib.Path]) -> tuple[dict, dict]:
+    """Collect gdsfactory name uses and other layout-package uses, by location."""
     uses: dict[str, list[str]] = defaultdict(list)
     other: dict[str, list[str]] = defaultdict(list)
     for f in files:
@@ -153,6 +156,7 @@ def scan(files: list[pathlib.Path]) -> tuple[dict, dict]:
 
 
 def make_lookup(rows: dict[str, tuple[str, str]]):
+    """Return a function that maps a used name to (key, status, note)."""
     by_leaf: dict[str, list[str]] = defaultdict(list)
     for k in rows:
         by_leaf[k.rsplit(".", 1)[-1]].append(k)
@@ -182,6 +186,7 @@ def make_lookup(rows: dict[str, tuple[str, str]]):
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command line entry point."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--index", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path)
