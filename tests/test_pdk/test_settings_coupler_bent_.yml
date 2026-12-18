@@ -4,7 +4,7 @@ settings:
   cross_section: strip
   gap: 0.2
   length: 8.6
-  length_straight: 10
-  radius: 26
+  length_straight: 10.0
+  radius: 26.0
   width1: 0.4
   width2: 0.4

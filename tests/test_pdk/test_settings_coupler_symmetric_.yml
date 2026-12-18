@@ -6,6 +6,6 @@ settings:
   allow_min_radius_violation: false
   bend: bend_s
   cross_section: strip
-  dx: 10
-  dy: 4
+  dx: 10.0
+  dy: 4.0
   gap: 0.234

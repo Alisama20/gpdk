@@ -5,5 +5,5 @@ settings:
   centered: true
   columns: 10
   component: circle
-  pitch: 25
+  pitch: 25.0
   rows: 10

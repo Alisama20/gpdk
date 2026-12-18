@@ -1,0 +1,10 @@
+info: {}
+name: free_propagation_region_output_W10_W20_L20_WW0p5_I10_O10_CSstrip
+settings:
+  cross_section: strip
+  inputs: 10
+  length: 20.0
+  outputs: 10
+  wg_width: 0.5
+  width1: 10.0
+  width2: 20.0

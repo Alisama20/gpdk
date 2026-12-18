@@ -1,0 +1,7 @@
+info: {}
+name: resistance_meander_net_NR23_LR24_W1_RLMTOP
+settings:
+  length_row: 24.0
+  num_rows: 23
+  res_layer: MTOP
+  width: 1.0

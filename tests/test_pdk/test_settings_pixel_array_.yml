@@ -1,19 +1,6 @@
 info: {}
-name: 'pixel_array_P
-
-  _XXX
-
-  X___X
-
-  XXXXX
-
-  X___X
-
-  X___X
-
-
-  _PS10_LM1'
+name: pixel_array_P__XXX_X___X_XXXXX_X___X_X___X___PS10_LM1
 settings:
   layer: M1
-  pixel_size: 10
+  pixel_size: 10.0
   pixels: "\n XXX\nX   X\nXXXXX\nX   X\nX   X\n\n"

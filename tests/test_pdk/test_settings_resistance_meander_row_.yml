@@ -1,0 +1,6 @@
+info: {}
+name: resistance_meander_row_LR24_W1_RLMTOP
+settings:
+  length_row: 24.0
+  res_layer: MTOP
+  width: 1.0

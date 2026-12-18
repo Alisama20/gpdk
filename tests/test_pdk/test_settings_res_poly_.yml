@@ -5,7 +5,7 @@ info:
   w_res: 0.8
 name: res_poly_LR1_WR0p8_RTppolyf_u_LFalse_RL_RL
 settings:
-  l_res: 1
+  l_res: 1.0
   label: false
   r0_label: ''
   r1_label: ''

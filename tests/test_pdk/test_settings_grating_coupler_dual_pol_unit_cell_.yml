@@ -1,0 +1,8 @@
+info: {}
+name: grating_coupler_dual_pol_unit_cell_S0p3_0p3_LSLAB150_CTrue
+settings:
+  centered: true
+  layer: SLAB150
+  size:
+  - 0.3
+  - 0.3

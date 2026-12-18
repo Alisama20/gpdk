@@ -1,0 +1,8 @@
+info: {}
+name: bend_s_mode_converter_S25_3_N99_CSstrip
+settings:
+  cross_section: strip
+  npoints: 99
+  size:
+  - 25.0
+  - 3.0
