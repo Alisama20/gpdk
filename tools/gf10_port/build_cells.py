@@ -122,6 +122,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=pathlib.Path, required=True)
     ap.add_argument("--only", default="", help="comma separated cell names")
     ap.add_argument("--warn-error", default="", help="dotted warning class to raise")
+    ap.add_argument(
+        "--budget",
+        type=float,
+        default=0,
+        help="stop starting new cells after this many seconds (write a partial result)",
+    )
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help="keep the cells already in DIR/status.json and build only the others",
+    )
     args = ap.parse_args(argv)
 
     if args.warn_error:
@@ -141,7 +152,12 @@ def main(argv: list[str] | None = None) -> int:
     gds_dir = out / "gds"
     gds_dir.mkdir(parents=True, exist_ok=True)
 
-    registry = {**gpdk.PDK.cells, **gpdk.PDK.containers}
+    # gdsfactory 10 keys ``PDK.cells`` by qualified name (``gpdk.cells.bends.bend_euler``);
+    # the reference data and the skip list use the leaf name, so key by that.
+    registry = {
+        key.rsplit(".", 1)[-1]: factory
+        for key, factory in {**gpdk.PDK.cells, **gpdk.PDK.containers}.items()
+    }
     names = sorted(n for n in registry if not n.startswith("_"))
     names = [n for n in names if n not in SKIP_TEST]
     if args.only:
@@ -150,7 +166,19 @@ def main(argv: list[str] | None = None) -> int:
 
     statuses: dict[str, dict] = {}
     metas: dict[str, dict] = {}
+    if args.resume and (out / "status.json").exists():
+        statuses = json.loads((out / "status.json").read_text(encoding="utf-8"))[
+            "status"
+        ]
+        metas = json.loads((out / "meta.json").read_text(encoding="utf-8"))["cells"]
+    started = time.perf_counter()
+    partial = False
     for name in names:
+        if name in statuses:
+            continue
+        if args.budget and time.perf_counter() - started > args.budget:
+            partial = True
+            break
         statuses[name], metas[name] = build_one(name, registry[name], gds_dir)
 
     errors = {n: s["error"] for n, s in statuses.items() if not s["ok"]}
@@ -158,10 +186,11 @@ def main(argv: list[str] | None = None) -> int:
         "gdsfactory": getattr(gf, "__version__", "?"),
         "n_cells_registry": len(gpdk.PDK.cells),
         "n_containers_registry": len(gpdk.PDK.containers),
-        "cells": sorted(gpdk.PDK.cells),
-        "containers": sorted(gpdk.PDK.containers),
-        "built": len(names),
+        "cells": sorted(k.rsplit(".", 1)[-1] for k in gpdk.PDK.cells),
+        "containers": sorted(k.rsplit(".", 1)[-1] for k in gpdk.PDK.containers),
+        "built": len(statuses),
         "errors": len(errors),
+        "partial": partial,
     }
     (out / "meta.json").write_text(
         json.dumps({"header": header, "cells": metas}, indent=1, default=str),
@@ -172,9 +201,11 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     print(
-        f"gdsfactory {header['gdsfactory']}: built {len(names)} cells, "
-        f"{len(errors)} errors -> {out}"
+        f"gdsfactory {header['gdsfactory']}: built {len(statuses)} of {len(names)} "
+        f"cells, {len(errors)} errors -> {out}"
     )
+    if partial:
+        print("PARTIAL: run again with --resume")
     for n, e in sorted(errors.items())[:40]:
         print(f"  ERROR {n}: {e[:200]}")
     if len(errors) > 40:

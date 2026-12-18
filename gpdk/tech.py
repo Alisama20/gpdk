@@ -14,9 +14,16 @@ from gpdk.layer_stack import LAYER_STACK
 
 LAYER_VIEWS = LayerViews.from_yaml(PATH.lyp_yaml)
 
+# Port types by marker / port layer. gdsfactory 10 knows three port domains
+# (optical, electrical, unspecified): a port of the old free-form type "dc" gets the
+# domain "unspecified" there (plan-gf10/step8_port_types.py), so the metal layers map to
+# "electrical". "vertical_te" and "vertical_tm" stay as port-type strings:
+# `Component.set_port_type` stores them with no warning and leaves the domain
+# "optical" (docs/adr/0002-gdsfactory-10.md, item 11; open question Q5). They stay
+# distinct, so `PORT_TYPE_TO_MARKER_LAYER` below is still a one-to-one inverse.
 PORT_MARKER_LAYER_TO_TYPE = {
     LAYER.PORT: "optical",
-    LAYER.PORTE: "dc",
+    LAYER.PORTE: "electrical",
     LAYER.TE: "vertical_te",
     LAYER.TM: "vertical_tm",
 }
@@ -25,9 +32,9 @@ PORT_LAYER_TO_TYPE = {
     LAYER.WG: "optical",
     LAYER.WGN: "optical",
     LAYER.SLAB150: "optical",
-    LAYER.M1: "dc",
-    LAYER.M2: "dc",
-    LAYER.M3: "dc",
+    LAYER.M1: "electrical",
+    LAYER.M2: "electrical",
+    LAYER.M3: "electrical",
     LAYER.TE: "vertical_te",
     LAYER.TM: "vertical_tm",
 }

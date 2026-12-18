@@ -32,10 +32,15 @@ import pathlib
 import sys
 from collections import Counter
 
-import klayout.db as kdb
+try:
+    import klayout.db as kdb
+except ImportError:  # ports and settings can still be compared (--no-xor)
+    kdb = None
 
-# Provisional port_type -> gdsfactory 10 domain map (Step 8 decides the final
-# one; ``vertical_*`` / ``edge_coupler`` are open question Q5).
+# 9.51 port_type -> the gdsfactory 10 port_type it is expected to become (Step 8,
+# docs/adr/0002-gdsfactory-10.md item 11). Only the free-form "dc" is renamed.
+# ``vertical_*`` and ``edge_coupler`` have no entry: a core cell that reports something
+# else for them is listed as "port_type_changed" (open question Q5).
 PORT_TYPE_TO_DOMAIN = {
     "optical": "optical",
     "electrical": "electrical",
@@ -53,6 +58,8 @@ def _top(layout: kdb.Layout, path: pathlib.Path) -> kdb.Cell:
 
 
 def _read(path: pathlib.Path) -> tuple[kdb.Layout, kdb.Cell]:
+    if kdb is None:
+        raise ImportError("klayout is not installed: use --no-xor or install klayout")
     lay = kdb.Layout()
     lay.read(str(path))
     return lay, _top(lay, path)
@@ -210,8 +217,13 @@ def compare(
     ref_meta: dict | None = None,
     run_meta: dict | None = None,
     settings: bool = False,
+    xor: bool = True,
 ) -> dict:
-    """Compare every cell found in ``ref`` and ``run``; return the per-cell report."""
+    """Compare every cell found in ``ref`` and ``run``; return the per-cell report.
+
+    With ``xor=False`` the GDS geometry is not read (no klayout needed); only the
+    ports and settings are compared, for cells that are in both directories.
+    """
     report: dict = {}
     for name, rp, qp in _pairs(ref, run, only or set()):
         entry: dict = {}
@@ -219,13 +231,16 @@ def compare(
             entry["error"] = "missing in REF" if rp is None else "missing in RUN"
             report[name] = entry
             continue
-        try:
-            entry["xor"] = {f"{k[0]}/{k[1]}": v for k, v in xor_area(rp, qp).items()}
-            lab = label_diff(rp, qp)
-            if lab:
-                entry["labels"] = lab
-        except Exception as e:  # noqa: BLE001
-            entry["error"] = f"{type(e).__name__}: {e}"
+        if xor:
+            try:
+                entry["xor"] = {
+                    f"{k[0]}/{k[1]}": v for k, v in xor_area(rp, qp).items()
+                }
+                lab = label_diff(rp, qp)
+                if lab:
+                    entry["labels"] = lab
+            except Exception as e:  # noqa: BLE001
+                entry["error"] = f"{type(e).__name__}: {e}"
         if ref_meta is not None and run_meta is not None:
             ra, rb = ref_meta.get(name), run_meta.get(name)
             if ra is not None and rb is not None:
@@ -297,6 +312,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run-meta")
     ap.add_argument("--settings", action="store_true")
     ap.add_argument("--fail-on-diff", action="store_true")
+    ap.add_argument(
+        "--no-xor",
+        action="store_true",
+        help="skip the GDS geometry (no klayout needed); compare ports/settings only",
+    )
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--ref-dir-for-self-test", type=pathlib.Path)
     args = ap.parse_args(argv)
@@ -322,6 +342,7 @@ def main(argv: list[str] | None = None) -> int:
         _load_meta(args.ref_meta),
         _load_meta(args.run_meta),
         args.settings,
+        xor=not args.no_xor,
     )
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

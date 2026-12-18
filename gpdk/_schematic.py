@@ -60,7 +60,11 @@ _PORT_CROSS_SECTION = {
     "electrical": "metal_routing",
 }
 
-# valid port kinds: the gdsfactory port_type values used by gpdk cells
+# valid port kinds: the gdsfactory port_type values used by gpdk cells. The vertical
+# kinds are port-type strings, not gdsfactory 10 domains (their domain is "optical").
+# On gdsfactory 10 some core cells report "unspecified" for ports declared here as
+# "optical" or "vertical_te"; the declarations are left unchanged until Q4 and Q5 are
+# answered (docs/adr/0002-gdsfactory-10.md, item 11).
 _PORT_KINDS = {"optical", "electrical", "vertical_te", "vertical_tm"}
 
 # dotted path of the SAX models module referenced by sax_model() entries

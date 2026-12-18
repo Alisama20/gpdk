@@ -183,36 +183,74 @@ def test_annotations_are_emitted_as_source_not_repr(specs):
     assert ': "CrossSectionSpec' not in src
 
 
-def test_non_literal_defaults_are_emitted_as_source(specs):
-    """Defaults like LAYER.WG or partial(...) are emitted verbatim with an import."""
-    non_literal = [
-        s
-        for s in specs.values()
-        if any(
-            p.default is not inspect.Parameter.empty
-            and not generate_cells._is_literal(p.default)
-            for p in s.signature.parameters.values()
-        )
-    ]
-    assert non_literal, "expected at least one cell with a non-literal default"
-    by_category = {}
-    for spec in non_literal:
-        by_category.setdefault(spec.category, []).append(spec)
-    category, group = next(iter(by_category.items()))
-    src = generate_cells.render_module(
-        category, [s for s in specs.values() if s.category == category]
+def test_non_literal_defaults_are_emitted_as_source(tmp_path):
+    """A default like ``Marker()`` or ``partial(...)`` is emitted as source.
+
+    The registry cannot be the input: none of the 2546 defaults of the 359 cells in
+    gdsfactory 10.0.0rc3 is non-literal (`_is_literal`; plan-gf10/step7_literal_check.py),
+    so the old form of this test, which asked the registry for such a cell, found none.
+    The mechanism is still in the generator for a future pin, so it is exercised on a
+    function defined in a scratch module.
+    """
+    path = tmp_path / "defaults_cells.py"
+    path.write_text(
+        "import functools\n\n\n"
+        "class Marker:\n"
+        "    pass\n\n\n"
+        "def custom(x=1):\n"
+        "    return x\n\n\n"
+        "def widget(\n"
+        "    width: float = 0.5,\n"
+        "    marker=Marker(),\n"
+        "    maker=functools.partial(custom, x=2),\n"
+        "):\n"
+        "    return None\n",
+        encoding="utf-8",
     )
-    compile(src, f"{category}.py", "exec")
+    module_spec = importlib.util.spec_from_file_location("defaults_cells", path)
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+
+    signature = inspect.signature(module.widget)
+    assert not generate_cells._is_literal(signature.parameters["marker"].default)
+    assert not generate_cells._is_literal(signature.parameters["maker"].default)
+    source_defaults = generate_cells._source_defaults(module.widget)
+    spec = generate_cells.CellSpec(
+        name="widget",
+        category="shapes",
+        registry_module="gdsfactory.components",
+        source_module="defaults_cells",
+        source_name="widget",
+        signature=signature,
+        docstring="Widget.\n\nArgs:\n    width: w.\n    marker: m.\n    maker: k.",
+        source_defaults=source_defaults,
+        default_overrides=generate_cells._resolve_overrides(
+            module.widget, signature, source_defaults
+        ),
+    )
+    src = generate_cells.render_module("shapes", [spec])
+    compile(src, "shapes.py", "exec")
+    # render_module's output is not ruff-formatted: the default follows ` = `.
+    assert "marker = _default_Marker()" in src
+    assert "maker = _default_functools.partial(_default_custom, x=2)" in src
+    assert "Marker as _default_Marker" in src
     assert "<function" not in src
     assert "<functools.partial" not in src
+    assert "object at 0x" not in src
 
 
 def test_rendered_module_is_valid_python_with_docstrings(specs):
-    """Rendered modules compile and every wrapper has an Args: section."""
+    """Rendered modules compile and every wrapper has an Args: section.
+
+    A wrapper without tags is a bare ``@gf.cell`` (gdsfactory 10: no cell decorator
+    arguments are propagated except ``tags=``), so the decorator is matched as a line
+    and not as ``@gf.cell(``.
+    """
     bends = [s for s in specs.values() if s.category == "bends"]
     src = generate_cells.render_module("bends", bends)
     compile(src, "bends.py", "exec")
-    assert "@gf.cell(" in src
+    assert "@gf.cell\ndef bend_euler(" in src
+    assert "@gf.cell(" not in src  # no core cell carries tags= (ADR 0002, item 6)
     assert "Args:" in src
 
 
