@@ -8,7 +8,7 @@ module helper_rc_source(p, drive);
     optical [1:0] p;
     electrical drive, filtered;
     branch (drive, filtered) resistor;
-    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    parameter real port_references[0:0] = '{`GPDK_OPTICAL_REFERENCE};
     parameter real resistance=1000 from (0:inf);
     parameter real capacitance=1e-15 from (0:inf);
     parameter real ur=0;
@@ -17,6 +17,6 @@ module helper_rc_source(p, drive);
         I(resistor) <+ V(resistor)/resistance;
         I(filtered) <+ ddt(capacitance*V(filtered));
         // Fixed transduction 1 sqrt(W)/V for this demonstration.
-        `SOURCE(p,ur+V(filtered),ui,reference_p)
+        `SOURCE(p,ur+V(filtered),ui,port_references[0])
     end
 endmodule

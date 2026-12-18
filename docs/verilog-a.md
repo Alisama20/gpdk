@@ -43,10 +43,10 @@ supplied by Circulax at simulation time.
 For each quadrature, an independent matched source contributes:
 
 ```verilog
-OpticalFlow(p) <+ OpticalPotential(p)/reference_p - 2*u/sqrt(reference_p);
+OpticalFlow(p) <+ OpticalPotential(p)/port_references[0] - 2*u/sqrt(port_references[0]);
 ```
 
-With `U=sqrt(reference_p)*(a+b)` and `J=(a-b)/sqrt(reference_p)`, this enforces
+With `U=sqrt(port_references[0])*(a+b)` and `J=(a-b)/sqrt(port_references[0])`, this enforces
 `b=u` while absorbing returns. For complex `u=ur+j*ui`, emitted power is `ur*ur+ui*ui` watts. There is
 no special optical-source runtime primitive. Ordinary VA produces F/Q and unknown
 Jacobians, which OSDI hosts execute.
@@ -81,20 +81,42 @@ binary catalog or establish general Touchstone support.
 
 ## Per-port coordinate references
 
-The source catalog now declares `reference_p0,...`, one scalar for each complex
-optical mode, defaulting directly to `GPDK_OPTICAL_REFERENCE`. The shared
-`photonic_disciplines.vams` defines this macro as `1.0` Ohm unless overridden
-before inclusion, for example with `` `define GPDK_OPTICAL_REFERENCE 50.0 ``
-in a wrapper that includes the model source.
-There is no shared `r0` parameter or reference circuit input. This alpha API
-change intentionally removes scalar-reference broadcasting. Manifest bindings
-for native and browser targets export the actual ordered names in
-`optical_port_references`; hosts lower the logical
-`port_references` array through that metadata. Example ports `p,q,r,s` use slots
-`reference_p,reference_q,reference_r,reference_s`. Each value covers both I/Q
-coordinates and must be finite and positive. The host validates conflicts and
-connected boundaries. Different ports can have different references without
-inserting physical reflection or silently renormalizing S data.
+Optical models declare one fixed-size real `port_references[0:N-1]` parameter
+array, with one element per ordered complex optical mode. Every element defaults
+to the shared `GPDK_OPTICAL_REFERENCE` macro, defined as `1.0` Ohm in
+`photonic_disciplines.vams`. Define the macro before inclusion to change the
+common compile-time default, for example
+`` `define GPDK_OPTICAL_REFERENCE 50.0 `` in a wrapper that includes the model.
+There is no `r0` parameter or reference circuit input. Both I/Q coordinates use
+the same element. Changing a coordinate reference does not renormalize authored
+S data or insert a physical reflection.
+
+For example, a two-port model declares:
+
+```verilog
+parameter real port_references[0:1] = '{`GPDK_OPTICAL_REFERENCE,`GPDK_OPTICAL_REFERENCE};
+```
+
+Native and browser manifest bindings retain `optical_port_references`, now an
+ordered list of array-element paths such as
+`["port_references[0]", "port_references[1]"]`. These paths identify elements of
+one OSDI real descriptor with `len=N`; they are not separately exposed scalar
+parameters. Controls and internal unknowns do not increase the array length.
+Catalog `parameters.port_references` stores the complete default array; its units
+and domain apply elementwise. Hosts must validate array cardinality, finite
+positive values, conflicting inputs and connected-boundary compatibility.
+Override the complete array: OSDI's given flag covers the whole parameter.
+
+These sources require an OpenVAF-r build with fixed-size real parameter-array
+support. Array `from (0:inf)` constraints are not yet supported by that compiler;
+positive-reference validation belongs to the host. The current `compiler.json`
+pin predates array support and must be updated after the supporting compiler is
+published. BOSDI setup/rebinding and browser transport still require array
+support and qualification. Source/manifest changes alone do not establish those
+capabilities. Rebuild and qualify artifacts and refresh manifest pins before
+release; custom macro defaults also require matching catalog defaults. The
+catalog's `canonical_contract` remains a historical law comparison, while each
+model entry's top level records the current parameter interface.
 
 The source examples add a constant-index negative-phase waveguide, an asymmetric
 complex two-port and a lossless four-port coupler. The catalog's first-order and delayed waveguide remains available. New source

@@ -7,14 +7,14 @@ module cl_source(p0_re, p0_im, drive);
     inout p0_re, p0_im, drive;
     optical p0_re, p0_im;
     electrical drive;
-    (* type="instance" *) parameter real reference_p0=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    (* type="instance" *) parameter real port_references[0:0] = '{`GPDK_OPTICAL_REFERENCE};
     (* type="instance" *) parameter real ur=0;
     (* type="instance" *) parameter real ui=0;
     real b0,b1;
     analog begin
         b0=ur+V(drive);
         b1=ui;
-        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/reference_p0-2*b0/sqrt(reference_p0);
-        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/reference_p0-2*b1/sqrt(reference_p0);
+        OpticalFlow(p0_re) <+ OpticalPotential(p0_re)/port_references[0]-2*b0/sqrt(port_references[0]);
+        OpticalFlow(p0_im) <+ OpticalPotential(p0_im)/port_references[0]-2*b1/sqrt(port_references[0]);
     end
 endmodule

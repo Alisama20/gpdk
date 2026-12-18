@@ -4,8 +4,7 @@ module helper_constant_waveguide(p, q);
     inout [1:0] p, q;
     optical [1:0] p, q;
     optical_amplitude [1:0] ap, aq;
-    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
-    parameter real reference_q=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    parameter real port_references[0:1] = '{`GPDK_OPTICAL_REFERENCE,`GPDK_OPTICAL_REFERENCE};
     parameter real length_m=100e-6 from [0:inf);
     parameter real wavelength_nm=1550 from (0:inf);
     parameter real neff=2.4;
@@ -28,7 +27,7 @@ module helper_constant_waveguide(p, q);
         smatrix_re[3]=0; smatrix_im[3]=0;
         `SROW2(b_re[0],b_im[0],smatrix_re[0],smatrix_im[0],a_re[0],a_im[0],smatrix_re[1],smatrix_im[1],a_re[1],a_im[1])
         `SROW2(b_re[1],b_im[1],smatrix_re[2],smatrix_im[2],a_re[0],a_im[0],smatrix_re[3],smatrix_im[3],a_re[1],a_im[1])
-        `WAVE_PORT(p,ap,b_re[0],b_im[0],reference_p)
-        `WAVE_PORT(q,aq,b_re[1],b_im[1],reference_q)
+        `WAVE_PORT(p,ap,b_re[0],b_im[0],port_references[0])
+        `WAVE_PORT(q,aq,b_re[1],b_im[1],port_references[1])
     end
 endmodule

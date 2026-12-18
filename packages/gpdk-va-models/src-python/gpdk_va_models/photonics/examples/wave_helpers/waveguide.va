@@ -4,8 +4,7 @@ module helper_waveguide(p, q);
     inout [1:0] p, q;
     optical [1:0] p, q;
     optical_amplitude [1:0] ap, aq;
-    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
-    parameter real reference_q=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    parameter real port_references[0:1] = '{`GPDK_OPTICAL_REFERENCE,`GPDK_OPTICAL_REFERENCE};
     parameter real length_m=100e-6 from [0:inf);
     parameter real wavelength_nm=1550 from (0:inf);
     parameter real neff=2.4;
@@ -30,7 +29,7 @@ module helper_waveguide(p, q);
             `SROW_TERM(b_re[1],b_im[1],tr,ti,a_re[0],a_im[0]))
         delayed_pr=absdelay(b_re[0],delay_s); delayed_pi=absdelay(b_im[0],delay_s);
         delayed_qr=absdelay(b_re[1],delay_s); delayed_qi=absdelay(b_im[1],delay_s);
-        `WAVE_PORT(p,ap,delayed_pr,delayed_pi,reference_p)
-        `WAVE_PORT(q,aq,delayed_qr,delayed_qi,reference_q)
+        `WAVE_PORT(p,ap,delayed_pr,delayed_pi,port_references[0])
+        `WAVE_PORT(q,aq,delayed_qr,delayed_qi,port_references[1])
     end
 endmodule

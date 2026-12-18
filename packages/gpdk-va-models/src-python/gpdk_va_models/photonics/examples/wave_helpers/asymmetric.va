@@ -5,8 +5,7 @@ module helper_asymmetric(p, q);
     inout [1:0] p, q;
     optical [1:0] p, q;
     optical_amplitude [1:0] ap, aq;
-    parameter real reference_p=`GPDK_OPTICAL_REFERENCE from (0:inf);
-    parameter real reference_q=`GPDK_OPTICAL_REFERENCE from (0:inf);
+    parameter real port_references[0:1] = '{`GPDK_OPTICAL_REFERENCE,`GPDK_OPTICAL_REFERENCE};
     real par, pai, pbr, pbi, qar, qai, qbr, qbi;
     `include "optical_math.vams"
     analog begin
@@ -14,9 +13,9 @@ module helper_asymmetric(p, q);
         `READ_WAVE(qar,qai,aq)
         pbr=complex_mul_re(0.1,0.2,par,pai)+complex_mul_re(0.3,-0.4,qar,qai);
         pbi=complex_mul_im(0.1,0.2,par,pai)+complex_mul_im(0.3,-0.4,qar,qai);
-        `WAVE_PORT(p,ap,pbr,pbi,reference_p)
+        `WAVE_PORT(p,ap,pbr,pbi,port_references[0])
         qbr=complex_mul_re(-0.2,0.15,par,pai)+complex_mul_re(-0.05,-0.1,qar,qai);
         qbi=complex_mul_im(-0.2,0.15,par,pai)+complex_mul_im(-0.05,-0.1,qar,qai);
-        `WAVE_PORT(q,aq,qbr,qbi,reference_q)
+        `WAVE_PORT(q,aq,qbr,qbi,port_references[1])
     end
 endmodule

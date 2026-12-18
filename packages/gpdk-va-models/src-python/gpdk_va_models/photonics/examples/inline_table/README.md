@@ -39,10 +39,10 @@ default; `outside=0` clamps. The table bounds are its first/last rows, here
 interpolates linearly in real/imaginary parts against Hz on adjacent intervals;
 exact knots and endpoint clamps assign the stored coefficients directly.
 `SROW2` consumes the scalar outputs and the existing wave macros stamp F/Q.
-The ordered port references are `reference_p,reference_q`; both default to the
+The ordered port references are `port_references[0],port_references[1]`; both default to the
 `GPDK_OPTICAL_REFERENCE` macro, defined as `1.0` Ohm in
 `photonic_disciplines.vams`. There is no shared `r0` parameter. Callers must bind
-the per-port parameters to the references used for the authored S data. Changing these parameters does not renormalize S.
+the complete `port_references` array to the references used for the authored S data. Changing these parameters does not renormalize S.
 
 ## Explicit units and pair encodings
 

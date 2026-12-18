@@ -139,28 +139,13 @@ normal version-bump and release process.
 
 ## Per-port coordinate references
 
-Photonic catalog sources declare one `reference_p0,...` parameter per ordered
-complex optical mode. Each defaults directly to `GPDK_OPTICAL_REFERENCE`, defined
-as `1.0` Ohm in `photonic_disciplines.vams`. There is no shared `r0` parameter.
-Set an individual reference through its declared parameter, or define the macro
-before inclusion to change the common compile-time default, for example with
-`` `define GPDK_OPTICAL_REFERENCE 50.0 `` in a wrapper that includes the model
-source. All references must be finite and
-positive; callers must use compatible references at connected boundaries.
-Changing a coordinate reference does not renormalize authored S data.
+Photonic catalog models expose one fixed-size real `port_references` array,
+ordered by complex optical port. Every element defaults to
+`GPDK_OPTICAL_REFERENCE` (`1.0` Ohm); there is no `r0` parameter. Catalog arrays
+are instance-scoped. The catalog records complete default arrays and generated
+manifest bindings identify their elements as `port_references[0]`, etc.
 
-Native and browser manifest model bindings export the ordered
-`optical_port_references` parameter names. Logical host APIs may bind an array
-through that metadata; there are no reference circuit inputs or extra matrix
-unknowns. Controls, quadratures and internal incident unknowns do not increase
-the reference-array cardinality. Array validation, connection compatibility and
-retained preparation belong to the host.
-
-This is a breaking source API change during alpha. Hosts must bind the declared
-per-port parameters; scalar-reference broadcasting is no longer supported by
-these sources. Rebuild and qualify artifacts and refresh manifest pins before
-release. A custom compile-time default also requires matching catalog defaults
-and qualification for that build. The catalog's `canonical_contract` remains a
-historical law comparison; the current parameter interface is recorded at each
-model entry's top level. Browser transport and analysis require qualification
-with the new per-port interface; native checks do not establish browser support.
+See the [reference-array contract](../../docs/verilog-a.md#per-port-coordinate-references)
+for macro overrides, host validation, complete-array overrides and release gates.
+The current compiler pin predates array support; publishing and pinning the new
+compiler, BOSDI array transport and browser qualification remain release gates.

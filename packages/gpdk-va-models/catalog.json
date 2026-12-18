@@ -453,14 +453,15 @@
       ],
       "parameters": {
         "loss_dB": 3.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "loss_dB": "dB",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "attenuator",
@@ -535,12 +536,11 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "loss_dB": "nonnegative",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -559,16 +559,16 @@
       ],
       "parameters": {
         "coupling": 0.5,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "coupling": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "combiner",
@@ -655,14 +655,12 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "coupling": "unit_interval",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -680,15 +678,16 @@
       "parameters": {
         "amplitude": 0.8,
         "phase_rad": 0.3,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "amplitude": "1",
         "phase_rad": "rad",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -703,12 +702,11 @@
       "parameter_domains": {
         "amplitude": "nonnegative",
         "phase_rad": "finite",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -729,18 +727,17 @@
       ],
       "parameters": {
         "coupling": 0.5,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0,
-        "reference_p3": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "coupling": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm",
-        "reference_p3": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "coupler",
@@ -849,16 +846,13 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "coupling": "unit_interval",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive",
-        "reference_p3": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2",
-        "reference_p3"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]",
+        "port_references[3]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -875,14 +869,15 @@
       ],
       "parameters": {
         "gain_dB": 3.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "gain_dB": "dB",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "edfa",
@@ -947,12 +942,11 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "gain_dB": "nonnegative",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -969,14 +963,15 @@
       ],
       "parameters": {
         "isolation_dB": 20.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "isolation_dB": "dB",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "isolator",
@@ -1051,12 +1046,11 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "isolation_dB": "nonnegative",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1074,15 +1068,17 @@
         "wavelength_nm": 1550.0,
         "reference_wavelength_nm": 1550.0,
         "phase_rad": 0.0,
-        "reference_p0": 1.0
+        "port_references": [
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "power_dBm": "dBm",
         "wavelength_nm": "nm",
         "reference_wavelength_nm": "nm",
         "phase_rad": "rad",
-        "reference_p0": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "laser",
@@ -1141,10 +1137,10 @@
         "wavelength_nm": "positive",
         "reference_wavelength_nm": "positive",
         "phase_rad": "finite",
-        "reference_p0": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0"
+        "port_references[0]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1166,19 +1162,19 @@
         "reflectionone": 0.1,
         "reflectiontwo1": 0.1,
         "reflectiontwo2": 0.1,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "coupling": "1",
         "reflectionone": "1",
         "reflectiontwo1": "1",
         "reflectiontwo2": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "legacy_reflective_splitter",
@@ -1291,14 +1287,12 @@
         "reflectionone": "finite",
         "reflectiontwo1": "finite",
         "reflectiontwo2": "finite",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1317,16 +1311,16 @@
       ],
       "parameters": {
         "coupling": 0.5,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "coupling": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "loopback",
@@ -1413,14 +1407,12 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "coupling": "unit_interval",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1437,14 +1429,15 @@
       ],
       "parameters": {
         "reflection": 0.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "reflection": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "mirror",
@@ -1519,12 +1512,11 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "reflection": "unit_interval",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1542,15 +1534,16 @@
       "parameters": {
         "loss_dB": 0.0,
         "gamma": 1.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "loss_dB": "dB",
         "gamma": "1/W",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -1563,12 +1556,11 @@
       "parameter_domains": {
         "loss_dB": "nonnegative",
         "gamma": "nonnegative",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1589,18 +1581,19 @@
         "n_group": 20.0,
         "loss_dB_cm": 2.0,
         "wavelength_nm": 1550.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "length_um": "um",
         "neff": "1",
         "n_group": "1",
         "loss_dB_cm": "dB/cm",
         "wavelength_nm": "nm",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "pcw",
@@ -1693,12 +1686,11 @@
         "n_group": "nonnegative",
         "loss_dB_cm": "nonnegative",
         "wavelength_nm": "positive",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1723,10 +1715,12 @@
         "delta_neff_per_V": 0.0002,
         "delta_loss_per_m_V": 10.0,
         "reference_n_group": 20.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "length_um": "um",
         "neff": "1",
@@ -1736,8 +1730,7 @@
         "delta_neff_per_V": "1/V",
         "delta_loss_per_m_V": "1/(m*V)",
         "reference_n_group": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "pcw_phase_modulator",
@@ -1842,12 +1835,11 @@
         "delta_neff_per_V": "finite",
         "delta_loss_per_m_V": "finite",
         "reference_n_group": "positive",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -1871,10 +1863,12 @@
         "wavelength_nm": 1550.0,
         "delta_neff_per_V": 0.0002,
         "delta_loss_per_m_V": 10.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "length_um": "um",
         "neff": "1",
@@ -1883,8 +1877,7 @@
         "wavelength_nm": "nm",
         "delta_neff_per_V": "1/V",
         "delta_loss_per_m_V": "1/(m*V)",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "phase_modulator",
@@ -1987,12 +1980,11 @@
         "wavelength_nm": "positive",
         "delta_neff_per_V": "finite",
         "delta_loss_per_m_V": "finite",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2009,14 +2001,15 @@
       ],
       "parameters": {
         "phase_rad": 1.5707963267948966,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "phase_rad": "rad",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "phase_shifter",
@@ -2091,12 +2084,11 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "phase_rad": "finite",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2113,13 +2105,15 @@
       "parameters": {
         "responsivity_A_per_W": 1.0,
         "bandwidth_Hz": 30000000000.0,
-        "reference_p0": 1.0
+        "port_references": [
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "responsivity_A_per_W": "A/W",
         "bandwidth_Hz": "Hz",
-        "reference_p0": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {},
       "pure_recomputing_eval": false,
@@ -2132,10 +2126,10 @@
       "parameter_domains": {
         "responsivity_A_per_W": "nonnegative",
         "bandwidth_Hz": "positive",
-        "reference_p0": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0"
+        "port_references[0]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2153,13 +2147,15 @@
       "parameters": {
         "ur": 0.0,
         "ui": 0.0,
-        "reference_p0": 1.0
+        "port_references": [
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "ur": "sqrt(W)",
         "ui": "sqrt(W)",
-        "reference_p0": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "source",
@@ -2220,10 +2216,10 @@
       "parameter_domains": {
         "ur": "finite",
         "ui": "finite",
-        "reference_p0": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0"
+        "port_references[0]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2242,16 +2238,16 @@
       ],
       "parameters": {
         "coupling": 0.5,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "coupling": "1",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "splitter",
@@ -2338,14 +2334,12 @@
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
         "coupling": "unit_interval",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2359,11 +2353,13 @@
         "p0_im"
       ],
       "parameters": {
-        "reference_p0": 1.0
+        "port_references": [
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
-        "reference_p0": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "terminator",
@@ -2414,10 +2410,10 @@
       "reference_parameter_names": {},
       "origin": "maintained_verilog_a_source",
       "parameter_domains": {
-        "reference_p0": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0"
+        "port_references[0]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2435,15 +2431,16 @@
       "parameters": {
         "wavelength_nm": 1551.0,
         "reference_wavelength_nm": 1550.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "wavelength_nm": "nm",
         "reference_wavelength_nm": "nm",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "tunable_filter",
@@ -2630,12 +2627,11 @@
       "parameter_domains": {
         "wavelength_nm": "positive",
         "reference_wavelength_nm": "positive",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -2657,10 +2653,12 @@
         "loss_dB_cm": 2.0,
         "wavelength_nm": 1550.0,
         "center_wavelength_nm": 1550.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0
+        "port_references": [
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "length_um": "um",
         "neff": "1",
@@ -2668,8 +2666,7 @@
         "loss_dB_cm": "dB/cm",
         "wavelength_nm": "nm",
         "center_wavelength_nm": "nm",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "waveguide",
@@ -2764,12 +2761,11 @@
         "loss_dB_cm": "nonnegative",
         "wavelength_nm": "positive",
         "center_wavelength_nm": "positive",
-        "reference_p0": "positive",
-        "reference_p1": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1"
+        "port_references[0]",
+        "port_references[1]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     },
@@ -3017,11 +3013,13 @@
         "splitter_loss_dB": 0.0,
         "combiner_loss_dB": 0.0,
         "arm_loss_dB": 0.0,
-        "reference_p0": 1.0,
-        "reference_p1": 1.0,
-        "reference_p2": 1.0
+        "port_references": [
+          1.0,
+          1.0,
+          1.0
+        ]
       },
-      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. Optical references default directly to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Raw OSDI has no inferred aliases. Domains are caller requirements; artifact enforcement is not qualified. The canonical_contract is a historical law comparison, not the current parameter interface.",
+      "parameter_contract": "Declared names, defaults, units and domains describe the current source API. port_references is one fixed-size real array, ordered by complex optical port; each element defaults to GPDK_OPTICAL_REFERENCE (1.0 Ohm). Units and domains apply elementwise. Raw OSDI has no inferred aliases. Hosts must validate complete finite-positive reference arrays; compiler array range constraints are not supported. The canonical_contract is a historical law comparison, not the current parameter interface.",
       "parameter_units": {
         "f3db_Hz": "Hz",
         "vpi_V": "V",
@@ -3031,9 +3029,7 @@
         "splitter_loss_dB": "dB",
         "combiner_loss_dB": "dB",
         "arm_loss_dB": "dB",
-        "reference_p0": "Ohm",
-        "reference_p1": "Ohm",
-        "reference_p2": "Ohm"
+        "port_references": "Ohm"
       },
       "canonical_contract": {
         "name": "push_pull_mzm",
@@ -3175,14 +3171,12 @@
         "splitter_loss_dB": "nonnegative",
         "combiner_loss_dB": "nonnegative",
         "arm_loss_dB": "nonnegative",
-        "reference_p0": "positive",
-        "reference_p1": "positive",
-        "reference_p2": "positive"
+        "port_references": "positive elements"
       },
       "optical_port_references": [
-        "reference_p0",
-        "reference_p1",
-        "reference_p2"
+        "port_references[0]",
+        "port_references[1]",
+        "port_references[2]"
       ],
       "optical_coordinate_convention": "U_i=sqrt(R_i)*(a_i+b_i), J_i=(a_i-b_i)/sqrt(R_i); R_i is ordered optical_port_references[i], not physical modal impedance or S-data renormalization"
     }

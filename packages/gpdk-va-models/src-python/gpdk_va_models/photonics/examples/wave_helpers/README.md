@@ -32,22 +32,22 @@ compiled model descriptors retain their established identities.
 There is no optical-source keyword. For each quadrature, the macro expands to:
 
 ```verilog
-OpticalFlow(p) <+ OpticalPotential(p)/reference_p - 2*u/sqrt(reference_p);
+OpticalFlow(p) <+ OpticalPotential(p)/port_references[0] - 2*u/sqrt(port_references[0]);
 ```
 
-With flow entering the device and positive real reference `reference_p`,
-`U=sqrt(reference_p)*(a+b)` and `J=(a-b)/sqrt(reference_p)`. Substitution gives
+With flow entering the device and positive real reference `port_references[0]`,
+`U=sqrt(port_references[0])*(a+b)` and `J=(a-b)/sqrt(port_references[0])`. Substitution gives
 **`b=u`**, independently of the returning wave `a`. The source emits `u_re+j*u_im` in `sqrt(W)` and absorbs
 returns. Its emitted power is `u_re*u_re+u_im*u_im` watts, with no factor of one
 half. Net power into any port is `Re(U*conj(J))=|a|^2-|b|^2`.
 This matched outgoing-wave source differs from an ideal total-field source
-fixing `U/sqrt(reference_p)`.
+fixing `U/sqrt(port_references[0])`.
 
 The actual source's entire analog block is:
 
 ```verilog
 analog begin
-    `SOURCE(p,ur+V(drive_re),ui+V(drive_im),reference_p)
+    `SOURCE(p,ur+V(drive_re),ui+V(drive_im),port_references[0])
 end
 ```
 
@@ -154,8 +154,8 @@ analog begin
     gain=exp(-2.302585092994046*loss_db/20-gamma*power_w/2);
     b_re[0]=gain*a_re[1]; b_im[0]=gain*a_im[1];
     b_re[1]=gain*a_re[0]; b_im[1]=gain*a_im[0];
-    `WAVE_PORT(p,ap,b_re[0],b_im[0],reference_p)
-    `WAVE_PORT(q,aq,b_re[1],b_im[1],reference_q)
+    `WAVE_PORT(p,ap,b_re[0],b_im[0],port_references[0])
+    `WAVE_PORT(q,aq,b_re[1],b_im[1],port_references[1])
 end
 ```
 
@@ -177,9 +177,8 @@ all VA compilers. `initial_step` is syntax-probed only; `cross` events reject.
 Connect matching mode/frame/reference conventions. The waveguide has negative
 carrier phase for `exp(+j*omega_c*t)` and delays each real envelope coordinate
 once. Its constant index and separately specified group delay are a local carrier
-approximation. The logical reference input is ordered per complex port; declared scalar slots
-lower it without VA array parameters. Native host capability still requires
-its own binding and analysis qualification.
+approximation. The `port_references` parameter array is ordered per complex
+port. Native host array binding and analysis require their own qualification.
 Opaque OSDI provides unknown Jacobians, not parameter AD or generated batch SIMD.
 
 Circulax's nonlinear carrier SP, positive optical-delay HB, and RC hard-event
@@ -202,34 +201,17 @@ References are analytic wave transport and normalization, nonlinear loss and
 derivatives, a reflected-power root, and the RC initial-value solution. The
 `matched_source.va` carrier-SP role is exercised through Circulax.
 
-## Per-port references (16 December 2026)
+## Per-port references
 
-The provider-independent logical input is `port_references`, one finite positive
-real per complex optical mode. In these examples, `p,q,r,s` correspond in order
-to `reference_p,reference_q,reference_r,reference_s`. Each defaults directly to
-`GPDK_OPTICAL_REFERENCE`, defined as `1.0` Ohm in `photonic_disciplines.vams`.
-To change the common compile-time default, define the macro before inclusion:
-`` `define GPDK_OPTICAL_REFERENCE 50.0 `` in a wrapper that includes the model
-source.
-Each parameter can also be overridden individually and applies to both I/Q terminals.
-There is no shared `r0` parameter and no reference circuit input.
-The catalog instead names slots `reference_p0,...` after its `p0_re,p0_im,...`
-pairs. Generated native and browser pack bindings export
-`optical_port_references`, the ordered actual parameter names. A host must use
-this metadata rather than infer the list from a spelling convention.
+These examples expose one model-scoped real `port_references` array. Ports
+`p,q,r,s` correspond to elements 0,1,2,3 in that order. Every element defaults to
+`GPDK_OPTICAL_REFERENCE` (`1.0` Ohm); there is no `r0` parameter. Catalog arrays
+are instance-scoped.
 
-For each port, `U_i=sqrt(R_i)*(a_i+b_i)` and `J_i=(a_i-b_i)/sqrt(R_i)`.
-These are coordinate references, distinct from physical modal impedance and the
-normalization of supplied S data. Changing a reference does not infer a taper
-reflection. Connected boundaries must use compatible declared conventions and
-references, or an explicitly qualified conversion. The examples insert none.
-Hosts own array cardinality/finite/positive validation, connected-endpoint
-checks, prepared binding and observation invalidation. An explicit logical
-array conflicting with explicitly supplied per-port parameters must reject;
-direct raw-VA parameter assignment does not implement that host policy. The examples retain model-scoped parameters; catalog parameters
-are instance-scoped. No OSDI ABI change or array parameter is required. This alpha API intentionally
-drops scalar-reference broadcasting. Custom macro defaults require matching
-catalog defaults and freshly qualified artifacts.
+See the [reference-array contract](../../../../../../../docs/verilog-a.md#per-port-coordinate-references)
+for macro overrides, host validation, binding metadata and compiler/BOSDI/browser
+release gates. These examples require a compiler with parameter-array support;
+the package's current compiler pin predates that support.
 
 `constant_waveguide.va` is the bounded nondispersive, memoryless negative-phase
 law, derived from the existing public Apache-2.0 GPDK waveguide example. It does
