@@ -90,8 +90,14 @@ other builds require their own toolchain and verification. The companion is an o
 
 ## Producer verification
 
-CI builds the pinned `cdaunt/OpenVAF` fork with its locked compiler toolchain,
-compiles all 35 models for a generic CPU, and loads every binary to check its
+CI downloads the checksum-pinned portable compiler built in
+[`cdaunt/OpenVAF` run 50505282785](https://github.com/cdaunt/OpenVAF/actions/runs/50505282785).
+Permanent release bundles preserve those exact compiler archives after the run
+artifacts expire. `compiler.json` pins each platform bundle's URL and SHA-256,
+as well as the compiler source identity. Before executing the compiler, CI checks
+the bundle checksum, source/target provenance and safe extraction. It then tests
+compiler metadata and real-array support, compiles all 35 models for a generic
+CPU, and loads every binary to check its
 OSDI ABI, descriptor name and terminal count. Native binary architecture and
 SHA-256 checks precede loading. Each wheel contains these exact verified files.
 
@@ -114,11 +120,21 @@ checksums are also attached to GPDK releases.
 
 ## Local reproduction
 
-Select an explicit OpenVAF-r executable built from `compiler.json`. It is a
-build prerequisite, not an installed-package dependency:
+Download the pinned compiler for your platform, or pass `--archive` with a local
+copy of that platform's release bundle. Targets are `x86_64-linux`,
+`aarch64-macos`, `x86_64-macos` and `x86_64-windows` (use `openvaf-r.exe` on Windows).
+The compiler is a build prerequisite, not an installed-package dependency.
+Rust, Pixi and a compiler source checkout are unnecessary. Native runtime audits
+still use `readelf`, `otool` or a Windows PE dependency inspector:
 
 ```sh
-python packages/gpdk-va-models/build.py --openvaf /path/to/openvaf-r --output build/models
+python packages/gpdk-va-models/prepare_compiler.py build/compiler --target x86_64-linux
+```
+
+Then build and qualify the model pack:
+
+```sh
+python packages/gpdk-va-models/build.py --openvaf build/compiler/bin/openvaf-r --output build/models
 uv sync --locked --project tools/model-verification
 uv run --locked --project tools/model-verification python packages/gpdk-va-models/qualify.py --pack build/models/manifest.json --evidence build/models/qualification.json --circulax
 python packages/gpdk-va-models/distribute.py --manifest build/models/manifest.json --qualification build/models/qualification.json --release-tag gpdk-candidate --output build/audited
