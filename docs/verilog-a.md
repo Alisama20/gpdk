@@ -109,9 +109,8 @@ Override the complete array: OSDI's given flag covers the whole parameter.
 
 These sources require an OpenVAF-r build with fixed-size real parameter-array
 support. Array `from (0:inf)` constraints are not yet supported by that compiler;
-positive-reference validation belongs to the host. The current `compiler.json`
-pin predates array support and must be updated after the supporting compiler is
-published. BOSDI setup/rebinding and browser transport still require array
+positive-reference validation belongs to the host. The `compiler.json` pin includes that support and producer checks
+for model- and instance-scoped array defaults and overrides. BOSDI setup/rebinding and browser transport still require array
 support and qualification. Source/manifest changes alone do not establish those
 capabilities. Rebuild and qualify artifacts and refresh manifest pins before
 release; custom macro defaults also require matching catalog defaults. The

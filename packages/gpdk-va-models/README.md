@@ -147,5 +147,6 @@ manifest bindings identify their elements as `port_references[0]`, etc.
 
 See the [reference-array contract](../../docs/verilog-a.md#per-port-coordinate-references)
 for macro overrides, host validation, complete-array overrides and release gates.
-The current compiler pin predates array support; publishing and pinning the new
-compiler, BOSDI array transport and browser qualification remain release gates.
+The compiler pin includes fixed-size real parameter-array support and producer
+checks for array defaults and overrides. BOSDI array transport and browser
+qualification remain separate release gates.

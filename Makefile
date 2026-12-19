@@ -1,9 +1,6 @@
-# uv.lock is intentionally not committed; CI regenerates it at install time.
-UV_LOCK_UNTRACKED := 1
-
 install:
 	uv venv --python 3.12
-	uv sync --extra docs --extra dev
+	uv sync --locked --extra docs --extra dev
 
 dev: install
 	curl -sf https://raw.githubusercontent.com/doplaydo/pdk-ci-workflow-public/main/templates/.pre-commit-config.yaml -o .pre-commit-config.yaml
@@ -33,10 +30,10 @@ test-force:
 	uv run pytest -s tests --update-gds-refs --force-regen
 
 cells-check:
-	uv run python .github/generate_cells.py --check
+	uv run --locked python .github/generate_cells.py --check
 
 cells-regen:
-	uv run python .github/generate_cells.py --write
+	uv run --locked python .github/generate_cells.py --write
 
 docs:
 	uv run python .github/write_cells.py
