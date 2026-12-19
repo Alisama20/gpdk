@@ -68,7 +68,9 @@ class CompilerDownloadTests(unittest.TestCase):
             root = Path(temporary)
             archive, pin, target = self.bundle(root)
             output = root / "compiler"
-            self.assertEqual(PREPARE["prepare"](output, pin, target, archive), output)
+            self.assertEqual(
+                PREPARE["prepare"](output, pin, target, archive), output.resolve()
+            )
             binary = output / "bin/openvaf-r"
             self.assertEqual(binary.read_bytes(), b"fixture executable")
             self.assertEqual((output / "LICENSE").read_text(), "fixture license")
