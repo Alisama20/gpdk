@@ -1,5 +1,5 @@
 instances:
-  rectangle_S100_5_LSLAB150_CFalse_PTelectrical_PO180_90_0_-90_-100000_2500:
+  rectangle_S100_5_LSLAB1_fe21fca9_-100000_2500:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -13,7 +13,7 @@ instances:
       size:
       - 100
       - 5
-  rectangle_S2500_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S2500_10_LWG__08efd109_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -27,7 +27,7 @@ instances:
       size:
       - 2500
       - 10
-  rectangle_S2562_6_LWG_CFalse_PTelectrical_PO180_90_0_-90_-6000_-6000:
+  rectangle_S2562_6_LWG_C_bb74b044_-6000_-6000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -41,7 +41,7 @@ instances:
       size:
       - 2562
       - 6
-  rectangle_S2562_6_LWG_CFalse_PTelectrical_PO180_90_0_-90_-6000_10000:
+  rectangle_S2562_6_LWG_C_bb74b044_-6000_10000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -55,7 +55,7 @@ instances:
       size:
       - 2562
       - 6
-  rectangle_S50_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_2500000_-6000:
+  rectangle_S50_22_LWG_CF_f9f2ebf2_2500000_-6000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -71,19 +71,19 @@ instances:
       - 22
 nets: []
 placements:
-  rectangle_S100_5_LSLAB150_CFalse_PTelectrical_PO180_90_0_-90_-100000_2500:
+  rectangle_S100_5_LSLAB1_fe21fca9_-100000_2500:
     x: 0
     y: 0
-  rectangle_S2500_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S2500_10_LWG__08efd109_0_0:
     x: 0.4
     y: 0
-  rectangle_S2562_6_LWG_CFalse_PTelectrical_PO180_90_0_-90_-6000_-6000:
+  rectangle_S2562_6_LWG_C_bb74b044_-6000_-6000:
     x: 0.2
     y: 0
-  rectangle_S2562_6_LWG_CFalse_PTelectrical_PO180_90_0_-90_-6000_10000:
+  rectangle_S2562_6_LWG_C_bb74b044_-6000_10000:
     x: 0.2
     y: 0.16
-  rectangle_S50_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_2500000_-6000:
+  rectangle_S50_22_LWG_CF_f9f2ebf2_2500000_-6000:
     x: 0.6
     y: 0
 ports: {}

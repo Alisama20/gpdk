@@ -1,20 +1,20 @@
 connections:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M,o1: coupler_0_0,o3
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M,o2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360,o1: coupler_0_0,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360,o2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90,o1: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90,o2: straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M,o1: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M,o2: straight_L69_N2_CSstrip_WNone_PTNone_421000_50000,o1
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-49375,o1: coupler_1_0,o2
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-50625_M,o1: coupler_1_0,o3
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_49375_M,o1: coupler_1_1,o3
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_50625,o1: coupler_1_1,o2
-  coupler_1_0,o1: straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000,o2
-  coupler_1_1,o1: straight_L69_N2_CSstrip_WNone_PTNone_421000_50000,o2
+  bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M,o1: coupler_0_0,o3
+  bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M,o2: straight_L29p375_N2_CSs_c1062851_411000_-10625_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360,o1: coupler_0_0,o2
+  bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360,o2: straight_L29p375_N2_CSs_c1062851_411000_10625_A90,o1
+  bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90,o1: straight_L29p375_N2_CSs_c1062851_411000_-10625_A270,o2
+  bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90,o2: straight_L69_N2_CSstrip_4c9809f0_421000_-50000,o1
+  bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M,o1: straight_L29p375_N2_CSs_c1062851_411000_10625_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M,o2: straight_L69_N2_CSstrip_4c9809f0_421000_50000,o1
+  bend_s_S500_24p375_N99__e852bf3f_901000_-49375,o1: coupler_1_0,o2
+  bend_s_S500_24p375_N99__e852bf3f_901000_-50625_M,o1: coupler_1_0,o3
+  bend_s_S500_24p375_N99__e852bf3f_901000_49375_M,o1: coupler_1_1,o3
+  bend_s_S500_24p375_N99__e852bf3f_901000_50625,o1: coupler_1_1,o2
+  coupler_1_0,o1: straight_L69_N2_CSstrip_4c9809f0_421000_-50000,o2
+  coupler_1_1,o1: straight_L69_N2_CSstrip_4c9809f0_421000_50000,o2
 instances:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M:
+  bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -48,7 +48,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360:
+  bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -82,7 +82,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90:
+  bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -116,7 +116,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -150,7 +150,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-49375:
+  bend_s_S500_24p375_N99__e852bf3f_901000_-49375:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -181,7 +181,7 @@ instances:
       - 500
       - 24.375
       width: null
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-50625_M:
+  bend_s_S500_24p375_N99__e852bf3f_901000_-50625_M:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -212,7 +212,7 @@ instances:
       - 500
       - 24.375
       width: null
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_49375_M:
+  bend_s_S500_24p375_N99__e852bf3f_901000_49375_M:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -243,7 +243,7 @@ instances:
       - 500
       - 24.375
       width: null
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_50625:
+  bend_s_S500_24p375_N99__e852bf3f_901000_50625:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -292,7 +292,7 @@ instances:
       cross_section: strip
       delta_length: 0
       length_y: 2
-  straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270:
+  straight_L29p375_N2_CSs_c1062851_411000_-10625_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -321,7 +321,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90:
+  straight_L29p375_N2_CSs_c1062851_411000_10625_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -350,7 +350,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000:
+  straight_L69_N2_CSstrip_4c9809f0_421000_-50000:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -379,7 +379,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L69_N2_CSstrip_WNone_PTNone_421000_50000:
+  straight_L69_N2_CSstrip_4c9809f0_421000_50000:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -409,64 +409,64 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M,o1
   p2: coupler_0_0,o3
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M,o2
-  p2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M,o2
+  p2: straight_L29p375_N2_CSs_c1062851_411000_-10625_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360,o1
   p2: coupler_0_0,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360,o2
-  p2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90,o1
-  p2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90,o2
-  p2: straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M,o1
-  p2: straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M,o2
-  p2: straight_L69_N2_CSstrip_WNone_PTNone_421000_50000,o1
-- p1: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-49375,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360,o2
+  p2: straight_L29p375_N2_CSs_c1062851_411000_10625_A90,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90,o1
+  p2: straight_L29p375_N2_CSs_c1062851_411000_-10625_A270,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90,o2
+  p2: straight_L69_N2_CSstrip_4c9809f0_421000_-50000,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M,o1
+  p2: straight_L29p375_N2_CSs_c1062851_411000_10625_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M,o2
+  p2: straight_L69_N2_CSstrip_4c9809f0_421000_50000,o1
+- p1: bend_s_S500_24p375_N99__e852bf3f_901000_-49375,o1
   p2: coupler_1_0,o2
-- p1: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-50625_M,o1
+- p1: bend_s_S500_24p375_N99__e852bf3f_901000_-50625_M,o1
   p2: coupler_1_0,o3
-- p1: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_49375_M,o1
+- p1: bend_s_S500_24p375_N99__e852bf3f_901000_49375_M,o1
   p2: coupler_1_1,o3
-- p1: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_50625,o1
+- p1: bend_s_S500_24p375_N99__e852bf3f_901000_50625,o1
   p2: coupler_1_1,o2
 - p1: coupler_1_0,o1
-  p2: straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000,o2
+  p2: straight_L69_N2_CSstrip_4c9809f0_421000_-50000,o2
 - p1: coupler_1_1,o1
-  p2: straight_L69_N2_CSstrip_WNone_PTNone_421000_50000,o2
+  p2: straight_L69_N2_CSstrip_4c9809f0_421000_50000,o2
 placements:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_-625_M:
+  bend_euler_R10_A90_P0p5_35ebb760_401000_-625_M:
     mirror: true
     x: 0.2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_401000_625_A-360:
+  bend_euler_R10_A90_P0p5_35ebb760_401000_625_A-360:
     rotation: -360
     x: 0.2
     y: 0.48
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_-40000_A-90:
+  bend_euler_R10_A90_P0p5_35ebb760_411000_-40000_A-90:
     rotation: -90
     x: 0.4
     y: 0
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_411000_40000_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_411000_40000_A90_M:
     mirror: true
     rotation: 90
     x: 0.4
     y: 0.8
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-49375:
+  bend_s_S500_24p375_N99__e852bf3f_901000_-49375:
     x: 1
     y: 0
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-50625_M:
+  bend_s_S500_24p375_N99__e852bf3f_901000_-50625_M:
     mirror: true
     x: 1
     y: 0.16
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_49375_M:
+  bend_s_S500_24p375_N99__e852bf3f_901000_49375_M:
     mirror: true
     x: 1
     y: 0.8
-  bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_50625:
+  bend_s_S500_24p375_N99__e852bf3f_901000_50625:
     x: 1
     y: 0.96
   coupler_0_0:
@@ -478,18 +478,18 @@ placements:
   coupler_1_1:
     x: 0.8
     y: 0.8
-  straight_L29p375_N2_CSstrip_WNone_PTNone_411000_-10625_A270:
+  straight_L29p375_N2_CSs_c1062851_411000_-10625_A270:
     rotation: 270
     x: 0.4
     y: 0.32
-  straight_L29p375_N2_CSstrip_WNone_PTNone_411000_10625_A90:
+  straight_L29p375_N2_CSs_c1062851_411000_10625_A90:
     rotation: 90
     x: 0.4
     y: 0.64
-  straight_L69_N2_CSstrip_WNone_PTNone_421000_-50000:
+  straight_L69_N2_CSstrip_4c9809f0_421000_-50000:
     x: 0.6
     y: 0
-  straight_L69_N2_CSstrip_WNone_PTNone_421000_50000:
+  straight_L69_N2_CSstrip_4c9809f0_421000_50000:
     x: 0.6
     y: 0.8
 ports:
@@ -518,7 +518,7 @@ ports:
   e8_1_12: coupler_1_0,e8
   e8_1_22: coupler_1_1,e8
   o1_0_0: coupler_0_0,o1
-  o2_1_17: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-49375,o2
-  o2_1_18: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_-50625_M,o2
-  o2_1_27: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_50625,o2
-  o2_1_28: bend_s_S500_24p375_N99_CSstrip_WNone_AMRVFalse_901000_49375_M,o2
+  o2_1_17: bend_s_S500_24p375_N99__e852bf3f_901000_-49375,o2
+  o2_1_18: bend_s_S500_24p375_N99__e852bf3f_901000_-50625_M,o2
+  o2_1_27: bend_s_S500_24p375_N99__e852bf3f_901000_50625,o2
+  o2_1_28: bend_s_S500_24p375_N99__e852bf3f_901000_49375_M,o2

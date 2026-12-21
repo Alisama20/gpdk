@@ -6,7 +6,7 @@ instances:
       length: 80
       port_type: null
       width: 10
-  rectangle_S10_110_LWG_CTrue_PTelectrical_PO180_90_0_-90_-55000_0:
+  rectangle_S10_110_LWG_C_92860c7d_-55000_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -20,7 +20,7 @@ instances:
       size:
       - 10
       - 110
-  rectangle_S10_110_LWG_CTrue_PTelectrical_PO180_90_0_-90_55000_0:
+  rectangle_S10_110_LWG_C_92860c7d_55000_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -34,7 +34,7 @@ instances:
       size:
       - 10
       - 110
-  rectangle_S120_10_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_-55000:
+  rectangle_S120_10_LWG_C_4e08bcb6_0_-55000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -48,7 +48,7 @@ instances:
       size:
       - 120
       - 10
-  rectangle_S120_10_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_55000:
+  rectangle_S120_10_LWG_C_4e08bcb6_0_55000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -62,7 +62,7 @@ instances:
       size:
       - 120
       - 10
-  rectangle_S25_25_LWG_CTrue_PTelectrical_PO180_90_0_-90_-27500_-27500:
+  rectangle_S25_25_LWG_CT_669c0252_-27500_-27500:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -81,19 +81,19 @@ placements:
   cross_L80_W10_LWG_PTNone_0_0:
     x: 0.2
     y: 0.16
-  rectangle_S10_110_LWG_CTrue_PTelectrical_PO180_90_0_-90_-55000_0:
+  rectangle_S10_110_LWG_C_92860c7d_-55000_0:
     x: 0
     y: 0.16
-  rectangle_S10_110_LWG_CTrue_PTelectrical_PO180_90_0_-90_55000_0:
+  rectangle_S10_110_LWG_C_92860c7d_55000_0:
     x: 0.4
     y: 0.16
-  rectangle_S120_10_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_-55000:
+  rectangle_S120_10_LWG_C_4e08bcb6_0_-55000:
     x: 0.2
     y: 0
-  rectangle_S120_10_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_55000:
+  rectangle_S120_10_LWG_C_4e08bcb6_0_55000:
     x: 0.2
     y: 0.32
-  rectangle_S25_25_LWG_CTrue_PTelectrical_PO180_90_0_-90_-27500_-27500:
+  rectangle_S25_25_LWG_CT_669c0252_-27500_-27500:
     x: 0
     y: 0
 ports: {}

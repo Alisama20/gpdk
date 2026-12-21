@@ -1,5 +1,5 @@
 instances:
-  taper_cross_section_CSstrip_CSstrip_L50_N100_LFalse_WTsine_ELNone_0_0:
+  taper_cross_section_CSs_70419749_0_0:
     component: gpdk.cells.tapers.taper_cross_section
     settings:
       cross_section1:
@@ -53,8 +53,8 @@ instances:
       width_type: sine
 nets: []
 placements:
-  taper_cross_section_CSstrip_CSstrip_L50_N100_LFalse_WTsine_ELNone_0_0:
+  taper_cross_section_CSs_70419749_0_0:
     x: 0
     y: 0
 ports:
-  o1: taper_cross_section_CSstrip_CSstrip_L50_N100_LFalse_WTsine_ELNone_0_0,o1
+  o1: taper_cross_section_CSs_70419749_0_0,o1

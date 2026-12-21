@@ -1,7 +1,7 @@
 connections:
-  bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_0_0,o2: bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_10000_10000_A90_M,o1
+  bend_topic_R0_A90_P0p1__650675f6_0_0,o2: bend_topic_R0_A90_P0p1__650675f6_10000_10000_A90_M,o1
 instances:
-  bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_0_0:
+  bend_topic_R0_A90_P0p1__650675f6_0_0:
     component: gpdk.cells.bends.bend_topic
     settings:
       allow_min_radius_violation: false
@@ -33,7 +33,7 @@ instances:
       p: 0.1
       radius: 0
       width: 0
-  bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_10000_10000_A90_M:
+  bend_topic_R0_A90_P0p1__650675f6_10000_10000_A90_M:
     component: gpdk.cells.bends.bend_topic
     settings:
       allow_min_radius_violation: false
@@ -66,17 +66,17 @@ instances:
       radius: 0
       width: 0
 nets:
-- p1: bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_0_0,o2
-  p2: bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_10000_10000_A90_M,o1
+- p1: bend_topic_R0_A90_P0p1__650675f6_0_0,o2
+  p2: bend_topic_R0_A90_P0p1__650675f6_10000_10000_A90_M,o1
 placements:
-  bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_0_0:
+  bend_topic_R0_A90_P0p1__650675f6_0_0:
     x: 0
     y: 0
-  bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_10000_10000_A90_M:
+  bend_topic_R0_A90_P0p1__650675f6_10000_10000_A90_M:
     mirror: true
     rotation: 90
     x: 0.2
     y: 0
 ports:
-  o1: bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_0_0,o1
-  o2: bend_topic_R0_A90_P0p1_N100_CSstrip_L_W0_AMRVFalse_10000_10000_A90_M,o2
+  o1: bend_topic_R0_A90_P0p1__650675f6_0_0,o1
+  o2: bend_topic_R0_A90_P0p1__650675f6_10000_10000_A90_M,o2

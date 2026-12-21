@@ -1,8 +1,8 @@
 connections:
-  array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0,e1_1_1: rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_-7000,e4
-  array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0,e1_3_1: rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_7000,e2
+  array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0,e1_1_1: rectangle_S22_7_LMTOP_C_451b8eba_-5000_-7000,e4
+  array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0,e1_3_1: rectangle_S22_7_LMTOP_C_451b8eba_-5000_7000,e2
 instances:
-  array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0:
+  array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0:
     component: gpdk.cells.containers.array
     settings:
       add_ports: true
@@ -32,7 +32,7 @@ instances:
       row_pitch: 150
       rows: 3
       size: null
-  rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_-7000:
+  rectangle_S22_7_LMTOP_C_451b8eba_-5000_-7000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -46,7 +46,7 @@ instances:
       size:
       - 22
       - 7
-  rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_7000:
+  rectangle_S22_7_LMTOP_C_451b8eba_-5000_7000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -61,18 +61,18 @@ instances:
       - 22
       - 7
 nets:
-- p1: array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0,e1_1_1
-  p2: rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_-7000,e4
-- p1: array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0,e1_3_1
-  p2: rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_7000,e2
+- p1: array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0,e1_1_1
+  p2: rectangle_S22_7_LMTOP_C_451b8eba_-5000_-7000,e4
+- p1: array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0,e1_3_1
+  p2: rectangle_S22_7_LMTOP_C_451b8eba_-5000_7000,e2
 placements:
-  array_Cpad_C1_R3_CP0_RP150_APTrue_CTrue_SNone_ARPFalse_PPNone_122000_0:
+  array_Cpad_C1_R3_CP0_RP_8dbc3939_122000_0:
     x: 0.2
     y: 0
-  rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_-7000:
+  rectangle_S22_7_LMTOP_C_451b8eba_-5000_-7000:
     x: 0
     y: 0
-  rectangle_S22_7_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_-5000_7000:
+  rectangle_S22_7_LMTOP_C_451b8eba_-5000_7000:
     x: 0
     y: 0.16
 ports: {}

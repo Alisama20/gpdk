@@ -1,5 +1,5 @@
 instances:
-  compass_S1p5_1p5_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S1p5_1p5_LM1_PT_f1351bc3_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -14,7 +14,7 @@ instances:
       size:
       - 1.5
       - 1.5
-  compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S1p5_1p5_LM2_PT_0329417e_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -29,7 +29,7 @@ instances:
       size:
       - 1.5
       - 1.5
-  via_S0p1_0p1_LVIA1_E0p1_P0p2_CP0_RP0_BLNone_BO0_BONone_-500_-500:
+  via_S0p1_0p1_LVIA1_E0p1_5452b138_-500_-500:
     array:
       column_pitch: 0.2
       columns: 6
@@ -48,7 +48,7 @@ instances:
       size:
       - 0.1
       - 0.1
-  via_S0p1_0p1_LVIAC_E0p1_P0p2_CP0_RP0_BLNone_BO0_BONone_-500_-500:
+  via_S0p1_0p1_LVIAC_E0p1_3fe670a2_-500_-500:
     array:
       column_pitch: 0.2
       columns: 6
@@ -69,20 +69,20 @@ instances:
       - 0.1
 nets: []
 placements:
-  compass_S1p5_1p5_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S1p5_1p5_LM1_PT_f1351bc3_0_0:
     x: 0
     y: 0
-  compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S1p5_1p5_LM2_PT_0329417e_0_0:
     x: 0
     y: 0.16
-  via_S0p1_0p1_LVIA1_E0p1_P0p2_CP0_RP0_BLNone_BO0_BONone_-500_-500:
+  via_S0p1_0p1_LVIA1_E0p1_5452b138_-500_-500:
     x: 0
     y: 0.32
-  via_S0p1_0p1_LVIAC_E0p1_P0p2_CP0_RP0_BLNone_BO0_BONone_-500_-500:
+  via_S0p1_0p1_LVIAC_E0p1_3fe670a2_-500_-500:
     x: 0
     y: 0.48
 ports:
-  e1: compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e1
-  e2: compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e2
-  e3: compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e3
-  e4: compass_S1p5_1p5_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e4
+  e1: compass_S1p5_1p5_LM2_PT_0329417e_0_0,e1
+  e2: compass_S1p5_1p5_LM2_PT_0329417e_0_0,e2
+  e3: compass_S1p5_1p5_LM2_PT_0329417e_0_0,e3
+  e4: compass_S1p5_1p5_LM2_PT_0329417e_0_0,e4

@@ -1,26 +1,26 @@
 instances:
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_3000_13000_M:
+  via_stack_corner45_exte_51cf0209_3000_13000_M:
     component: gpdk.cells.vias.via_stack_corner45_extended
     settings:
       corner: via_stack_corner45
       length: 10
       via_stack: via_stack
       width: 3
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_3000_487000:
+  via_stack_corner45_exte_51cf0209_3000_487000:
     component: gpdk.cells.vias.via_stack_corner45_extended
     settings:
       corner: via_stack_corner45
       length: 10
       via_stack: via_stack
       width: 3
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_497000_13000_A180:
+  via_stack_corner45_exte_51cf0209_497000_13000_A180:
     component: gpdk.cells.vias.via_stack_corner45_extended
     settings:
       corner: via_stack_corner45
       length: 10
       via_stack: via_stack
       width: 3
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_497000_487000_A180_M:
+  via_stack_corner45_exte_51cf0209_497000_487000_A180_M:
     component: gpdk.cells.vias.via_stack_corner45_extended
     settings:
       corner: via_stack_corner45
@@ -1805,18 +1805,18 @@ instances:
       - 10
 nets: []
 placements:
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_3000_13000_M:
+  via_stack_corner45_exte_51cf0209_3000_13000_M:
     mirror: true
     x: 0
     y: 0.16
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_3000_487000:
+  via_stack_corner45_exte_51cf0209_3000_487000:
     x: 0
     y: 12.16
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_497000_13000_A180:
+  via_stack_corner45_exte_51cf0209_497000_13000_A180:
     rotation: 180
     x: 15
     y: 0.16
-  via_stack_corner45_extended_Cvia_stack_corner45_VSvia_stack_W3_L10_497000_487000_A180_M:
+  via_stack_corner45_exte_51cf0209_497000_487000_A180_M:
     mirror: true
     rotation: 180
     x: 15

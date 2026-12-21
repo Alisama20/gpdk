@@ -1,5 +1,5 @@
 instances:
-  bend_circular180_R10_A180_N0_CSstrip_0_0:
+  bend_circular180_R10_A1_ebfa28f4_0_0:
     component: gpdk.cells.bends.bend_circular180
     settings:
       angle: 180
@@ -27,7 +27,7 @@ instances:
           width: 0.5
       npoints: 0
       radius: 10
-  bend_circular180_R11p25_A180_N0_CSstrip_0_-1250:
+  bend_circular180_R11p25_06fdfc52_0_-1250:
     component: gpdk.cells.bends.bend_circular180
     settings:
       angle: 180
@@ -57,14 +57,14 @@ instances:
       radius: 11.25
 nets: []
 placements:
-  bend_circular180_R10_A180_N0_CSstrip_0_0:
+  bend_circular180_R10_A1_ebfa28f4_0_0:
     x: 0
     y: 0.16
-  bend_circular180_R11p25_A180_N0_CSstrip_0_-1250:
+  bend_circular180_R11p25_06fdfc52_0_-1250:
     x: 0
     y: 0
 ports:
-  o1: bend_circular180_R10_A180_N0_CSstrip_0_0,o1
-  o2: bend_circular180_R11p25_A180_N0_CSstrip_0_-1250,o1
-  o3: bend_circular180_R11p25_A180_N0_CSstrip_0_-1250,o2
-  o4: bend_circular180_R10_A180_N0_CSstrip_0_0,o2
+  o1: bend_circular180_R10_A1_ebfa28f4_0_0,o1
+  o2: bend_circular180_R11p25_06fdfc52_0_-1250,o1
+  o3: bend_circular180_R11p25_06fdfc52_0_-1250,o2
+  o4: bend_circular180_R10_A1_ebfa28f4_0_0,o2

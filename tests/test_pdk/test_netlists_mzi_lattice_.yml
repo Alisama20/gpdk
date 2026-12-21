@@ -1,5 +1,5 @@
 instances:
-  mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0:
+  mzi_coupler_DL10_LY2_CS_7e2dd136_0_0:
     component: gpdk.cells.mzis.mzi_coupler
     settings:
       combiner:
@@ -30,11 +30,11 @@ instances:
       with_splitter: true
 nets: []
 placements:
-  mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0:
+  mzi_coupler_DL10_LY2_CS_7e2dd136_0_0:
     x: 0
     y: 0
 ports:
-  o1: mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0,o1
-  o2: mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0,o2
-  o3: mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0,o3
-  o4: mzi_coupler_DL10_LY2_CSstrip_Scoupler_Ccoupler_WSTrue_0_0,o4
+  o1: mzi_coupler_DL10_LY2_CS_7e2dd136_0_0,o1
+  o2: mzi_coupler_DL10_LY2_CS_7e2dd136_0_0,o2
+  o3: mzi_coupler_DL10_LY2_CS_7e2dd136_0_0,o3
+  o4: mzi_coupler_DL10_LY2_CS_7e2dd136_0_0,o4

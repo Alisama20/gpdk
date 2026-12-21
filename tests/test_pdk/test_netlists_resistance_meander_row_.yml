@@ -1,5 +1,5 @@
 instances:
-  rectangle_S1_1_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_23000_-1000:
+  rectangle_S1_1_LMTOP_CF_47b0856d_23000_-1000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -13,7 +13,7 @@ instances:
       size:
       - 1
       - 1
-  rectangle_S24_1_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S24_1_LMTOP_C_ccb34fd6_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -29,10 +29,10 @@ instances:
       - 1
 nets: []
 placements:
-  rectangle_S1_1_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_23000_-1000:
+  rectangle_S1_1_LMTOP_CF_47b0856d_23000_-1000:
     x: 0.2
     y: 0
-  rectangle_S24_1_LMTOP_CFalse_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S24_1_LMTOP_C_ccb34fd6_0_0:
     x: 0
     y: 0
 ports: {}

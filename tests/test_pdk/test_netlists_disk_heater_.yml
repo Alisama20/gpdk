@@ -28,7 +28,7 @@ instances:
       parity: 1
       radius: 10
       wrap_angle_deg: 180
-  rectangle_S45p8_5_LHEATER_CFalse_PTelectrical_PO180_90_0_-90_-33350_-2149:
+  rectangle_S45p8_5_LHEAT_451c8638_-33350_-2149:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -59,7 +59,7 @@ placements:
   disk_R10_G0p2_WAD180_P1_CSstrip_0_0:
     x: 0.4
     y: 0
-  rectangle_S45p8_5_LHEATER_CFalse_PTelectrical_PO180_90_0_-90_-33350_-2149:
+  rectangle_S45p8_5_LHEAT_451c8638_-33350_-2149:
     x: 0.2
     y: 0
   via_stack_heater_mtop_S10_10_-38350_351:

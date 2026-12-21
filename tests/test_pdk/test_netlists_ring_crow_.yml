@@ -1,5 +1,5 @@
 instances:
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_21400:
+  ring_asymmetric_R10_LX0_81a38c5c_0_21400:
     component: gpdk.cells.rings.ring_asymmetric
     settings:
       bend: bend_circular
@@ -29,7 +29,7 @@ instances:
       length_y: 0
       radius: 10
       straight: straight
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_42100:
+  ring_asymmetric_R10_LX0_81a38c5c_0_42100:
     component: gpdk.cells.rings.ring_asymmetric
     settings:
       bend: bend_circular
@@ -59,7 +59,7 @@ instances:
       length_y: 0
       radius: 10
       straight: straight
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_700:
+  ring_asymmetric_R10_LX0_81a38c5c_0_700:
     component: gpdk.cells.rings.ring_asymmetric
     settings:
       bend: bend_circular
@@ -89,7 +89,7 @@ instances:
       length_y: 0
       radius: 10
       straight: straight
-  straight_L20_N2_CSstrip_WNone_PTNone_-10000_0:
+  straight_L20_N2_CSstrip_d612cb93_-10000_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -118,7 +118,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L20_N2_CSstrip_WNone_PTNone_-10000_62800:
+  straight_L20_N2_CSstrip_d612cb93_-10000_62800:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -149,23 +149,23 @@ instances:
       width: null
 nets: []
 placements:
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_21400:
+  ring_asymmetric_R10_LX0_81a38c5c_0_21400:
     x: 0.2
     y: 0.16
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_42100:
+  ring_asymmetric_R10_LX0_81a38c5c_0_42100:
     x: 0.2
     y: 0.32
-  ring_asymmetric_R10_LX0_LY0_Sstraight_Bbend_circular_CSstrip_0_700:
+  ring_asymmetric_R10_LX0_81a38c5c_0_700:
     x: 0.2
     y: 0
-  straight_L20_N2_CSstrip_WNone_PTNone_-10000_0:
+  straight_L20_N2_CSstrip_d612cb93_-10000_0:
     x: 0
     y: 0
-  straight_L20_N2_CSstrip_WNone_PTNone_-10000_62800:
+  straight_L20_N2_CSstrip_d612cb93_-10000_62800:
     x: 0
     y: 0.48
 ports:
-  o1: straight_L20_N2_CSstrip_WNone_PTNone_-10000_0,o1
-  o2: straight_L20_N2_CSstrip_WNone_PTNone_-10000_0,o2
-  o3: straight_L20_N2_CSstrip_WNone_PTNone_-10000_62800,o1
-  o4: straight_L20_N2_CSstrip_WNone_PTNone_-10000_62800,o2
+  o1: straight_L20_N2_CSstrip_d612cb93_-10000_0,o1
+  o2: straight_L20_N2_CSstrip_d612cb93_-10000_0,o2
+  o3: straight_L20_N2_CSstrip_d612cb93_-10000_62800,o1
+  o4: straight_L20_N2_CSstrip_d612cb93_-10000_62800,o2

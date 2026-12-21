@@ -1,5 +1,5 @@
 instances:
-  bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_-367_M:
+  bend_s_S10_1p633_N99_CS_bf121ead_0_-367_M:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -30,7 +30,7 @@ instances:
       - 10
       - 1.633
       width: null
-  bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_367:
+  bend_s_S10_1p633_N99_CS_bf121ead_0_367:
     component: gpdk.cells.bends.bend_s
     settings:
       allow_min_radius_violation: false
@@ -63,15 +63,15 @@ instances:
       width: null
 nets: []
 placements:
-  bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_-367_M:
+  bend_s_S10_1p633_N99_CS_bf121ead_0_-367_M:
     mirror: true
     x: 0
     y: 0
-  bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_367:
+  bend_s_S10_1p633_N99_CS_bf121ead_0_367:
     x: 0
     y: 0.16
 ports:
-  o1: bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_-367_M,o1
-  o2: bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_367,o1
-  o3: bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_367,o2
-  o4: bend_s_S10_1p633_N99_CSstrip_WNone_AMRVFalse_0_-367_M,o2
+  o1: bend_s_S10_1p633_N99_CS_bf121ead_0_-367_M,o1
+  o2: bend_s_S10_1p633_N99_CS_bf121ead_0_367,o1
+  o3: bend_s_S10_1p633_N99_CS_bf121ead_0_367,o2
+  o4: bend_s_S10_1p633_N99_CS_bf121ead_0_-367_M,o2

@@ -1,5 +1,5 @@
 instances:
-  rectangle_S0p26_0p26_L43_0_CFalse_PTelectrical_PO180_90_0_-90_-3275_-2030:
+  rectangle_S0p26_0p26_L4_d3569e87_-3275_-2030:
     array:
       column_pitch: 0.76
       columns: 6
@@ -20,7 +20,7 @@ instances:
       size:
       - 0.26
       - 0.26
-  rectangle_S0p26_0p26_L43_0_CFalse_PTelectrical_PO180_90_0_-90_2485_-2470:
+  rectangle_S0p26_0p26_L4_d3569e87_2485_-2470:
     array:
       column_pitch: 0.52
       columns: 3
@@ -43,10 +43,10 @@ instances:
       - 0.26
 nets: []
 placements:
-  rectangle_S0p26_0p26_L43_0_CFalse_PTelectrical_PO180_90_0_-90_-3275_-2030:
+  rectangle_S0p26_0p26_L4_d3569e87_-3275_-2030:
     x: 0
     y: 0
-  rectangle_S0p26_0p26_L43_0_CFalse_PTelectrical_PO180_90_0_-90_2485_-2470:
+  rectangle_S0p26_0p26_L4_d3569e87_2485_-2470:
     x: 0.2
     y: 0
 ports: {}

@@ -1,12 +1,10 @@
 connections:
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M,o1: straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90,o2
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M,o2: straight_L67p046_N2_CSstrip_WNone_PTNone_82954_20000,o1
-  ? spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0,o1
-  : straight_L25p25_N2_CSstrip_WNone_PTNone_0_20000_A180,o1
-  ? spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0,o2
-  : straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90,o1
+  bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M,o1: straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90,o2
+  bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M,o2: straight_L67p046_N2_CSs_bc923174_82954_20000,o1
+  spiral_racetrack_SL42p9_d6a9e300_0_0,o1: straight_L25p25_N2_CSst_65f65833_0_20000_A180,o1
+  spiral_racetrack_SL42p9_d6a9e300_0_0,o2: straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90,o1
 instances:
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M:
+  bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M:
     component: gpdk.cells.bends.bend_circular
     settings:
       allow_min_radius_violation: false
@@ -39,10 +37,10 @@ instances:
       port_type: null
       radius: 10
       width: null
-  spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0:
+  spiral_racetrack_SL42p9_d6a9e300_0_0:
     component: gpdk.cells.spirals.spiral_racetrack
     settings:
-      allow_min_radius_violation: true
+      allow_min_radius_violation: false
       bend: bend_circular
       bend_s: bend_s
       cross_section:
@@ -67,7 +65,28 @@ instances:
           radius_min: 3.5
           sections: null
           width: 0.5
-      cross_section_s: null
+      cross_section_s:
+        definition: gdsfactory.cross_section.presets.strip
+        kind: cross_section
+        params:
+          bbox_layers: null
+          bbox_offsets: null
+          cladding_centers: null
+          cladding_layers: null
+          cladding_offsets: null
+          cladding_simplify: null
+          components_along_path: null
+          domain: optical
+          kcl: null
+          layer: WG
+          name: null
+          offset: 0
+          port_type: null
+          port_types: null
+          radius: 10
+          radius_min: 3.5
+          sections: null
+          width: 0.5
       extra_90_deg_bend: true
       min_radius: 10
       spacings:
@@ -76,8 +95,8 @@ instances:
       - 5
       - 5
       straight: straight
-      straight_length: 42.9542932164
-  straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90:
+      straight_length: 42.9542931242
+  straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -106,7 +125,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L25p25_N2_CSstrip_WNone_PTNone_0_20000_A180:
+  straight_L25p25_N2_CSst_65f65833_0_20000_A180:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -135,7 +154,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L67p046_N2_CSstrip_WNone_PTNone_82954_20000:
+  straight_L67p046_N2_CSs_bc923174_82954_20000:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -165,34 +184,34 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M,o1
-  p2: straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90,o2
-- p1: bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M,o2
-  p2: straight_L67p046_N2_CSstrip_WNone_PTNone_82954_20000,o1
-- p1: spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0,o1
-  p2: straight_L25p25_N2_CSstrip_WNone_PTNone_0_20000_A180,o1
-- p1: spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0,o2
-  p2: straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90,o1
+- p1: bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M,o1
+  p2: straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90,o2
+- p1: bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M,o2
+  p2: straight_L67p046_N2_CSs_bc923174_82954_20000,o1
+- p1: spiral_racetrack_SL42p9_d6a9e300_0_0,o1
+  p2: straight_L25p25_N2_CSst_65f65833_0_20000_A180,o1
+- p1: spiral_racetrack_SL42p9_d6a9e300_0_0,o2
+  p2: straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90,o1
 placements:
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_72954_10000_A90_M:
+  bend_circular_R10_A90_N_72ac35f0_72954_10000_A90_M:
     mirror: true
     rotation: 90
     x: 0.2
     y: 0.16
-  spiral_racetrack_SL42p95429321644126_MR10_S5_5_5_5_Sstraight_Bbend_circular_BSbend_s_CSstrip_CSSNone_E9DBTrue_AMRVTrue_0_0:
+  spiral_racetrack_SL42p9_d6a9e300_0_0:
     x: 0
     y: 0
-  straight_L15_N2_CSstrip_WNone_PTNone_72954_-5000_A90:
+  straight_L15_N2_CSstrip_fe58362b_72954_-5000_A90:
     rotation: 90
     x: 0.2
     y: 0
-  straight_L25p25_N2_CSstrip_WNone_PTNone_0_20000_A180:
+  straight_L25p25_N2_CSst_65f65833_0_20000_A180:
     rotation: 180
     x: 0
     y: 0.16
-  straight_L67p046_N2_CSstrip_WNone_PTNone_82954_20000:
+  straight_L67p046_N2_CSs_bc923174_82954_20000:
     x: 0.4
     y: 0.16
 ports:
-  o1: straight_L25p25_N2_CSstrip_WNone_PTNone_0_20000_A180,o2
-  o2: straight_L67p046_N2_CSstrip_WNone_PTNone_82954_20000,o2
+  o1: straight_L25p25_N2_CSst_65f65833_0_20000_A180,o2
+  o2: straight_L67p046_N2_CSs_bc923174_82954_20000,o2

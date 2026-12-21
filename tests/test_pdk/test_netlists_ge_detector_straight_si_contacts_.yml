@@ -1,7 +1,7 @@
 connections:
-  straight_L40_N2_CSpn_ge_detector_si_contacts_WNone_PTNone_0_0,o1: taper_L20_W0p5_W0p8_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-20000_0_M,o2
+  straight_L40_N2_CSpn_ge_a3fc5ac4_0_0,o1: taper_L20_W0p5_W0p8_L_P_5af4d7f9_-20000_0_M,o2
 instances:
-  straight_L40_N2_CSpn_ge_detector_si_contacts_WNone_PTNone_0_0:
+  straight_L40_N2_CSpn_ge_a3fc5ac4_0_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -45,7 +45,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  taper_L20_W0p5_W0p8_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-20000_0_M:
+  taper_L20_W0p5_W0p8_L_P_5af4d7f9_-20000_0_M:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -96,13 +96,13 @@ instances:
       - 40
       - 10
 nets:
-- p1: straight_L40_N2_CSpn_ge_detector_si_contacts_WNone_PTNone_0_0,o1
-  p2: taper_L20_W0p5_W0p8_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-20000_0_M,o2
+- p1: straight_L40_N2_CSpn_ge_a3fc5ac4_0_0,o1
+  p2: taper_L20_W0p5_W0p8_L_P_5af4d7f9_-20000_0_M,o2
 placements:
-  straight_L40_N2_CSpn_ge_detector_si_contacts_WNone_PTNone_0_0:
+  straight_L40_N2_CSpn_ge_a3fc5ac4_0_0:
     x: 0.2
     y: 0
-  taper_L20_W0p5_W0p8_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-20000_0_M:
+  taper_L20_W0p5_W0p8_L_P_5af4d7f9_-20000_0_M:
     mirror: true
     x: 0
     y: 0
@@ -114,5 +114,5 @@ placements:
     y: 0.16
 ports:
   bot: via_stack_slab_m3_S40_10_20000_-7500,e3
-  o1: taper_L20_W0p5_W0p8_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-20000_0_M,o1
+  o1: taper_L20_W0p5_W0p8_L_P_5af4d7f9_-20000_0_M,o1
   top: via_stack_slab_m3_S40_10_20000_7500,e3

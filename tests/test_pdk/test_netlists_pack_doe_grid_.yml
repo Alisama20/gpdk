@@ -1,5 +1,5 @@
 instances:
-  straight_L5_N2_CSstrip_WNone_PTNone_2500_2750:
+  straight_L5_N2_CSstrip__5e4b71a2_2500_2750:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section: strip
@@ -9,9 +9,9 @@ instances:
       width: null
 nets: []
 placements:
-  straight_L5_N2_CSstrip_WNone_PTNone_2500_2750:
+  straight_L5_N2_CSstrip__5e4b71a2_2500_2750:
     x: 0
     y: 0
 ports:
-  0_o1: straight_L5_N2_CSstrip_WNone_PTNone_2500_2750,o1
-  0_o2: straight_L5_N2_CSstrip_WNone_PTNone_2500_2750,o2
+  0_o1: straight_L5_N2_CSstrip__5e4b71a2_2500_2750,o1
+  0_o2: straight_L5_N2_CSstrip__5e4b71a2_2500_2750,o2

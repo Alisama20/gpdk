@@ -1,5 +1,5 @@
 instances:
-  straight_L420_N2_CSstrip_WNone_PTNone_0_14250:
+  straight_L420_N2_CSstri_158e404f_0_14250:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -28,7 +28,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CSstrip_WNone_PTNone_0_200:
+  straight_L420_N2_CSstri_158e404f_0_200:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -57,7 +57,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CSstrip_WNone_PTNone_0_21300:
+  straight_L420_N2_CSstri_158e404f_0_21300:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -86,7 +86,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CSstrip_WNone_PTNone_0_28400:
+  straight_L420_N2_CSstri_158e404f_0_28400:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -115,7 +115,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CSstrip_WNone_PTNone_0_35500:
+  straight_L420_N2_CSstri_158e404f_0_35500:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -144,7 +144,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CSstrip_WNone_PTNone_0_7225:
+  straight_L420_N2_CSstri_158e404f_0_7225:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -173,7 +173,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  text_rectangular_T1000_S1_P0_0_Jleft_LWG_LNone_FNone_425000_35000:
+  text_rectangular_T1000__ebff23c9_425000_35000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -185,7 +185,7 @@ instances:
       - 0
       size: 1
       text: '1000'
-  text_rectangular_T400_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  text_rectangular_T400_S_8e1ebe64_425000_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -197,7 +197,7 @@ instances:
       - 0
       size: 1
       text: '400'
-  text_rectangular_T450_S1_P0_0_Jleft_LWG_LNone_FNone_425000_7000:
+  text_rectangular_T450_S_5f6f4065_425000_7000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -209,7 +209,7 @@ instances:
       - 0
       size: 1
       text: '450'
-  text_rectangular_T500_S1_P0_0_Jleft_LWG_LNone_FNone_425000_14000:
+  text_rectangular_T500_S_808821d7_425000_14000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -221,7 +221,7 @@ instances:
       - 0
       size: 1
       text: '500'
-  text_rectangular_T600_S1_P0_0_Jleft_LWG_LNone_FNone_425000_21000:
+  text_rectangular_T600_S_3a9ecf52_425000_21000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -233,7 +233,7 @@ instances:
       - 0
       size: 1
       text: '600'
-  text_rectangular_T800_S1_P0_0_Jleft_LWG_LNone_FNone_425000_28000:
+  text_rectangular_T800_S_89ca1600_425000_28000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -247,40 +247,40 @@ instances:
       text: '800'
 nets: []
 placements:
-  straight_L420_N2_CSstrip_WNone_PTNone_0_14250:
+  straight_L420_N2_CSstri_158e404f_0_14250:
     x: 0
     y: 0.32
-  straight_L420_N2_CSstrip_WNone_PTNone_0_200:
+  straight_L420_N2_CSstri_158e404f_0_200:
     x: 0
     y: 0
-  straight_L420_N2_CSstrip_WNone_PTNone_0_21300:
+  straight_L420_N2_CSstri_158e404f_0_21300:
     x: 0
     y: 0.48
-  straight_L420_N2_CSstrip_WNone_PTNone_0_28400:
+  straight_L420_N2_CSstri_158e404f_0_28400:
     x: 0
     y: 0.64
-  straight_L420_N2_CSstrip_WNone_PTNone_0_35500:
+  straight_L420_N2_CSstri_158e404f_0_35500:
     x: 0
     y: 0.8
-  straight_L420_N2_CSstrip_WNone_PTNone_0_7225:
+  straight_L420_N2_CSstri_158e404f_0_7225:
     x: 0
     y: 0.16
-  text_rectangular_T1000_S1_P0_0_Jleft_LWG_LNone_FNone_425000_35000:
+  text_rectangular_T1000__ebff23c9_425000_35000:
     x: 0.2
     y: 0.8
-  text_rectangular_T400_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  text_rectangular_T400_S_8e1ebe64_425000_0:
     x: 0.2
     y: 0
-  text_rectangular_T450_S1_P0_0_Jleft_LWG_LNone_FNone_425000_7000:
+  text_rectangular_T450_S_5f6f4065_425000_7000:
     x: 0.2
     y: 0.16
-  text_rectangular_T500_S1_P0_0_Jleft_LWG_LNone_FNone_425000_14000:
+  text_rectangular_T500_S_808821d7_425000_14000:
     x: 0.2
     y: 0.32
-  text_rectangular_T600_S1_P0_0_Jleft_LWG_LNone_FNone_425000_21000:
+  text_rectangular_T600_S_3a9ecf52_425000_21000:
     x: 0.2
     y: 0.48
-  text_rectangular_T800_S1_P0_0_Jleft_LWG_LNone_FNone_425000_28000:
+  text_rectangular_T800_S_89ca1600_425000_28000:
     x: 0.2
     y: 0.64
 ports: {}

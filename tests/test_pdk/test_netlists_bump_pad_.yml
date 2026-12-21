@@ -5,7 +5,7 @@ instances:
       layer: MTOP
       port_width: 10
       side_length: 36.244
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_-38250_0:
+  via_stack_S11_11_LM1_M2_5369cef1_-38250_0:
     component: gpdk.cells.vias.via_stack
     settings:
       correct_size: false
@@ -29,7 +29,7 @@ instances:
       - via1
       - via2
       - null
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_-38250:
+  via_stack_S11_11_LM1_M2_5369cef1_0_-38250:
     component: gpdk.cells.vias.via_stack
     settings:
       correct_size: false
@@ -53,7 +53,7 @@ instances:
       - via1
       - via2
       - null
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_38250:
+  via_stack_S11_11_LM1_M2_5369cef1_0_38250:
     component: gpdk.cells.vias.via_stack
     settings:
       correct_size: false
@@ -77,7 +77,7 @@ instances:
       - via1
       - via2
       - null
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_38250_0:
+  via_stack_S11_11_LM1_M2_5369cef1_38250_0:
     component: gpdk.cells.vias.via_stack
     settings:
       correct_size: false
@@ -106,20 +106,20 @@ placements:
   octagon_SL36p244_PW10_LMTOP_0_0:
     x: 0.2
     y: 0.16
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_-38250_0:
+  via_stack_S11_11_LM1_M2_5369cef1_-38250_0:
     x: 0
     y: 0.16
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_-38250:
+  via_stack_S11_11_LM1_M2_5369cef1_0_-38250:
     x: 0.2
     y: 0
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_38250:
+  via_stack_S11_11_LM1_M2_5369cef1_0_38250:
     x: 0.2
     y: 0.32
-  via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_38250_0:
+  via_stack_S11_11_LM1_M2_5369cef1_38250_0:
     x: 0.4
     y: 0.16
 ports:
-  e1: via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_-38250_0,e1
-  e2: via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_38250,e2
-  e3: via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_38250_0,e3
-  e4: via_stack_S11_11_LM1_M2_MTOP_LONone_Vvia1_via2_None_LTPONone_CSFalse_SHFalse_SVFalse_PO180_90_0_270_0_-38250,e4
+  e1: via_stack_S11_11_LM1_M2_5369cef1_-38250_0,e1
+  e2: via_stack_S11_11_LM1_M2_5369cef1_0_38250,e2
+  e3: via_stack_S11_11_LM1_M2_5369cef1_38250_0,e3
+  e4: via_stack_S11_11_LM1_M2_5369cef1_0_-38250,e4

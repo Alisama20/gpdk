@@ -1,5 +1,5 @@
 instances:
-  grating_coupler_dual_pol_unit_cell_S0p3_0p3_LSLAB150_CTrue_-5070_-5070:
+  grating_coupler_dual_po_fb0b878b_-5070_-5070:
     array:
       column_pitch: 0.58
       columns: 18
@@ -12,7 +12,7 @@ instances:
       size:
       - 0.3
       - 0.3
-  rectangle_S11_11_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S11_11_LWG_CT_7d7d5b24_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -26,7 +26,7 @@ instances:
       size:
       - 11
       - 11
-  taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-155500_0:
+  taper_L150_W0p5_W10_L_P_57d1aefc_-155500_0:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -64,7 +64,7 @@ instances:
       width2: 10
       with_bbox: true
       with_two_ports: true
-  taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_-155500_A90:
+  taper_L150_W0p5_W10_L_P_57d1aefc_0_-155500_A90:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -104,19 +104,19 @@ instances:
       with_two_ports: true
 nets: []
 placements:
-  grating_coupler_dual_pol_unit_cell_S0p3_0p3_LSLAB150_CTrue_-5070_-5070:
+  grating_coupler_dual_po_fb0b878b_-5070_-5070:
     x: 0.2
     y: 0.16
-  rectangle_S11_11_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S11_11_LWG_CT_7d7d5b24_0_0:
     x: 0.4
     y: 0.16
-  taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-155500_0:
+  taper_L150_W0p5_W10_L_P_57d1aefc_-155500_0:
     x: 0
     y: 0.16
-  taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_-155500_A90:
+  taper_L150_W0p5_W10_L_P_57d1aefc_0_-155500_A90:
     rotation: 90
     x: 0.4
     y: 0
 ports:
-  o1: taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_-155500_0,o1
-  o2: taper_L150_W0p5_W10_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_-155500_A90,o1
+  o1: taper_L150_W0p5_W10_L_P_57d1aefc_-155500_0,o1
+  o2: taper_L150_W0p5_W10_L_P_57d1aefc_0_-155500_A90,o1

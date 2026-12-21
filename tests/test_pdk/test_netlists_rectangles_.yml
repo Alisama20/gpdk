@@ -1,5 +1,5 @@
 instances:
-  rectangle_S4_2_LSLAB150_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S4_2_LSLAB150_b1564bac_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -13,7 +13,7 @@ instances:
       size:
       - 4
       - 2
-  rectangle_S4_2_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S4_2_LWG_CTru_d215b060_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -29,10 +29,10 @@ instances:
       - 2
 nets: []
 placements:
-  rectangle_S4_2_LSLAB150_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S4_2_LSLAB150_b1564bac_0_0:
     x: 0
     y: 0
-  rectangle_S4_2_LWG_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S4_2_LWG_CTru_d215b060_0_0:
     x: 0
     y: 0.16
 ports: {}

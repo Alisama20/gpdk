@@ -1,5 +1,5 @@
 instances:
-  compass_S4_4_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LHEATER_PT_82f21c24_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -14,7 +14,7 @@ instances:
       size:
       - 4
       - 4
-  compass_S4_4_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LM2_PTelec_09994fb6_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -29,7 +29,7 @@ instances:
       size:
       - 4
       - 4
-  compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LMTOP_PTel_c62d1e97_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -60,13 +60,13 @@ instances:
       - 0.7
 nets: []
 placements:
-  compass_S4_4_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LHEATER_PT_82f21c24_0_0:
     x: 0
     y: 0
-  compass_S4_4_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LM2_PTelec_09994fb6_0_0:
     x: 0
     y: 0.16
-  compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S4_4_LMTOP_PTel_c62d1e97_0_0:
     x: 0
     y: 0.32
   via1_S0p7_0p7_LVIA1_0_0:
@@ -76,7 +76,7 @@ placements:
     x: 0
     y: 0.64
 ports:
-  e1: compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e1
-  e2: compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e2
-  e3: compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e3
-  e4: compass_S4_4_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e4
+  e1: compass_S4_4_LMTOP_PTel_c62d1e97_0_0,e1
+  e2: compass_S4_4_LMTOP_PTel_c62d1e97_0_0,e2
+  e3: compass_S4_4_LMTOP_PTel_c62d1e97_0_0,e3
+  e4: compass_S4_4_LMTOP_PTel_c62d1e97_0_0,e4

@@ -1,52 +1,14 @@
 connections:
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000,o1: straight_L60_N2_CSrect_WNone_PTNone_37000_-67000,o2
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000,o2: straight_L60_N2_CSrect_WNone_PTNone_97000_-107000_A180,o1
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000,o1: straight_L60_N2_CSrect_WNone_PTNone_37000_13000,o2
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000,o2: straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180,o1
-  bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180,o1: straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180,o2
-  bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180,o2: straight_L60_N2_CSrect_WNone_PTNone_37000_-67000,o1
-  interdigital_capacitor_F4_FL20_FG2_T5_L1_0_0_0,e2: straight_L5_N2_CSrect_WNone_PTNone_32000_13000,o1
-  straight_L5_N2_CSrect_WNone_PTNone_32000_13000,o2: straight_L60_N2_CSrect_WNone_PTNone_37000_13000,o1
+  bend_circular_R20_A180__50964e1d_37000_-27000_A180,o1: straight_L60_N2_CSrect__575efa8b_97000_-27000_A180,o2
+  bend_circular_R20_A180__50964e1d_37000_-27000_A180,o2: straight_L60_N2_CSrect__575efa8b_37000_-67000,o1
+  bend_circular_R20_Am180_a3f612de_97000_-67000,o1: straight_L60_N2_CSrect__575efa8b_37000_-67000,o2
+  bend_circular_R20_Am180_a3f612de_97000_-67000,o2: straight_L60_N2_CSrect__575efa8b_97000_-107000_A180,o1
+  bend_circular_R20_Am180_a3f612de_97000_13000,o1: straight_L60_N2_CSrect__575efa8b_37000_13000,o2
+  bend_circular_R20_Am180_a3f612de_97000_13000,o2: straight_L60_N2_CSrect__575efa8b_97000_-27000_A180,o1
+  interdigital_capacitor__1a806c8b_0_0,e2: straight_L5_N2_CSrect_W_ae1a2744_32000_13000,o1
+  straight_L5_N2_CSrect_W_ae1a2744_32000_13000,o2: straight_L60_N2_CSrect__575efa8b_37000_13000,o1
 instances:
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000:
-    component: gpdk.cells.bends.bend_circular
-    settings:
-      allow_min_radius_violation: false
-      angle: -180
-      angular_step: null
-      cross_section:
-        definition: gdsf.builtin.rect
-        kind: cross_section
-        params:
-          datatype: 0
-          dbu_m: 1.0e-09
-          layer: 1
-          width: 2000
-      layer: null
-      npoints: 0
-      port_type: null
-      radius: 20
-      width: null
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000:
-    component: gpdk.cells.bends.bend_circular
-    settings:
-      allow_min_radius_violation: false
-      angle: -180
-      angular_step: null
-      cross_section:
-        definition: gdsf.builtin.rect
-        kind: cross_section
-        params:
-          datatype: 0
-          dbu_m: 1.0e-09
-          layer: 1
-          width: 2000
-      layer: null
-      npoints: 0
-      port_type: null
-      radius: 20
-      width: null
-  bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180:
+  bend_circular_R20_A180__50964e1d_37000_-27000_A180:
     component: gpdk.cells.bends.bend_circular
     settings:
       allow_min_radius_violation: false
@@ -65,7 +27,45 @@ instances:
       port_type: null
       radius: 20
       width: null
-  interdigital_capacitor_F4_FL20_FG2_T5_L1_0_0_0:
+  bend_circular_R20_Am180_a3f612de_97000_-67000:
+    component: gpdk.cells.bends.bend_circular
+    settings:
+      allow_min_radius_violation: false
+      angle: -180
+      angular_step: null
+      cross_section:
+        definition: gdsf.builtin.rect
+        kind: cross_section
+        params:
+          datatype: 0
+          dbu_m: 1.0e-09
+          layer: 1
+          width: 2000
+      layer: null
+      npoints: 0
+      port_type: null
+      radius: 20
+      width: null
+  bend_circular_R20_Am180_a3f612de_97000_13000:
+    component: gpdk.cells.bends.bend_circular
+    settings:
+      allow_min_radius_violation: false
+      angle: -180
+      angular_step: null
+      cross_section:
+        definition: gdsf.builtin.rect
+        kind: cross_section
+        params:
+          datatype: 0
+          dbu_m: 1.0e-09
+          layer: 1
+          width: 2000
+      layer: null
+      npoints: 0
+      port_type: null
+      radius: 20
+      width: null
+  interdigital_capacitor__1a806c8b_0_0:
     component: gpdk.cells.analog.interdigital_capacitor
     settings:
       finger_gap: 2
@@ -75,7 +75,7 @@ instances:
       - 1
       - 0
       thickness: 5
-  straight_L5_N2_CSrect_WNone_PTNone_32000_13000:
+  straight_L5_N2_CSrect_W_ae1a2744_32000_13000:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -90,7 +90,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L60_N2_CSrect_WNone_PTNone_37000_-67000:
+  straight_L60_N2_CSrect__575efa8b_37000_-67000:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -105,7 +105,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L60_N2_CSrect_WNone_PTNone_37000_13000:
+  straight_L60_N2_CSrect__575efa8b_37000_13000:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -120,7 +120,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L60_N2_CSrect_WNone_PTNone_97000_-107000_A180:
+  straight_L60_N2_CSrect__575efa8b_97000_-107000_A180:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -135,7 +135,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180:
+  straight_L60_N2_CSrect__575efa8b_97000_-27000_A180:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -151,53 +151,53 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000,o1
-  p2: straight_L60_N2_CSrect_WNone_PTNone_37000_-67000,o2
-- p1: bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000,o2
-  p2: straight_L60_N2_CSrect_WNone_PTNone_97000_-107000_A180,o1
-- p1: bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000,o1
-  p2: straight_L60_N2_CSrect_WNone_PTNone_37000_13000,o2
-- p1: bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000,o2
-  p2: straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180,o1
-- p1: bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180,o1
-  p2: straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180,o2
-- p1: bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180,o2
-  p2: straight_L60_N2_CSrect_WNone_PTNone_37000_-67000,o1
-- p1: interdigital_capacitor_F4_FL20_FG2_T5_L1_0_0_0,e2
-  p2: straight_L5_N2_CSrect_WNone_PTNone_32000_13000,o1
-- p1: straight_L5_N2_CSrect_WNone_PTNone_32000_13000,o2
-  p2: straight_L60_N2_CSrect_WNone_PTNone_37000_13000,o1
+- p1: bend_circular_R20_A180__50964e1d_37000_-27000_A180,o1
+  p2: straight_L60_N2_CSrect__575efa8b_97000_-27000_A180,o2
+- p1: bend_circular_R20_A180__50964e1d_37000_-27000_A180,o2
+  p2: straight_L60_N2_CSrect__575efa8b_37000_-67000,o1
+- p1: bend_circular_R20_Am180_a3f612de_97000_-67000,o1
+  p2: straight_L60_N2_CSrect__575efa8b_37000_-67000,o2
+- p1: bend_circular_R20_Am180_a3f612de_97000_-67000,o2
+  p2: straight_L60_N2_CSrect__575efa8b_97000_-107000_A180,o1
+- p1: bend_circular_R20_Am180_a3f612de_97000_13000,o1
+  p2: straight_L60_N2_CSrect__575efa8b_37000_13000,o2
+- p1: bend_circular_R20_Am180_a3f612de_97000_13000,o2
+  p2: straight_L60_N2_CSrect__575efa8b_97000_-27000_A180,o1
+- p1: interdigital_capacitor__1a806c8b_0_0,e2
+  p2: straight_L5_N2_CSrect_W_ae1a2744_32000_13000,o1
+- p1: straight_L5_N2_CSrect_W_ae1a2744_32000_13000,o2
+  p2: straight_L60_N2_CSrect__575efa8b_37000_13000,o1
 placements:
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_-67000:
-    x: 0.6
-    y: 0.16
-  bend_circular_R20_A-180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_97000_13000:
-    x: 0.6
-    y: 0.48
-  bend_circular_R20_A180_N0_CSrect_LNone_WNone_ASNone_AMRVFalse_PTNone_37000_-27000_A180:
+  bend_circular_R20_A180__50964e1d_37000_-27000_A180:
     rotation: 180
     x: 0.4
     y: 0.32
-  interdigital_capacitor_F4_FL20_FG2_T5_L1_0_0_0:
+  bend_circular_R20_Am180_a3f612de_97000_-67000:
+    x: 0.6
+    y: 0.16
+  bend_circular_R20_Am180_a3f612de_97000_13000:
+    x: 0.6
+    y: 0.48
+  interdigital_capacitor__1a806c8b_0_0:
     x: 0
     y: 0.32
-  straight_L5_N2_CSrect_WNone_PTNone_32000_13000:
+  straight_L5_N2_CSrect_W_ae1a2744_32000_13000:
     x: 0.2
     y: 0.48
-  straight_L60_N2_CSrect_WNone_PTNone_37000_-67000:
+  straight_L60_N2_CSrect__575efa8b_37000_-67000:
     x: 0.4
     y: 0.16
-  straight_L60_N2_CSrect_WNone_PTNone_37000_13000:
+  straight_L60_N2_CSrect__575efa8b_37000_13000:
     x: 0.4
     y: 0.48
-  straight_L60_N2_CSrect_WNone_PTNone_97000_-107000_A180:
+  straight_L60_N2_CSrect__575efa8b_97000_-107000_A180:
     rotation: 180
     x: 0.6
     y: 0
-  straight_L60_N2_CSrect_WNone_PTNone_97000_-27000_A180:
+  straight_L60_N2_CSrect__575efa8b_97000_-27000_A180:
     rotation: 180
     x: 0.6
     y: 0.32
 ports:
-  input: interdigital_capacitor_F4_FL20_FG2_T5_L1_0_0_0,e1
-  output: straight_L60_N2_CSrect_WNone_PTNone_97000_-107000_A180,o2
+  input: interdigital_capacitor__1a806c8b_0_0,e1
+  output: straight_L60_N2_CSrect__575efa8b_97000_-107000_A180,o2

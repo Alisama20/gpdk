@@ -1,8 +1,8 @@
 connections:
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0,o1: taper_terminator_L10_W0p5_W0p1_CSstrip_0_0_A180,o1
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0,o2: taper_terminator_L10_W0p5_W0p1_CSstrip_10000_0,o1
+  straight_L10_N2_CSstrip_f33a1910_0_0,o1: taper_terminator_L10_W0_38f50f78_0_0_A180,o1
+  straight_L10_N2_CSstrip_f33a1910_0_0,o2: taper_terminator_L10_W0_38f50f78_10000_0,o1
 instances:
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section: strip
@@ -10,14 +10,14 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  taper_terminator_L10_W0p5_W0p1_CSstrip_0_0_A180:
+  taper_terminator_L10_W0_38f50f78_0_0_A180:
     component: gpdk.cells.tapers.taper_terminator
     settings:
       cross_section: strip
       length: 10
       width1: 0.5
       width2: 0.1
-  taper_terminator_L10_W0p5_W0p1_CSstrip_10000_0:
+  taper_terminator_L10_W0_38f50f78_10000_0:
     component: gpdk.cells.tapers.taper_terminator
     settings:
       cross_section: strip
@@ -25,19 +25,19 @@ instances:
       width1: 0.5
       width2: 0.1
 nets:
-- p1: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o1
-  p2: taper_terminator_L10_W0p5_W0p1_CSstrip_0_0_A180,o1
-- p1: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o2
-  p2: taper_terminator_L10_W0p5_W0p1_CSstrip_10000_0,o1
+- p1: straight_L10_N2_CSstrip_f33a1910_0_0,o1
+  p2: taper_terminator_L10_W0_38f50f78_0_0_A180,o1
+- p1: straight_L10_N2_CSstrip_f33a1910_0_0,o2
+  p2: taper_terminator_L10_W0_38f50f78_10000_0,o1
 placements:
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     x: 0
     y: 0
-  taper_terminator_L10_W0p5_W0p1_CSstrip_0_0_A180:
+  taper_terminator_L10_W0_38f50f78_0_0_A180:
     rotation: 180
     x: 0
     y: 0.16
-  taper_terminator_L10_W0p5_W0p1_CSstrip_10000_0:
+  taper_terminator_L10_W0_38f50f78_10000_0:
     x: 0.2
     y: 0
 ports: {}

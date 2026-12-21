@@ -1,8 +1,8 @@
 connections:
-  ring_single_G0p2_R10_LX20_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_56000_0,o1: straight_L15_N2_CSstrip_WNone_PTNone_8000_0,o2
-  ring_single_G0p2_R5_LX10_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_0_0,o2: straight_L15_N2_CSstrip_WNone_PTNone_8000_0,o1
+  ring_single_G0p2_R10_LX_d10c6837_56000_0,o1: straight_L15_N2_CSstrip_fe58362b_8000_0,o2
+  ring_single_G0p2_R5_LX1_1828c98a_0_0,o2: straight_L15_N2_CSstrip_fe58362b_8000_0,o1
 instances:
-  ring_single_G0p2_R10_LX20_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_56000_0:
+  ring_single_G0p2_R10_LX_d10c6837_56000_0:
     component: gpdk.cells.rings.ring_single
     settings:
       bend: bend_euler
@@ -35,7 +35,7 @@ instances:
       length_y: 0.6
       radius: 10
       straight: straight
-  ring_single_G0p2_R5_LX10_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_0_0:
+  ring_single_G0p2_R5_LX1_1828c98a_0_0:
     component: gpdk.cells.rings.ring_single
     settings:
       bend: bend_euler
@@ -68,7 +68,7 @@ instances:
       length_y: 0.6
       radius: 5
       straight: straight
-  straight_L15_N2_CSstrip_WNone_PTNone_8000_0:
+  straight_L15_N2_CSstrip_fe58362b_8000_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -98,20 +98,20 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: ring_single_G0p2_R10_LX20_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_56000_0,o1
-  p2: straight_L15_N2_CSstrip_WNone_PTNone_8000_0,o2
-- p1: ring_single_G0p2_R5_LX10_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_0_0,o2
-  p2: straight_L15_N2_CSstrip_WNone_PTNone_8000_0,o1
+- p1: ring_single_G0p2_R10_LX_d10c6837_56000_0,o1
+  p2: straight_L15_N2_CSstrip_fe58362b_8000_0,o2
+- p1: ring_single_G0p2_R5_LX1_1828c98a_0_0,o2
+  p2: straight_L15_N2_CSstrip_fe58362b_8000_0,o1
 placements:
-  ring_single_G0p2_R10_LX20_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_56000_0:
+  ring_single_G0p2_R10_LX_d10c6837_56000_0:
     x: 0.4
     y: 0
-  ring_single_G0p2_R5_LX10_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_0_0:
+  ring_single_G0p2_R5_LX1_1828c98a_0_0:
     x: 0
     y: 0
-  straight_L15_N2_CSstrip_WNone_PTNone_8000_0:
+  straight_L15_N2_CSstrip_fe58362b_8000_0:
     x: 0.2
     y: 0
 ports:
-  o1: ring_single_G0p2_R5_LX10_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_0_0,o1
-  o2: ring_single_G0p2_R10_LX20_LY0p6_LE0_CSstrip_Bbend_euler_Sstraight_CRcoupler_ring_56000_0,o2
+  o1: ring_single_G0p2_R5_LX1_1828c98a_0_0,o1
+  o2: ring_single_G0p2_R10_LX_d10c6837_56000_0,o2

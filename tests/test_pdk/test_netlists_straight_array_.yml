@@ -1,5 +1,5 @@
 instances:
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -28,7 +28,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10_N2_CSstrip_WNone_PTNone_0_13500:
+  straight_L10_N2_CSstrip_f33a1910_0_13500:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -57,7 +57,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10_N2_CSstrip_WNone_PTNone_0_4500:
+  straight_L10_N2_CSstrip_f33a1910_0_4500:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -86,7 +86,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10_N2_CSstrip_WNone_PTNone_0_9000:
+  straight_L10_N2_CSstrip_f33a1910_0_9000:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -117,24 +117,24 @@ instances:
       width: null
 nets: []
 placements:
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     x: 0
     y: 0
-  straight_L10_N2_CSstrip_WNone_PTNone_0_13500:
+  straight_L10_N2_CSstrip_f33a1910_0_13500:
     x: 0
     y: 0.48
-  straight_L10_N2_CSstrip_WNone_PTNone_0_4500:
+  straight_L10_N2_CSstrip_f33a1910_0_4500:
     x: 0
     y: 0.16
-  straight_L10_N2_CSstrip_WNone_PTNone_0_9000:
+  straight_L10_N2_CSstrip_f33a1910_0_9000:
     x: 0
     y: 0.32
 ports:
-  o1: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o1
-  o2: straight_L10_N2_CSstrip_WNone_PTNone_0_4500,o1
-  o3: straight_L10_N2_CSstrip_WNone_PTNone_0_9000,o1
-  o4: straight_L10_N2_CSstrip_WNone_PTNone_0_13500,o1
-  o5: straight_L10_N2_CSstrip_WNone_PTNone_0_13500,o2
-  o6: straight_L10_N2_CSstrip_WNone_PTNone_0_9000,o2
-  o7: straight_L10_N2_CSstrip_WNone_PTNone_0_4500,o2
-  o8: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o2
+  o1: straight_L10_N2_CSstrip_f33a1910_0_0,o1
+  o2: straight_L10_N2_CSstrip_f33a1910_0_4500,o1
+  o3: straight_L10_N2_CSstrip_f33a1910_0_9000,o1
+  o4: straight_L10_N2_CSstrip_f33a1910_0_13500,o1
+  o5: straight_L10_N2_CSstrip_f33a1910_0_13500,o2
+  o6: straight_L10_N2_CSstrip_f33a1910_0_9000,o2
+  o7: straight_L10_N2_CSstrip_f33a1910_0_4500,o2
+  o8: straight_L10_N2_CSstrip_f33a1910_0_0,o2

@@ -1,5 +1,5 @@
 instances:
-  taper_meander_section_XS1_XE1001_NP50_LWG_XT1_10_20_30_40_50_WT1_5_10_5_2_1_0_0:
+  taper_meander_section_X_e57eb844_0_0:
     component: gpdk.cells.tapers.taper_meander_section
     settings:
       layer: WG
@@ -22,9 +22,9 @@ instances:
       - 50
 nets: []
 placements:
-  taper_meander_section_XS1_XE1001_NP50_LWG_XT1_10_20_30_40_50_WT1_5_10_5_2_1_0_0:
+  taper_meander_section_X_e57eb844_0_0:
     x: 0
     y: 0
 ports:
-  o1: taper_meander_section_XS1_XE1001_NP50_LWG_XT1_10_20_30_40_50_WT1_5_10_5_2_1_0_0,o1
-  o2: taper_meander_section_XS1_XE1001_NP50_LWG_XT1_10_20_30_40_50_WT1_5_10_5_2_1_0_0,o2
+  o1: taper_meander_section_X_e57eb844_0_0,o1
+  o2: taper_meander_section_X_e57eb844_0_0,o2

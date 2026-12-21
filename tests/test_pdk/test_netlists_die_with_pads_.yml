@@ -1,6 +1,6 @@
 instances:
-  ? grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_array
+  grating_coupler_array_G_b8952250_-5524199_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_array
     settings:
       bend: bend_euler
       centered: true
@@ -35,8 +35,8 @@ instances:
       rotation: -90
       straight_to_grating_spacing: 10
       with_loopback: true
-  ? grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90
-  : component: gpdk.cells.grating_couplers.grating_coupler_array
+  grating_coupler_array_G_b8952250_5524199_0_A90:
+    component: gpdk.cells.grating_couplers.grating_coupler_array
     settings:
       bend: bend_euler
       centered: true
@@ -71,7 +71,7 @@ instances:
       rotation: -90
       straight_to_grating_spacing: 10
       with_loopback: true
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -88,7 +88,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -105,7 +105,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -122,7 +122,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -139,7 +139,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -156,7 +156,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -173,7 +173,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -190,7 +190,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -207,7 +207,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -224,7 +224,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -241,7 +241,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-250000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -258,7 +258,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-250000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -275,7 +275,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -292,7 +292,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -309,7 +309,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -326,7 +326,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -343,7 +343,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -360,7 +360,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -377,7 +377,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -394,7 +394,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -411,7 +411,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -428,7 +428,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -445,7 +445,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -462,7 +462,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -479,7 +479,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -496,7 +496,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -513,7 +513,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-550000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -530,7 +530,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-550000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -547,7 +547,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-850000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -564,7 +564,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-850000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -581,7 +581,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1250000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -598,7 +598,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1250000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -615,7 +615,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1550000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -632,7 +632,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1550000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -649,7 +649,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1850000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -666,7 +666,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1850000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -683,7 +683,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2150000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -700,7 +700,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2150000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -717,7 +717,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2450000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -734,7 +734,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2450000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -751,7 +751,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2750000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -768,7 +768,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2750000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -785,7 +785,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3050000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -802,7 +802,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3050000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -819,7 +819,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3350000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -836,7 +836,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3350000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -853,7 +853,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_350000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -870,7 +870,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_350000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -887,7 +887,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3650000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -904,7 +904,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3650000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -921,7 +921,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3950000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -938,7 +938,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3950000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -955,7 +955,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4250000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -972,7 +972,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4250000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -989,7 +989,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4550000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1006,7 +1006,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4550000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1023,7 +1023,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_50000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1040,7 +1040,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_50000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1057,7 +1057,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_650000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1074,7 +1074,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_650000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1091,7 +1091,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_950000_-2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1108,7 +1108,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_950000_2250000:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -1125,7 +1125,7 @@ instances:
       size:
       - 100
       - 100
-  rectangle_S11470_4900_LFLOORPLAN_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S11470_4900_L_177b687b_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -1141,287 +1141,287 @@ instances:
       - 4900
 nets: []
 placements:
-  ? grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270
-  : rotation: 270
+  grating_coupler_array_G_b8952250_-5524199_0_A270:
+    rotation: 270
     x: 0
     y: 0.16
-  ? grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90
-  : rotation: 90
+  grating_coupler_array_G_b8952250_5524199_0_A90:
+    rotation: 90
     x: 6
     y: 0.16
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_-2250000:
     x: 2.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_2250000:
     x: 2.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_-2250000:
     x: 2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_2250000:
     x: 2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_-2250000:
     x: 1.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_2250000:
     x: 1.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_-2250000:
     x: 1.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_2250000:
     x: 1.6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_-2250000:
     x: 1.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_2250000:
     x: 1.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-250000_-2250000:
     x: 2.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-250000_2250000:
     x: 2.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_-2250000:
     x: 1.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_2250000:
     x: 1.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_-2250000:
     x: 1
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_2250000:
     x: 1
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_-2250000:
     x: 0.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_2250000:
     x: 0.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_-2250000:
     x: 0.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_2250000:
     x: 0.6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_-2250000:
     x: 0.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_2250000:
     x: 0.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_-2250000:
     x: 0.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_2250000:
     x: 0.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_-2250000:
     x: 0
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_2250000:
     x: 0
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-550000_-2250000:
     x: 2.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-550000_2250000:
     x: 2.6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-850000_-2250000:
     x: 2.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-850000_2250000:
     x: 2.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1250000_-2250000:
     x: 3.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1250000_2250000:
     x: 3.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1550000_-2250000:
     x: 4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1550000_2250000:
     x: 4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1850000_-2250000:
     x: 4.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_1850000_2250000:
     x: 4.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2150000_-2250000:
     x: 4.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2150000_2250000:
     x: 4.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2450000_-2250000:
     x: 4.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2450000_2250000:
     x: 4.6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2750000_-2250000:
     x: 4.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_2750000_2250000:
     x: 4.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3050000_-2250000:
     x: 5
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3050000_2250000:
     x: 5
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3350000_-2250000:
     x: 5.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3350000_2250000:
     x: 5.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_350000_-2250000:
     x: 3.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_350000_2250000:
     x: 3.2
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3650000_-2250000:
     x: 5.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3650000_2250000:
     x: 5.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3950000_-2250000:
     x: 5.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_3950000_2250000:
     x: 5.6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4250000_-2250000:
     x: 5.8
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4250000_2250000:
     x: 5.8
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4550000_-2250000:
     x: 6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_4550000_2250000:
     x: 6
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_50000_-2250000:
     x: 3
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_50000_2250000:
     x: 3
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_650000_-2250000:
     x: 3.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_650000_2250000:
     x: 3.4
     y: 0.32
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_-2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_950000_-2250000:
     x: 3.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_2250000:
+  pad_S100_100_LMTOP_PO0__fd0881f6_950000_2250000:
     x: 3.6
     y: 0.32
-  rectangle_S11470_4900_LFLOORPLAN_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S11470_4900_L_177b687b_0_0:
     x: 2.8
     y: 0.16
 ports:
-  e1: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_-2250000,e2
-  e10: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_-2250000,e2
-  e11: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_-2250000,e2
-  e12: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_-2250000,e2
-  e13: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_-2250000,e2
-  e14: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_-2250000,e2
-  e15: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_-2250000,e2
-  e16: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_-2250000,e2
-  e17: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_-2250000,e2
-  e18: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_-2250000,e2
-  e19: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_-2250000,e2
-  e2: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_-2250000,e2
-  e20: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_-2250000,e2
-  e21: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_-2250000,e2
-  e22: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_-2250000,e2
-  e23: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_-2250000,e2
-  e24: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_-2250000,e2
-  e25: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_-2250000,e2
-  e26: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_-2250000,e2
-  e27: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_-2250000,e2
-  e28: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_-2250000,e2
-  e29: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_-2250000,e2
-  e3: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_-2250000,e2
-  e30: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_-2250000,e2
-  e31: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_-2250000,e2
-  e32: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4550000_2250000,e4
-  e33: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_4250000_2250000,e4
-  e34: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3950000_2250000,e4
-  e35: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3650000_2250000,e4
-  e36: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3350000_2250000,e4
-  e37: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_3050000_2250000,e4
-  e38: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2750000_2250000,e4
-  e39: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2450000_2250000,e4
-  e4: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_-2250000,e2
-  e40: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_2150000_2250000,e4
-  e41: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1850000_2250000,e4
-  e42: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1550000_2250000,e4
-  e43: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_1250000_2250000,e4
-  e44: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_950000_2250000,e4
-  e45: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_650000_2250000,e4
-  e46: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_350000_2250000,e4
-  e47: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_50000_2250000,e4
-  e48: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-250000_2250000,e4
-  e49: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-550000_2250000,e4
-  e5: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_-2250000,e2
-  e50: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-850000_2250000,e4
-  e51: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1150000_2250000,e4
-  e52: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1450000_2250000,e4
-  e53: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-1750000_2250000,e4
-  e54: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_2250000,e4
-  e55: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_2250000,e4
-  e56: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_2250000,e4
-  e57: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_2250000,e4
-  e58: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3250000_2250000,e4
-  e59: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3550000_2250000,e4
-  e6: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2950000_-2250000,e2
-  e60: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-3850000_2250000,e4
-  e61: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4150000_2250000,e4
-  e62: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-4450000_2250000,e4
-  e7: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2650000_-2250000,e2
-  e8: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2350000_-2250000,e2
-  e9: pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-2050000_-2250000,e2
-  o1: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o1
-  o10: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o10
-  o11: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o11
-  o12: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o12
-  o13: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o1
-  o14: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o2
-  o15: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o3
-  o16: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o4
-  o17: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o5
-  o18: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o6
-  o19: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o7
-  o2: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o2
-  o20: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o8
-  o21: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o9
-  o22: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o10
-  o23: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o11
-  o24: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_-5524199_0_A270,o12
-  o3: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o3
-  o4: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o4
-  o5: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o5
-  o6: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o6
-  o7: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o7
-  o8: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o8
-  o9: grating_coupler_array_GCgrating_coupler_te_P250_N14_PNo1_R-90_WLTrue_CSstrip_STGS10_CTrue_R0_Bbend_euler_MGCFalse_5524199_0_A90,o9
+  e1: pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_-2250000,e2
+  e10: pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_-2250000,e2
+  e11: pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_-2250000,e2
+  e12: pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_-2250000,e2
+  e13: pad_S100_100_LMTOP_PO0__fd0881f6_-850000_-2250000,e2
+  e14: pad_S100_100_LMTOP_PO0__fd0881f6_-550000_-2250000,e2
+  e15: pad_S100_100_LMTOP_PO0__fd0881f6_-250000_-2250000,e2
+  e16: pad_S100_100_LMTOP_PO0__fd0881f6_50000_-2250000,e2
+  e17: pad_S100_100_LMTOP_PO0__fd0881f6_350000_-2250000,e2
+  e18: pad_S100_100_LMTOP_PO0__fd0881f6_650000_-2250000,e2
+  e19: pad_S100_100_LMTOP_PO0__fd0881f6_950000_-2250000,e2
+  e2: pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_-2250000,e2
+  e20: pad_S100_100_LMTOP_PO0__fd0881f6_1250000_-2250000,e2
+  e21: pad_S100_100_LMTOP_PO0__fd0881f6_1550000_-2250000,e2
+  e22: pad_S100_100_LMTOP_PO0__fd0881f6_1850000_-2250000,e2
+  e23: pad_S100_100_LMTOP_PO0__fd0881f6_2150000_-2250000,e2
+  e24: pad_S100_100_LMTOP_PO0__fd0881f6_2450000_-2250000,e2
+  e25: pad_S100_100_LMTOP_PO0__fd0881f6_2750000_-2250000,e2
+  e26: pad_S100_100_LMTOP_PO0__fd0881f6_3050000_-2250000,e2
+  e27: pad_S100_100_LMTOP_PO0__fd0881f6_3350000_-2250000,e2
+  e28: pad_S100_100_LMTOP_PO0__fd0881f6_3650000_-2250000,e2
+  e29: pad_S100_100_LMTOP_PO0__fd0881f6_3950000_-2250000,e2
+  e3: pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_-2250000,e2
+  e30: pad_S100_100_LMTOP_PO0__fd0881f6_4250000_-2250000,e2
+  e31: pad_S100_100_LMTOP_PO0__fd0881f6_4550000_-2250000,e2
+  e32: pad_S100_100_LMTOP_PO0__fd0881f6_4550000_2250000,e4
+  e33: pad_S100_100_LMTOP_PO0__fd0881f6_4250000_2250000,e4
+  e34: pad_S100_100_LMTOP_PO0__fd0881f6_3950000_2250000,e4
+  e35: pad_S100_100_LMTOP_PO0__fd0881f6_3650000_2250000,e4
+  e36: pad_S100_100_LMTOP_PO0__fd0881f6_3350000_2250000,e4
+  e37: pad_S100_100_LMTOP_PO0__fd0881f6_3050000_2250000,e4
+  e38: pad_S100_100_LMTOP_PO0__fd0881f6_2750000_2250000,e4
+  e39: pad_S100_100_LMTOP_PO0__fd0881f6_2450000_2250000,e4
+  e4: pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_-2250000,e2
+  e40: pad_S100_100_LMTOP_PO0__fd0881f6_2150000_2250000,e4
+  e41: pad_S100_100_LMTOP_PO0__fd0881f6_1850000_2250000,e4
+  e42: pad_S100_100_LMTOP_PO0__fd0881f6_1550000_2250000,e4
+  e43: pad_S100_100_LMTOP_PO0__fd0881f6_1250000_2250000,e4
+  e44: pad_S100_100_LMTOP_PO0__fd0881f6_950000_2250000,e4
+  e45: pad_S100_100_LMTOP_PO0__fd0881f6_650000_2250000,e4
+  e46: pad_S100_100_LMTOP_PO0__fd0881f6_350000_2250000,e4
+  e47: pad_S100_100_LMTOP_PO0__fd0881f6_50000_2250000,e4
+  e48: pad_S100_100_LMTOP_PO0__fd0881f6_-250000_2250000,e4
+  e49: pad_S100_100_LMTOP_PO0__fd0881f6_-550000_2250000,e4
+  e5: pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_-2250000,e2
+  e50: pad_S100_100_LMTOP_PO0__fd0881f6_-850000_2250000,e4
+  e51: pad_S100_100_LMTOP_PO0__fd0881f6_-1150000_2250000,e4
+  e52: pad_S100_100_LMTOP_PO0__fd0881f6_-1450000_2250000,e4
+  e53: pad_S100_100_LMTOP_PO0__fd0881f6_-1750000_2250000,e4
+  e54: pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_2250000,e4
+  e55: pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_2250000,e4
+  e56: pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_2250000,e4
+  e57: pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_2250000,e4
+  e58: pad_S100_100_LMTOP_PO0__fd0881f6_-3250000_2250000,e4
+  e59: pad_S100_100_LMTOP_PO0__fd0881f6_-3550000_2250000,e4
+  e6: pad_S100_100_LMTOP_PO0__fd0881f6_-2950000_-2250000,e2
+  e60: pad_S100_100_LMTOP_PO0__fd0881f6_-3850000_2250000,e4
+  e61: pad_S100_100_LMTOP_PO0__fd0881f6_-4150000_2250000,e4
+  e62: pad_S100_100_LMTOP_PO0__fd0881f6_-4450000_2250000,e4
+  e7: pad_S100_100_LMTOP_PO0__fd0881f6_-2650000_-2250000,e2
+  e8: pad_S100_100_LMTOP_PO0__fd0881f6_-2350000_-2250000,e2
+  e9: pad_S100_100_LMTOP_PO0__fd0881f6_-2050000_-2250000,e2
+  o1: grating_coupler_array_G_b8952250_5524199_0_A90,o1
+  o10: grating_coupler_array_G_b8952250_5524199_0_A90,o10
+  o11: grating_coupler_array_G_b8952250_5524199_0_A90,o11
+  o12: grating_coupler_array_G_b8952250_5524199_0_A90,o12
+  o13: grating_coupler_array_G_b8952250_-5524199_0_A270,o1
+  o14: grating_coupler_array_G_b8952250_-5524199_0_A270,o2
+  o15: grating_coupler_array_G_b8952250_-5524199_0_A270,o3
+  o16: grating_coupler_array_G_b8952250_-5524199_0_A270,o4
+  o17: grating_coupler_array_G_b8952250_-5524199_0_A270,o5
+  o18: grating_coupler_array_G_b8952250_-5524199_0_A270,o6
+  o19: grating_coupler_array_G_b8952250_-5524199_0_A270,o7
+  o2: grating_coupler_array_G_b8952250_5524199_0_A90,o2
+  o20: grating_coupler_array_G_b8952250_-5524199_0_A270,o8
+  o21: grating_coupler_array_G_b8952250_-5524199_0_A270,o9
+  o22: grating_coupler_array_G_b8952250_-5524199_0_A270,o10
+  o23: grating_coupler_array_G_b8952250_-5524199_0_A270,o11
+  o24: grating_coupler_array_G_b8952250_-5524199_0_A270,o12
+  o3: grating_coupler_array_G_b8952250_5524199_0_A90,o3
+  o4: grating_coupler_array_G_b8952250_5524199_0_A90,o4
+  o5: grating_coupler_array_G_b8952250_5524199_0_A90,o5
+  o6: grating_coupler_array_G_b8952250_5524199_0_A90,o6
+  o7: grating_coupler_array_G_b8952250_5524199_0_A90,o7
+  o8: grating_coupler_array_G_b8952250_5524199_0_A90,o8
+  o9: grating_coupler_array_G_b8952250_5524199_0_A90,o9

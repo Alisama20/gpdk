@@ -1,7 +1,7 @@
 connections:
-  bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_0,o2: bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_30000_A270_M,o1
+  bend_modified_hermite_R_8e34d68a_0_0,o2: bend_modified_hermite_R_8e34d68a_0_30000_A270_M,o1
 instances:
-  bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_0:
+  bend_modified_hermite_R_8e34d68a_0_0:
     component: gpdk.cells.bends.bend_modified_hermite
     settings:
       allow_min_radius_violation: false
@@ -37,7 +37,7 @@ instances:
       radius: 15
       width1: null
       width2: null
-  bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_30000_A270_M:
+  bend_modified_hermite_R_8e34d68a_0_30000_A270_M:
     component: gpdk.cells.bends.bend_modified_hermite
     settings:
       allow_min_radius_violation: false
@@ -74,17 +74,17 @@ instances:
       width1: null
       width2: null
 nets:
-- p1: bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_0,o2
-  p2: bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_30000_A270_M,o1
+- p1: bend_modified_hermite_R_8e34d68a_0_0,o2
+  p2: bend_modified_hermite_R_8e34d68a_0_30000_A270_M,o1
 placements:
-  bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_0:
+  bend_modified_hermite_R_8e34d68a_0_0:
     x: 0
     y: 0
-  bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_30000_A270_M:
+  bend_modified_hermite_R_8e34d68a_0_30000_A270_M:
     mirror: true
     rotation: 270
     x: 0
     y: 0.16
 ports:
-  o1: bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_0,o1
-  o2: bend_modified_hermite_R15_A90_ITM26p5_OTM30_N100_WNone_WNone_CSstrip_LNone_Po1_Po2_AMRVFalse_0_30000_A270_M,o2
+  o1: bend_modified_hermite_R_8e34d68a_0_0,o1
+  o2: bend_modified_hermite_R_8e34d68a_0_30000_A270_M,o2

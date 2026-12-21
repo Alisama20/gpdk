@@ -1,10 +1,10 @@
 connections:
-  _electrical_straight_L30_CSheater_metal_18297_-29000_A180,e1: bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000,o1
-  _electrical_straight_L30_CSheater_metal_18297_-29000_A180,e2: via_stack_heater_mtop_S11_11_-17203_-29000,e3
-  _electrical_straight_L30_CSheater_metal_18297_11000_A180,e1: bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000,o2
-  _electrical_straight_L30_CSheater_metal_18297_11000_A180,e2: via_stack_heater_mtop_S11_11_-17203_11000,e3
+  _electrical_straight_L3_0324e93f_18297_-29000_A180,e1: bend_euler_R20_A180_P0p_446a52ea_18297_-29000,o1
+  _electrical_straight_L3_0324e93f_18297_-29000_A180,e2: via_stack_heater_mtop_S11_11_-17203_-29000,e3
+  _electrical_straight_L3_0324e93f_18297_11000_A180,e1: bend_euler_R20_A180_P0p_446a52ea_18297_-29000,o2
+  _electrical_straight_L3_0324e93f_18297_11000_A180,e2: via_stack_heater_mtop_S11_11_-17203_11000,e3
 instances:
-  _electrical_straight_L30_CSheater_metal_18297_-29000_A180:
+  _electrical_straight_L3_0324e93f_18297_-29000_A180:
     component: gdsfactory.components.spirals.spiral_heater._electrical_straight
     settings:
       cross_section:
@@ -30,7 +30,7 @@ instances:
           sections: null
           width: 2.5
       length: 30
-  _electrical_straight_L30_CSheater_metal_18297_11000_A180:
+  _electrical_straight_L3_0324e93f_18297_11000_A180:
     component: gdsfactory.components.spirals.spiral_heater._electrical_straight
     settings:
       cross_section:
@@ -56,7 +56,7 @@ instances:
           sections: null
           width: 2.5
       length: 30
-  bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000:
+  bend_euler_R20_A180_P0p_446a52ea_18297_-29000:
     component: gpdk.cells.bends.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -90,7 +90,7 @@ instances:
       radius: 20
       width: null
       with_arc_floorplan: true
-  spiral_racetrack_SL30_MR10_S2_2_2_2_2_2_2_2_Sstraight_Bbend_euler_BSbend_s_CSstrip_CSSNone_E9DBFalse_AMRVFalse_0_0:
+  spiral_racetrack_SL30_M_6b4fa644_0_0:
     component: gpdk.cells.spirals.spiral_racetrack
     settings:
       allow_min_radius_violation: false
@@ -145,27 +145,27 @@ instances:
       - 11
       - 11
 nets:
-- p1: _electrical_straight_L30_CSheater_metal_18297_-29000_A180,e1
-  p2: bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000,o1
-- p1: _electrical_straight_L30_CSheater_metal_18297_-29000_A180,e2
+- p1: _electrical_straight_L3_0324e93f_18297_-29000_A180,e1
+  p2: bend_euler_R20_A180_P0p_446a52ea_18297_-29000,o1
+- p1: _electrical_straight_L3_0324e93f_18297_-29000_A180,e2
   p2: via_stack_heater_mtop_S11_11_-17203_-29000,e3
-- p1: _electrical_straight_L30_CSheater_metal_18297_11000_A180,e1
-  p2: bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000,o2
-- p1: _electrical_straight_L30_CSheater_metal_18297_11000_A180,e2
+- p1: _electrical_straight_L3_0324e93f_18297_11000_A180,e1
+  p2: bend_euler_R20_A180_P0p_446a52ea_18297_-29000,o2
+- p1: _electrical_straight_L3_0324e93f_18297_11000_A180,e2
   p2: via_stack_heater_mtop_S11_11_-17203_11000,e3
 placements:
-  _electrical_straight_L30_CSheater_metal_18297_-29000_A180:
+  _electrical_straight_L3_0324e93f_18297_-29000_A180:
     rotation: 180
     x: 0.4
     y: 0
-  _electrical_straight_L30_CSheater_metal_18297_11000_A180:
+  _electrical_straight_L3_0324e93f_18297_11000_A180:
     rotation: 180
     x: 0.4
     y: 0.32
-  bend_euler_R20_A180_P0p5_WAFTrue_N0_CSheater_metal_ASNone_LNone_WNone_AMRVFalse_18297_-29000:
+  bend_euler_R20_A180_P0p_446a52ea_18297_-29000:
     x: 0.4
     y: 0.16
-  spiral_racetrack_SL30_MR10_S2_2_2_2_2_2_2_2_Sstraight_Bbend_euler_BSbend_s_CSstrip_CSSNone_E9DBFalse_AMRVFalse_0_0:
+  spiral_racetrack_SL30_M_6b4fa644_0_0:
     x: 0.2
     y: 0.32
   via_stack_heater_mtop_S11_11_-17203_-29000:
@@ -177,11 +177,11 @@ placements:
 ports:
   bot_e1: via_stack_heater_mtop_S11_11_-17203_-29000,e1
   bot_e2: via_stack_heater_mtop_S11_11_-17203_-29000,e2
-  bot_e3: _electrical_straight_L30_CSheater_metal_18297_-29000_A180,e2
+  bot_e3: _electrical_straight_L3_0324e93f_18297_-29000_A180,e2
   bot_e4: via_stack_heater_mtop_S11_11_-17203_-29000,e4
-  o1: spiral_racetrack_SL30_MR10_S2_2_2_2_2_2_2_2_Sstraight_Bbend_euler_BSbend_s_CSstrip_CSSNone_E9DBFalse_AMRVFalse_0_0,o1
-  o2: spiral_racetrack_SL30_MR10_S2_2_2_2_2_2_2_2_Sstraight_Bbend_euler_BSbend_s_CSstrip_CSSNone_E9DBFalse_AMRVFalse_0_0,o2
+  o1: spiral_racetrack_SL30_M_6b4fa644_0_0,o1
+  o2: spiral_racetrack_SL30_M_6b4fa644_0_0,o2
   top_e1: via_stack_heater_mtop_S11_11_-17203_11000,e1
   top_e2: via_stack_heater_mtop_S11_11_-17203_11000,e2
-  top_e3: _electrical_straight_L30_CSheater_metal_18297_11000_A180,e2
+  top_e3: _electrical_straight_L3_0324e93f_18297_11000_A180,e2
   top_e4: via_stack_heater_mtop_S11_11_-17203_11000,e4

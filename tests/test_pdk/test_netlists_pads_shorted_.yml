@@ -1,5 +1,5 @@
 instances:
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-225000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-225000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -16,7 +16,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-375000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-375000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -33,7 +33,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-525000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-525000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -50,7 +50,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-75000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-75000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -67,7 +67,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_225000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_225000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -84,7 +84,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_375000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_375000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -101,7 +101,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_525000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_525000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -118,7 +118,7 @@ instances:
       size:
       - 100
       - 100
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_75000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_75000_0:
     component: gpdk.cells.pads.pad
     settings:
       bbox_layers: null
@@ -135,7 +135,7 @@ instances:
       size:
       - 100
       - 100
-  rectangle_S1050_10_LMTOP_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S1050_10_LMTO_ad1e1491_0_0:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: true
@@ -151,31 +151,31 @@ instances:
       - 10
 nets: []
 placements:
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-225000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-225000_0:
     x: 0.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-375000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-375000_0:
     x: 0.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-525000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-525000_0:
     x: 0
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_-75000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_-75000_0:
     x: 0.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_225000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_225000_0:
     x: 1.2
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_375000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_375000_0:
     x: 1.4
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_525000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_525000_0:
     x: 1.6
     y: 0
-  pad_S100_100_LMTOP_PO0_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_75000_0:
+  pad_S100_100_LMTOP_PO0__fd0881f6_75000_0:
     x: 1
     y: 0
-  rectangle_S1050_10_LMTOP_CTrue_PTelectrical_PO180_90_0_-90_0_0:
+  rectangle_S1050_10_LMTO_ad1e1491_0_0:
     x: 0.8
     y: 0
 ports: {}

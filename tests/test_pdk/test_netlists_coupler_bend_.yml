@@ -1,39 +1,7 @@
 connections:
-  bend_circular_all_angle_R10p7_A60_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_0,o2: bend_euler_R10_A60_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_9266_5350_A60_M,o1
+  bend_circular_all_angle_9f2092df_0_0,o2: bend_euler_R10_A60_P0p5_7cad8d2d_9266_5350_A60_M,o1
 instances:
-  bend_circular_all_angle_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_700:
-    component: gpdk.cells.bends.bend_circular_all_angle
-    settings:
-      allow_min_radius_violation: false
-      angle: 90
-      angular_step: null
-      cross_section:
-        definition: gdsfactory.cross_section.presets.strip
-        kind: cross_section
-        params:
-          bbox_layers: null
-          bbox_offsets: null
-          cladding_centers: null
-          cladding_layers: null
-          cladding_offsets: null
-          cladding_simplify: null
-          components_along_path: null
-          domain: optical
-          kcl: null
-          layer: WG
-          name: null
-          offset: 0
-          port_type: null
-          port_types: null
-          radius: 10
-          radius_min: 3.5
-          sections: null
-          width: 0.5
-      layer: null
-      npoints: 0
-      radius: 10
-      width: null
-  bend_circular_all_angle_R10p7_A60_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_0:
+  bend_circular_all_angle_9f2092df_0_0:
     component: gpdk.cells.bends.bend_circular_all_angle
     settings:
       allow_min_radius_violation: false
@@ -65,7 +33,39 @@ instances:
       npoints: 0
       radius: 10.7
       width: null
-  bend_euler_R10_A60_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_9266_5350_A60_M:
+  bend_circular_all_angle_e448a549_0_700:
+    component: gpdk.cells.bends.bend_circular_all_angle
+    settings:
+      allow_min_radius_violation: false
+      angle: 90
+      angular_step: null
+      cross_section:
+        definition: gdsfactory.cross_section.presets.strip
+        kind: cross_section
+        params:
+          bbox_layers: null
+          bbox_offsets: null
+          cladding_centers: null
+          cladding_layers: null
+          cladding_offsets: null
+          cladding_simplify: null
+          components_along_path: null
+          domain: optical
+          kcl: null
+          layer: WG
+          name: null
+          offset: 0
+          port_type: null
+          port_types: null
+          radius: 10
+          radius_min: 3.5
+          sections: null
+          width: 0.5
+      layer: null
+      npoints: 0
+      radius: 10
+      width: null
+  bend_euler_R10_A60_P0p5_7cad8d2d_9266_5350_A60_M:
     component: gpdk.cells.bends.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -100,22 +100,22 @@ instances:
       width: null
       with_arc_floorplan: true
 nets:
-- p1: bend_circular_all_angle_R10p7_A60_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_0,o2
-  p2: bend_euler_R10_A60_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_9266_5350_A60_M,o1
+- p1: bend_circular_all_angle_9f2092df_0_0,o2
+  p2: bend_euler_R10_A60_P0p5_7cad8d2d_9266_5350_A60_M,o1
 placements:
-  bend_circular_all_angle_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_700:
+  bend_circular_all_angle_9f2092df_0_0:
     x: 0
     y: 0
-  bend_circular_all_angle_R10p7_A60_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_0:
+  bend_circular_all_angle_e448a549_0_700:
     x: 0
     y: 0.16
-  bend_euler_R10_A60_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_9266_5350_A60_M:
+  bend_euler_R10_A60_P0p5_7cad8d2d_9266_5350_A60_M:
     mirror: true
     rotation: 60
     x: 0.2
     y: 0
 ports:
-  o1: bend_circular_all_angle_R10p7_A60_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_0,o1
-  o2: bend_circular_all_angle_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_700,o1
-  o3: bend_euler_R10_A60_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_9266_5350_A60_M,o2
-  o4: bend_circular_all_angle_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_0_700,o2
+  o1: bend_circular_all_angle_9f2092df_0_0,o1
+  o2: bend_circular_all_angle_e448a549_0_700,o1
+  o3: bend_euler_R10_A60_P0p5_7cad8d2d_9266_5350_A60_M,o2
+  o4: bend_circular_all_angle_e448a549_0_700,o2

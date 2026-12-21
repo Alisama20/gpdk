@@ -1,5 +1,5 @@
 instances:
-  straight_L420_N2_CScross_section_WNone_PTNone_0_1350:
+  straight_L420_N2_CScros_6bc75fb5_0_1350:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -19,7 +19,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_150:
+  straight_L420_N2_CScros_6bc75fb5_0_150:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -39,7 +39,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_1950:
+  straight_L420_N2_CScros_6bc75fb5_0_1950:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -59,7 +59,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_2550:
+  straight_L420_N2_CScros_6bc75fb5_0_2550:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -79,7 +79,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_3150:
+  straight_L420_N2_CScros_6bc75fb5_0_3150:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -99,7 +99,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_3750:
+  straight_L420_N2_CScros_6bc75fb5_0_3750:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -119,7 +119,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_4350:
+  straight_L420_N2_CScros_6bc75fb5_0_4350:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -139,7 +139,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_4950:
+  straight_L420_N2_CScros_6bc75fb5_0_4950:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -159,7 +159,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_5550:
+  straight_L420_N2_CScros_6bc75fb5_0_5550:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -179,7 +179,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L420_N2_CScross_section_WNone_PTNone_0_750:
+  straight_L420_N2_CScros_6bc75fb5_0_750:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -199,7 +199,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  text_rectangular_T300_300_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  text_rectangular_T300_3_83f60f3f_425000_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -213,37 +213,37 @@ instances:
       text: 300 300
 nets: []
 placements:
-  straight_L420_N2_CScross_section_WNone_PTNone_0_1350:
+  straight_L420_N2_CScros_6bc75fb5_0_1350:
     x: 0
     y: 0
-  straight_L420_N2_CScross_section_WNone_PTNone_0_150:
+  straight_L420_N2_CScros_6bc75fb5_0_150:
     x: 0
     y: 0.16
-  straight_L420_N2_CScross_section_WNone_PTNone_0_1950:
+  straight_L420_N2_CScros_6bc75fb5_0_1950:
     x: 0
     y: 0.32
-  straight_L420_N2_CScross_section_WNone_PTNone_0_2550:
+  straight_L420_N2_CScros_6bc75fb5_0_2550:
     x: 0
     y: 0.48
-  straight_L420_N2_CScross_section_WNone_PTNone_0_3150:
+  straight_L420_N2_CScros_6bc75fb5_0_3150:
     x: 0
     y: 0.64
-  straight_L420_N2_CScross_section_WNone_PTNone_0_3750:
+  straight_L420_N2_CScros_6bc75fb5_0_3750:
     x: 0
     y: 0.8
-  straight_L420_N2_CScross_section_WNone_PTNone_0_4350:
+  straight_L420_N2_CScros_6bc75fb5_0_4350:
     x: 0
     y: 0.96
-  straight_L420_N2_CScross_section_WNone_PTNone_0_4950:
+  straight_L420_N2_CScros_6bc75fb5_0_4950:
     x: 0
     y: 1.12
-  straight_L420_N2_CScross_section_WNone_PTNone_0_5550:
+  straight_L420_N2_CScros_6bc75fb5_0_5550:
     x: 0
     y: 1.28
-  straight_L420_N2_CScross_section_WNone_PTNone_0_750:
+  straight_L420_N2_CScros_6bc75fb5_0_750:
     x: 0
     y: 1.44
-  text_rectangular_T300_300_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  text_rectangular_T300_3_83f60f3f_425000_0:
     x: 0.2
     y: 0
 ports: {}

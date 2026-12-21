@@ -1,38 +1,30 @@
 connections:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M,o1: straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M,o2: straight_L234_N2_CSstrip_WNone_PTNone_10000_49529,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M,o1: straight_L742_N2_CSstrip_WNone_PTNone_844204_49529,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M,o2: straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M,o1: straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M,o2: straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M,o1: straight_L234_N2_CSstrip_WNone_PTNone_10000_49529,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M,o2: straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M,o1: straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M,o2: straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M,o1: straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M,o2: straight_L488_N2_CSstrip_WNone_PTNone_300102_49529,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M,o1: straight_L488_N2_CSstrip_WNone_PTNone_300102_49529,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M,o2: straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M,o1: straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M,o2: straight_L742_N2_CSstrip_WNone_PTNone_844204_49529,o1
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_0_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90,o1
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1596204_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270,o2
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1632306_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90,o1
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_254000_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270,o2
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_2648306_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270,o2
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_290102_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90,o1
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_798102_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270,o2
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_834204_0_A270,o1
-  : straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90,o1
+  bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M,o1: straight_L40_N2_CSstrip_d9baa951_0_-471_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M,o2: straight_L234_N2_CSstri_8822a568_10000_49529,o1
+  bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M,o1: straight_L742_N2_CSstri_25b1d6be_844204_49529,o2
+  bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M,o2: straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M,o1: straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M,o2: straight_L996_N2_CSstri_d4b32ce5_1642306_49529,o1
+  bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M,o1: straight_L234_N2_CSstri_8822a568_10000_49529,o2
+  bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M,o2: straight_L40_N2_CSstrip_d9baa951_254000_39529_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M,o1: straight_L996_N2_CSstri_d4b32ce5_1642306_49529,o2
+  bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M,o2: straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M,o1: straight_L40_N2_CSstrip_d9baa951_290102_-471_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M,o2: straight_L488_N2_CSstri_968bf0c1_300102_49529,o1
+  bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M,o1: straight_L488_N2_CSstri_968bf0c1_300102_49529,o2
+  bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M,o2: straight_L40_N2_CSstrip_d9baa951_798102_39529_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M,o1: straight_L40_N2_CSstrip_d9baa951_834204_-471_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M,o2: straight_L742_N2_CSstri_25b1d6be_844204_49529,o1
+  grating_coupler_ellipti_259a902a_0_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_0_-471_A90,o1
+  grating_coupler_ellipti_259a902a_1596204_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270,o2
+  grating_coupler_ellipti_259a902a_1632306_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90,o1
+  grating_coupler_ellipti_259a902a_254000_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_254000_39529_A270,o2
+  grating_coupler_ellipti_259a902a_2648306_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270,o2
+  grating_coupler_ellipti_259a902a_290102_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_290102_-471_A90,o1
+  grating_coupler_ellipti_259a902a_798102_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_798102_39529_A270,o2
+  grating_coupler_ellipti_259a902a_834204_0_A270,o1: straight_L40_N2_CSstrip_d9baa951_834204_-471_A90,o1
 instances:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -66,7 +58,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -100,7 +92,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -134,7 +126,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -168,7 +160,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -202,7 +194,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -236,7 +228,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -270,7 +262,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -304,8 +296,8 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_0_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_0_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -322,8 +314,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1596204_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_1596204_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -340,8 +332,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1632306_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_1632306_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -358,8 +350,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_254000_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_254000_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -376,8 +368,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_2648306_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_2648306_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -394,8 +386,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_290102_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_290102_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -412,8 +404,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_798102_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_798102_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -430,8 +422,8 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_834204_0_A270
-  : component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
+  grating_coupler_ellipti_259a902a_834204_0_A270:
+    component: gpdk.cells.grating_couplers.grating_coupler_elliptical_trenches
     settings:
       cross_section: strip
       end_straight_length: 0.2
@@ -448,7 +440,7 @@ instances:
       taper_length: 16.6
       trenches_extra_angle: 9
       wavelength: 1.53
-  straight_L234_N2_CSstrip_WNone_PTNone_10000_49529:
+  straight_L234_N2_CSstri_8822a568_10000_49529:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -477,7 +469,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_0_-471_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -506,7 +498,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -535,7 +527,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -564,7 +556,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_254000_39529_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -593,7 +585,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -622,7 +614,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_290102_-471_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -651,7 +643,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_798102_39529_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -680,7 +672,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_834204_-471_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -709,7 +701,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L488_N2_CSstrip_WNone_PTNone_300102_49529:
+  straight_L488_N2_CSstri_968bf0c1_300102_49529:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -738,7 +730,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L742_N2_CSstrip_WNone_PTNone_844204_49529:
+  straight_L742_N2_CSstri_25b1d6be_844204_49529:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -767,7 +759,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529:
+  straight_L996_N2_CSstri_d4b32ce5_1642306_49529:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -797,165 +789,165 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M,o2
-  p2: straight_L234_N2_CSstrip_WNone_PTNone_10000_49529,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M,o1
-  p2: straight_L742_N2_CSstrip_WNone_PTNone_844204_49529,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M,o2
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M,o2
-  p2: straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M,o1
-  p2: straight_L234_N2_CSstrip_WNone_PTNone_10000_49529,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M,o2
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M,o1
-  p2: straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M,o2
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M,o2
-  p2: straight_L488_N2_CSstrip_WNone_PTNone_300102_49529,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M,o1
-  p2: straight_L488_N2_CSstrip_WNone_PTNone_300102_49529,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M,o2
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M,o2
-  p2: straight_L742_N2_CSstrip_WNone_PTNone_844204_49529,o1
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_0_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90,o1
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1596204_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270,o2
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1632306_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90,o1
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_254000_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270,o2
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_2648306_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270,o2
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_290102_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90,o1
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_798102_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270,o2
-- p1: grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_834204_0_A270,o1
-  p2: straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_0_-471_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M,o2
+  p2: straight_L234_N2_CSstri_8822a568_10000_49529,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M,o1
+  p2: straight_L742_N2_CSstri_25b1d6be_844204_49529,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M,o2
+  p2: straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M,o2
+  p2: straight_L996_N2_CSstri_d4b32ce5_1642306_49529,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M,o1
+  p2: straight_L234_N2_CSstri_8822a568_10000_49529,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M,o2
+  p2: straight_L40_N2_CSstrip_d9baa951_254000_39529_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M,o1
+  p2: straight_L996_N2_CSstri_d4b32ce5_1642306_49529,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M,o2
+  p2: straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_290102_-471_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M,o2
+  p2: straight_L488_N2_CSstri_968bf0c1_300102_49529,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M,o1
+  p2: straight_L488_N2_CSstri_968bf0c1_300102_49529,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M,o2
+  p2: straight_L40_N2_CSstrip_d9baa951_798102_39529_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_834204_-471_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M,o2
+  p2: straight_L742_N2_CSstri_25b1d6be_844204_49529,o1
+- p1: grating_coupler_ellipti_259a902a_0_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_0_-471_A90,o1
+- p1: grating_coupler_ellipti_259a902a_1596204_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270,o2
+- p1: grating_coupler_ellipti_259a902a_1632306_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90,o1
+- p1: grating_coupler_ellipti_259a902a_254000_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_254000_39529_A270,o2
+- p1: grating_coupler_ellipti_259a902a_2648306_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270,o2
+- p1: grating_coupler_ellipti_259a902a_290102_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_290102_-471_A90,o1
+- p1: grating_coupler_ellipti_259a902a_798102_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_798102_39529_A270,o2
+- p1: grating_coupler_ellipti_259a902a_834204_0_A270,o1
+  p2: straight_L40_N2_CSstrip_d9baa951_834204_-471_A90,o1
 placements:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_0_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_0_39529_A90_M:
     mirror: true
     rotation: 90
     x: 0
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1586204_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_1586204_49529_M:
     mirror: true
     x: 2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_1632306_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_1632306_39529_A90_M:
     mirror: true
     rotation: 90
     x: 2.4
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_244000_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_244000_49529_M:
     mirror: true
     x: 0.4
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2638306_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_2638306_49529_M:
     mirror: true
     x: 2.8
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_290102_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_290102_39529_A90_M:
     mirror: true
     rotation: 90
     x: 0.8
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_788102_49529_M:
+  bend_euler_R10_A90_P0p5_35ebb760_788102_49529_M:
     mirror: true
     x: 1.2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_834204_39529_A90_M:
+  bend_euler_R10_A90_P0p5_35ebb760_834204_39529_A90_M:
     mirror: true
     rotation: 90
     x: 1.6
     y: 0.32
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_0_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_0_0_A270:
+    rotation: 270
     x: 0
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1596204_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_1596204_0_A270:
+    rotation: 270
     x: 2.2
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_1632306_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_1632306_0_A270:
+    rotation: 270
     x: 2.4
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_254000_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_254000_0_A270:
+    rotation: 270
     x: 0.6
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_2648306_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_2648306_0_A270:
+    rotation: 270
     x: 3
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_290102_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_290102_0_A270:
+    rotation: 270
     x: 0.8
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_798102_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_798102_0_A270:
+    rotation: 270
     x: 1.4
     y: 0
-  ? grating_coupler_elliptical_trenches_Pte_TL16p6_TA30_TEA9_W1p53_FA15_GLW0p343_N2p638_N1p443_LTSHALLOW_ETCH_PS26_NP30_ESL0p2_Ttaper_CSstrip_834204_0_A270
-  : rotation: 270
+  grating_coupler_ellipti_259a902a_834204_0_A270:
+    rotation: 270
     x: 1.6
     y: 0
-  straight_L234_N2_CSstrip_WNone_PTNone_10000_49529:
+  straight_L234_N2_CSstri_8822a568_10000_49529:
     x: 0.2
     y: 0.32
-  straight_L40_N2_CSstrip_WNone_PTNone_0_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_0_-471_A90:
     rotation: 90
     x: 0
     y: 0.16
-  straight_L40_N2_CSstrip_WNone_PTNone_1596204_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_1596204_39529_A270:
     rotation: 270
     x: 2.2
     y: 0.32
-  straight_L40_N2_CSstrip_WNone_PTNone_1632306_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_1632306_-471_A90:
     rotation: 90
     x: 2.4
     y: 0.16
-  straight_L40_N2_CSstrip_WNone_PTNone_254000_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_254000_39529_A270:
     rotation: 270
     x: 0.6
     y: 0.32
-  straight_L40_N2_CSstrip_WNone_PTNone_2648306_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_2648306_39529_A270:
     rotation: 270
     x: 3
     y: 0.32
-  straight_L40_N2_CSstrip_WNone_PTNone_290102_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_290102_-471_A90:
     rotation: 90
     x: 0.8
     y: 0.16
-  straight_L40_N2_CSstrip_WNone_PTNone_798102_39529_A270:
+  straight_L40_N2_CSstrip_d9baa951_798102_39529_A270:
     rotation: 270
     x: 1.4
     y: 0.32
-  straight_L40_N2_CSstrip_WNone_PTNone_834204_-471_A90:
+  straight_L40_N2_CSstrip_d9baa951_834204_-471_A90:
     rotation: 90
     x: 1.6
     y: 0.16
-  straight_L488_N2_CSstrip_WNone_PTNone_300102_49529:
+  straight_L488_N2_CSstri_968bf0c1_300102_49529:
     x: 1
     y: 0.32
-  straight_L742_N2_CSstrip_WNone_PTNone_844204_49529:
+  straight_L742_N2_CSstri_25b1d6be_844204_49529:
     x: 1.8
     y: 0.32
-  straight_L996_N2_CSstrip_WNone_PTNone_1642306_49529:
+  straight_L996_N2_CSstri_d4b32ce5_1642306_49529:
     x: 2.6
     y: 0.32
 ports: {}

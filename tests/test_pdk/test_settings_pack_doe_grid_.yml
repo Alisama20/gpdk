@@ -1,9 +1,9 @@
 info:
   doe_names:
-  - straight_L5_N2_CSstrip_WNone_PTNone
+  - straight_L5_N2_CSstrip__5e4b71a2
   doe_settings:
   - length: 5
-name: pack_doe_grid_Dstraight_Slength_DPFalse_F_WTFalse_S5_5_S_AXcenter_AYcenter_R0_MFalse_Ttext_rectangular_TP_TO_TA_TMFalse_TR0_L
+name: pack_doe_grid_Dstraight_8a8d51aa
 settings:
   align_x: center
   align_y: center

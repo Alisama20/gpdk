@@ -1,5 +1,5 @@
 instances:
-  rectangle_S2p7_6p4_LM2_CTrue_PTelectrical_PO180_90_0_-90_350_5900:
+  rectangle_S2p7_6p4_LM2__99bdbeee_350_5900:
     array:
       column_pitch: 7.4
       columns: 1
@@ -18,7 +18,7 @@ instances:
       size:
       - 2.7
       - 6.4
-  rectangle_S2p7_6p4_LM2_CTrue_PTelectrical_PO180_90_0_-90_37350_2200:
+  rectangle_S2p7_6p4_LM2__99bdbeee_37350_2200:
     array:
       column_pitch: 7.4
       columns: 1
@@ -95,10 +95,10 @@ instances:
       - 11
 nets: []
 placements:
-  rectangle_S2p7_6p4_LM2_CTrue_PTelectrical_PO180_90_0_-90_350_5900:
+  rectangle_S2p7_6p4_LM2__99bdbeee_350_5900:
     x: 0.2
     y: 0
-  rectangle_S2p7_6p4_LM2_CTrue_PTelectrical_PO180_90_0_-90_37350_2200:
+  rectangle_S2p7_6p4_LM2__99bdbeee_37350_2200:
     x: 1
     y: 0
   rectangles_S6p4_2p7_O0_LM1_CTrue_5900_350:

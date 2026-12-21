@@ -1,5 +1,5 @@
 instances:
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_0_700:
+  bend_circular_R10_A90_N_72ac35f0_0_700:
     component: gpdk.cells.bends.bend_circular
     settings:
       allow_min_radius_violation: false
@@ -32,7 +32,7 @@ instances:
       port_type: null
       radius: 10
       width: null
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -63,14 +63,14 @@ instances:
       width: null
 nets: []
 placements:
-  bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_0_700:
+  bend_circular_R10_A90_N_72ac35f0_0_700:
     x: 0
     y: 0
-  straight_L10_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L10_N2_CSstrip_f33a1910_0_0:
     x: 0
     y: 0.16
 ports:
-  o1: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o1
-  o2: bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_0_700,o1
-  o3: bend_circular_R10_A90_N0_CSstrip_LNone_WNone_ASNone_AMRVFalse_PTNone_0_700,o2
-  o4: straight_L10_N2_CSstrip_WNone_PTNone_0_0,o2
+  o1: straight_L10_N2_CSstrip_f33a1910_0_0,o1
+  o2: bend_circular_R10_A90_N_72ac35f0_0_700,o1
+  o3: bend_circular_R10_A90_N_72ac35f0_0_700,o2
+  o4: straight_L10_N2_CSstrip_f33a1910_0_0,o2

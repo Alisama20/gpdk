@@ -1,6 +1,6 @@
 instances:
-  ? mzi_DL10_LY2_LX0p1_Smmi1x2_C_Sstraight_WSTrue_PESo2_PESo3_PECo2_PECo3_SXTNone_SXBNone_CSstrip_CSXTNone_CSXBNone_ARPTrue_Bbend_euler_SYNone_Po1_Po2_N2_MBFalse_ML0p01_ADPNFalse_AOPAFalse_0_0
-  : component: gpdk.cells.mzis.mzi
+  mzi_DL10_LY2_LX0p1_Smmi_3048cab8_0_0:
+    component: gpdk.cells.mzis.mzi
     settings:
       add_optical_ports_arms: false
       auto_detect_port_names: false
@@ -51,9 +51,9 @@ instances:
       with_splitter: true
 nets: []
 placements:
-  ? mzi_DL10_LY2_LX0p1_Smmi1x2_C_Sstraight_WSTrue_PESo2_PESo3_PECo2_PECo3_SXTNone_SXBNone_CSstrip_CSXTNone_CSXBNone_ARPTrue_Bbend_euler_SYNone_Po1_Po2_N2_MBFalse_ML0p01_ADPNFalse_AOPAFalse_0_0
-  : x: 0
+  mzi_DL10_LY2_LX0p1_Smmi_3048cab8_0_0:
+    x: 0
     y: 0
 ports:
-  o1: mzi_DL10_LY2_LX0p1_Smmi1x2_C_Sstraight_WSTrue_PESo2_PESo3_PECo2_PECo3_SXTNone_SXBNone_CSstrip_CSXTNone_CSXBNone_ARPTrue_Bbend_euler_SYNone_Po1_Po2_N2_MBFalse_ML0p01_ADPNFalse_AOPAFalse_0_0,o1
-  o2: mzi_DL10_LY2_LX0p1_Smmi1x2_C_Sstraight_WSTrue_PESo2_PESo3_PECo2_PECo3_SXTNone_SXBNone_CSstrip_CSXTNone_CSXBNone_ARPTrue_Bbend_euler_SYNone_Po1_Po2_N2_MBFalse_ML0p01_ADPNFalse_AOPAFalse_0_0,o2
+  o1: mzi_DL10_LY2_LX0p1_Smmi_3048cab8_0_0,o1
+  o2: mzi_DL10_LY2_LX0p1_Smmi_3048cab8_0_0,o2

@@ -1,59 +1,5 @@
 instances:
-  coupler_straight_L420_G0p15_CSstrip_0_250:
-    component: gpdk.cells.couplers.coupler_straight
-    settings:
-      cross_section:
-        definition: gdsfactory.cross_section.presets.strip
-        kind: cross_section
-        params:
-          bbox_layers: null
-          bbox_offsets: null
-          cladding_centers: null
-          cladding_layers: null
-          cladding_offsets: null
-          cladding_simplify: null
-          components_along_path: null
-          domain: optical
-          kcl: null
-          layer: WG
-          name: null
-          offset: 0
-          port_type: null
-          port_types: null
-          radius: 10
-          radius_min: 3.5
-          sections: null
-          width: 0.5
-      gap: 0.15
-      length: 420
-  coupler_straight_L420_G0p25_CSstrip_0_14250:
-    component: gpdk.cells.couplers.coupler_straight
-    settings:
-      cross_section:
-        definition: gdsfactory.cross_section.presets.strip
-        kind: cross_section
-        params:
-          bbox_layers: null
-          bbox_offsets: null
-          cladding_centers: null
-          cladding_layers: null
-          cladding_offsets: null
-          cladding_simplify: null
-          components_along_path: null
-          domain: optical
-          kcl: null
-          layer: WG
-          name: null
-          offset: 0
-          port_type: null
-          port_types: null
-          radius: 10
-          radius_min: 3.5
-          sections: null
-          width: 0.5
-      gap: 0.25
-      length: 420
-  coupler_straight_L420_G0p2_CSstrip_0_7250:
+  coupler_straight_L420_G_50cf65f2_0_7250:
     component: gpdk.cells.couplers.coupler_straight
     settings:
       cross_section:
@@ -80,7 +26,61 @@ instances:
           width: 0.5
       gap: 0.2
       length: 420
-  text_rectangular_T150_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  coupler_straight_L420_G_e375ac34_0_250:
+    component: gpdk.cells.couplers.coupler_straight
+    settings:
+      cross_section:
+        definition: gdsfactory.cross_section.presets.strip
+        kind: cross_section
+        params:
+          bbox_layers: null
+          bbox_offsets: null
+          cladding_centers: null
+          cladding_layers: null
+          cladding_offsets: null
+          cladding_simplify: null
+          components_along_path: null
+          domain: optical
+          kcl: null
+          layer: WG
+          name: null
+          offset: 0
+          port_type: null
+          port_types: null
+          radius: 10
+          radius_min: 3.5
+          sections: null
+          width: 0.5
+      gap: 0.15
+      length: 420
+  coupler_straight_L420_G_f8021a33_0_14250:
+    component: gpdk.cells.couplers.coupler_straight
+    settings:
+      cross_section:
+        definition: gdsfactory.cross_section.presets.strip
+        kind: cross_section
+        params:
+          bbox_layers: null
+          bbox_offsets: null
+          cladding_centers: null
+          cladding_layers: null
+          cladding_offsets: null
+          cladding_simplify: null
+          components_along_path: null
+          domain: optical
+          kcl: null
+          layer: WG
+          name: null
+          offset: 0
+          port_type: null
+          port_types: null
+          radius: 10
+          radius_min: 3.5
+          sections: null
+          width: 0.5
+      gap: 0.25
+      length: 420
+  text_rectangular_T150_S_0d056f62_425000_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -92,7 +92,7 @@ instances:
       - 0
       size: 1
       text: '150'
-  text_rectangular_T200_S1_P0_0_Jleft_LWG_LNone_FNone_425000_7000:
+  text_rectangular_T200_S_488b1376_425000_7000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -104,7 +104,7 @@ instances:
       - 0
       size: 1
       text: '200'
-  text_rectangular_T250_S1_P0_0_Jleft_LWG_LNone_FNone_425000_14000:
+  text_rectangular_T250_S_4cb8fa37_425000_14000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -118,22 +118,22 @@ instances:
       text: '250'
 nets: []
 placements:
-  coupler_straight_L420_G0p15_CSstrip_0_250:
+  coupler_straight_L420_G_50cf65f2_0_7250:
+    x: 0
+    y: 0.16
+  coupler_straight_L420_G_e375ac34_0_250:
     x: 0
     y: 0
-  coupler_straight_L420_G0p25_CSstrip_0_14250:
+  coupler_straight_L420_G_f8021a33_0_14250:
     x: 0
     y: 0.32
-  coupler_straight_L420_G0p2_CSstrip_0_7250:
-    x: 0
-    y: 0.16
-  text_rectangular_T150_S1_P0_0_Jleft_LWG_LNone_FNone_425000_0:
+  text_rectangular_T150_S_0d056f62_425000_0:
     x: 0.2
     y: 0
-  text_rectangular_T200_S1_P0_0_Jleft_LWG_LNone_FNone_425000_7000:
+  text_rectangular_T200_S_488b1376_425000_7000:
     x: 0.2
     y: 0.16
-  text_rectangular_T250_S1_P0_0_Jleft_LWG_LNone_FNone_425000_14000:
+  text_rectangular_T250_S_4cb8fa37_425000_14000:
     x: 0.2
     y: 0.32
 ports: {}

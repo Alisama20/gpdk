@@ -1,5 +1,5 @@
 instances:
-  pad_S100_100_LMTOP_PO180_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_0_0:
+  pad_S100_100_LMTOP_PO18_c4417407_0_0:
     array:
       column_pitch: 150
       columns: 1
@@ -23,10 +23,10 @@ instances:
       - 100
 nets: []
 placements:
-  pad_S100_100_LMTOP_PO180_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_0_0:
+  pad_S100_100_LMTOP_PO18_c4417407_0_0:
     x: 0
     y: 0
 ports:
-  e11: pad_S100_100_LMTOP_PO180_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_0_0,e11
-  e21: pad_S100_100_LMTOP_PO180_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_0_0,e21
-  e31: pad_S100_100_LMTOP_PO180_PTpad_PO180_90_0_-90_BLNone_BONone_PI0_0_0,e31
+  e11: pad_S100_100_LMTOP_PO18_c4417407_0_0<0.0>,e1
+  e21: pad_S100_100_LMTOP_PO18_c4417407_0_0<0.1>,e1
+  e31: pad_S100_100_LMTOP_PO18_c4417407_0_0<0.2>,e1

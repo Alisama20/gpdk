@@ -1,5 +1,5 @@
 instances:
-  compass_S10_10_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_5000:
+  compass_S10_10_LM1_PTel_a79b6f9b_0_5000:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -14,7 +14,7 @@ instances:
       size:
       - 10
       - 10
-  compass_S10_10_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000:
+  compass_S10_10_LM2_PTel_fa0b88f6_0_15000:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -29,7 +29,7 @@ instances:
       size:
       - 10
       - 10
-  compass_S10_10_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_5000:
+  compass_S10_10_LM2_PTel_fa0b88f6_0_5000:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -44,7 +44,7 @@ instances:
       size:
       - 10
       - 10
-  compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000:
+  compass_S10_10_LMTOP_PT_440b6357_0_15000:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -85,16 +85,16 @@ instances:
       - 0.7
 nets: []
 placements:
-  compass_S10_10_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_5000:
+  compass_S10_10_LM1_PTel_a79b6f9b_0_5000:
     x: 0.2
     y: 0
-  compass_S10_10_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000:
+  compass_S10_10_LM2_PTel_fa0b88f6_0_15000:
     x: 0.2
     y: 0.32
-  compass_S10_10_LM2_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_5000:
+  compass_S10_10_LM2_PTel_fa0b88f6_0_5000:
     x: 0.2
     y: 0.16
-  compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000:
+  compass_S10_10_LMTOP_PT_440b6357_0_15000:
     x: 0.2
     y: 0.48
   via1_S0p7_0p7_LVIA1_-3000_2000:
@@ -104,7 +104,7 @@ placements:
     x: 0
     y: 0.32
 ports:
-  e1: compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000,e1
-  e2: compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000,e2
-  e3: compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000,e3
-  e4: compass_S10_10_LMTOP_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_15000,e4
+  e1: compass_S10_10_LMTOP_PT_440b6357_0_15000,e1
+  e2: compass_S10_10_LMTOP_PT_440b6357_0_15000,e2
+  e3: compass_S10_10_LMTOP_PT_440b6357_0_15000,e3
+  e4: compass_S10_10_LMTOP_PT_440b6357_0_15000,e4

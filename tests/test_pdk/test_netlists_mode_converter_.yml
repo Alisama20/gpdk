@@ -1,10 +1,10 @@
 connections:
-  bend_s_mode_converter_S25_3_N99_CSstrip_0_1050_A180_M,o1: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o2
-  bend_s_mode_converter_S25_3_N99_CSstrip_10000_1050,o1: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o3
-  coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o1: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0_A180,o1
-  coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o4: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_10000_0,o1
+  bend_s_mode_converter_S_f07b8050_0_1050_A180_M,o1: coupler_straight_asymme_04134b09_0_0,o2
+  bend_s_mode_converter_S_f07b8050_10000_1050,o1: coupler_straight_asymme_04134b09_0_0,o3
+  coupler_straight_asymme_04134b09_0_0,o1: taper_L25_W1_W1p2_L_PNo_b510f3e7_0_0_A180,o1
+  coupler_straight_asymme_04134b09_0_0,o4: taper_L25_W1_W1p2_L_PNo_b510f3e7_10000_0,o1
 instances:
-  bend_s_mode_converter_S25_3_N99_CSstrip_0_1050_A180_M:
+  bend_s_mode_converter_S_f07b8050_0_1050_A180_M:
     component: gpdk.cells.bends.bend_s_mode_converter
     settings:
       cross_section:
@@ -33,7 +33,7 @@ instances:
       size:
       - 25
       - 3
-  bend_s_mode_converter_S25_3_N99_CSstrip_10000_1050:
+  bend_s_mode_converter_S_f07b8050_10000_1050:
     component: gpdk.cells.bends.bend_s_mode_converter
     settings:
       cross_section:
@@ -62,7 +62,7 @@ instances:
       size:
       - 25
       - 3
-  coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0:
+  coupler_straight_asymme_04134b09_0_0:
     component: gpdk.cells.couplers.coupler_straight_asymmetric
     settings:
       cross_section:
@@ -91,7 +91,7 @@ instances:
       length: 10
       width_bot: 1
       width_top: 0.5
-  taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0_A180:
+  taper_L25_W1_W1p2_L_PNo_b510f3e7_0_0_A180:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -129,7 +129,7 @@ instances:
       width2: 1.2
       with_bbox: true
       with_two_ports: true
-  taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_10000_0:
+  taper_L25_W1_W1p2_L_PNo_b510f3e7_10000_0:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -168,35 +168,35 @@ instances:
       with_bbox: true
       with_two_ports: true
 nets:
-- p1: bend_s_mode_converter_S25_3_N99_CSstrip_0_1050_A180_M,o1
-  p2: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o2
-- p1: bend_s_mode_converter_S25_3_N99_CSstrip_10000_1050,o1
-  p2: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o3
-- p1: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o1
-  p2: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0_A180,o1
-- p1: coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0,o4
-  p2: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_10000_0,o1
+- p1: bend_s_mode_converter_S_f07b8050_0_1050_A180_M,o1
+  p2: coupler_straight_asymme_04134b09_0_0,o2
+- p1: bend_s_mode_converter_S_f07b8050_10000_1050,o1
+  p2: coupler_straight_asymme_04134b09_0_0,o3
+- p1: coupler_straight_asymme_04134b09_0_0,o1
+  p2: taper_L25_W1_W1p2_L_PNo_b510f3e7_0_0_A180,o1
+- p1: coupler_straight_asymme_04134b09_0_0,o4
+  p2: taper_L25_W1_W1p2_L_PNo_b510f3e7_10000_0,o1
 placements:
-  bend_s_mode_converter_S25_3_N99_CSstrip_0_1050_A180_M:
+  bend_s_mode_converter_S_f07b8050_0_1050_A180_M:
     mirror: true
     rotation: 180
     x: 0
     y: 0.32
-  bend_s_mode_converter_S25_3_N99_CSstrip_10000_1050:
+  bend_s_mode_converter_S_f07b8050_10000_1050:
     x: 0.2
     y: 0.32
-  coupler_straight_asymmetric_L10_G0p3_WT0p5_WB1_CSstrip_0_0:
+  coupler_straight_asymme_04134b09_0_0:
     x: 0
     y: 0
-  taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0_A180:
+  taper_L25_W1_W1p2_L_PNo_b510f3e7_0_0_A180:
     rotation: 180
     x: 0
     y: 0.16
-  taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_10000_0:
+  taper_L25_W1_W1p2_L_PNo_b510f3e7_10000_0:
     x: 0.2
     y: 0
 ports:
-  o1: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0_A180,o2
-  o2: bend_s_mode_converter_S25_3_N99_CSstrip_0_1050_A180_M,o2
-  o3: taper_L25_W1_W1p2_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_10000_0,o2
-  o4: bend_s_mode_converter_S25_3_N99_CSstrip_10000_1050,o2
+  o1: taper_L25_W1_W1p2_L_PNo_b510f3e7_0_0_A180,o2
+  o2: bend_s_mode_converter_S_f07b8050_0_1050_A180_M,o2
+  o3: taper_L25_W1_W1p2_L_PNo_b510f3e7_10000_0,o2
+  o4: bend_s_mode_converter_S_f07b8050_10000_1050,o2

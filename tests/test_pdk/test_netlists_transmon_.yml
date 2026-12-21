@@ -1,5 +1,5 @@
 instances:
-  rectangle_S0p15_0p3_LSLAB150_CFalse_PTelectrical_PO180_90_0_-90_-75_-150:
+  rectangle_S0p15_0p3_LSL_c9624fc6_-75_-150:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -13,7 +13,7 @@ instances:
       size:
       - 0.15
       - 0.3
-  rectangle_S10_4_LWG_CFalse_PTelectrical_PO180_90_0_-90_-5000_-2000:
+  rectangle_S10_4_LWG_CFa_326bd95a_-5000_-2000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -27,7 +27,7 @@ instances:
       size:
       - 10
       - 4
-  rectangle_S200_100_LWG_CFalse_PTelectrical_PO180_90_0_-90_-203000_-50000:
+  rectangle_S200_100_LWG__bb01f5d6_-203000_-50000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -41,7 +41,7 @@ instances:
       size:
       - 200
       - 100
-  rectangle_S200_100_LWG_CFalse_PTelectrical_PO180_90_0_-90_3000_-50000:
+  rectangle_S200_100_LWG__bb01f5d6_3000_-50000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -57,16 +57,16 @@ instances:
       - 100
 nets: []
 placements:
-  rectangle_S0p15_0p3_LSLAB150_CFalse_PTelectrical_PO180_90_0_-90_-75_-150:
+  rectangle_S0p15_0p3_LSL_c9624fc6_-75_-150:
     x: 0.4
     y: 0.16
-  rectangle_S10_4_LWG_CFalse_PTelectrical_PO180_90_0_-90_-5000_-2000:
+  rectangle_S10_4_LWG_CFa_326bd95a_-5000_-2000:
     x: 0.2
     y: 0.16
-  rectangle_S200_100_LWG_CFalse_PTelectrical_PO180_90_0_-90_-203000_-50000:
+  rectangle_S200_100_LWG__bb01f5d6_-203000_-50000:
     x: 0
     y: 0
-  rectangle_S200_100_LWG_CFalse_PTelectrical_PO180_90_0_-90_3000_-50000:
+  rectangle_S200_100_LWG__bb01f5d6_3000_-50000:
     x: 0.4
     y: 0
 ports: {}

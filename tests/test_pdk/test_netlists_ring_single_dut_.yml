@@ -1,12 +1,12 @@
 connections:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180,o1: straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180,o2: straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90,o1: straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90,o2: straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700,o2
-  coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o2: straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270,o2
-  coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o3: straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270,o2
+  bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180,o1: straight_L4_N2_CSstrip__995252b1_-4000_30700,o1
+  bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180,o2: straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90,o1: straight_L10_N2_CSstrip_f33a1910_10000_20700_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90,o2: straight_L4_N2_CSstrip__995252b1_-4000_30700,o2
+  coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o2: straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270,o2
+  coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o3: straight_L10_N2_CSstrip_f33a1910_10000_20700_A270,o2
 instances:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180:
+  bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180:
     component: gpdk.cells.bends.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -40,7 +40,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90:
+  bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90:
     component: gpdk.cells.bends.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -74,7 +74,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0:
+  coupler_ring_G0p2_R10_L_93b6c0f1_0_0:
     component: gpdk.cells.couplers.coupler_ring
     settings:
       bend: bend_euler
@@ -127,7 +127,7 @@ instances:
       length_x: 4
       radius: 10
       straight: straight
-  straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270:
+  straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -156,7 +156,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270:
+  straight_L10_N2_CSstrip_f33a1910_10000_20700_A270:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -185,7 +185,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700:
+  straight_L4_N2_CSstrip__995252b1_-4000_30700:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -215,41 +215,41 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180,o1
-  p2: straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180,o2
-  p2: straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90,o1
-  p2: straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90,o2
-  p2: straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700,o2
-- p1: coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o2
-  p2: straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270,o2
-- p1: coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o3
-  p2: straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180,o1
+  p2: straight_L4_N2_CSstrip__995252b1_-4000_30700,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180,o2
+  p2: straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90,o1
+  p2: straight_L10_N2_CSstrip_f33a1910_10000_20700_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90,o2
+  p2: straight_L4_N2_CSstrip__995252b1_-4000_30700,o2
+- p1: coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o2
+  p2: straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270,o2
+- p1: coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o3
+  p2: straight_L10_N2_CSstrip_f33a1910_10000_20700_A270,o2
 placements:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_-4000_30700_A180:
+  bend_euler_R10_A90_P0p5_35ebb760_-4000_30700_A180:
     rotation: 180
     x: 0.2
     y: 0.16
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_10000_20700_A90:
+  bend_euler_R10_A90_P0p5_35ebb760_10000_20700_A90:
     rotation: 90
     x: 0.4
     y: 0.16
-  coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0:
+  coupler_ring_G0p2_R10_L_93b6c0f1_0_0:
     x: 0.2
     y: 0
-  straight_L10_N2_CSstrip_WNone_PTNone_-14000_20700_A270:
+  straight_L10_N2_CSstrip_f33a1910_-14000_20700_A270:
     rotation: 270
     x: 0
     y: 0.16
-  straight_L10_N2_CSstrip_WNone_PTNone_10000_20700_A270:
+  straight_L10_N2_CSstrip_f33a1910_10000_20700_A270:
     rotation: 270
     x: 0.4
     y: 0.32
-  straight_L4_N2_CSstrip_WNone_PTNone_-4000_30700:
+  straight_L4_N2_CSstrip__995252b1_-4000_30700:
     x: 0.2
     y: 0.32
 ports:
-  o1: coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o1
-  o2: coupler_ring_G0p2_R10_LX4_LENone_CSstrip_CSBstrip_Bbend_euler_Sstraight_0_0,o4
+  o1: coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o1
+  o2: coupler_ring_G0p2_R10_L_93b6c0f1_0_0,o4

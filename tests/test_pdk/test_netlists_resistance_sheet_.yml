@@ -1,8 +1,8 @@
 connections:
-  compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e1: via_stack_heater_mtop_S50_50_-50000_0,e3
-  compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e3: via_stack_heater_mtop_S50_50_50000_0,e1
+  compass_S50_10_LHEATER__b146a920_0_0,e1: via_stack_heater_mtop_S50_50_-50000_0,e3
+  compass_S50_10_LHEATER__b146a920_0_0,e3: via_stack_heater_mtop_S50_50_50000_0,e1
 instances:
-  compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S50_10_LHEATER__b146a920_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -30,12 +30,12 @@ instances:
       - 50
       - 50
 nets:
-- p1: compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e1
+- p1: compass_S50_10_LHEATER__b146a920_0_0,e1
   p2: via_stack_heater_mtop_S50_50_-50000_0,e3
-- p1: compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e3
+- p1: compass_S50_10_LHEATER__b146a920_0_0,e3
   p2: via_stack_heater_mtop_S50_50_50000_0,e1
 placements:
-  compass_S50_10_LHEATER_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S50_10_LHEATER__b146a920_0_0:
     x: 0.2
     y: 0
   via_stack_heater_mtop_S50_50_-50000_0:

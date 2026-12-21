@@ -1,64 +1,64 @@
 connections:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180,o1: straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180,o2: straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180,o1: straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180,o2: straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180,o1: straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180,o2: straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180,o1: straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180,o2: straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180,o1: straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180,o2: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E0
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180,o1: straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180,o2: straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180,o1: straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180,o2: straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270,o1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E9
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270,o2: straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270,o1: straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270,o2: straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270,o1: straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270,o2: straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180,o1: straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180,o2: straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270,o1: straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270,o2: straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270,o1: straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270,o2: straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270,o1: straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270,o2: straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270,o1: straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270,o2: straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270,o1: straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270,o2: straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270,o1: straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270,o2: straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270,o1: straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270,o2: straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180,o1: straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180,o2: straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270,o1
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180,o1: straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180,o2
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180,o2: straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270,o1
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E1: straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E2: straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E3: straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E4: straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E5: straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E6: straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E7: straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E8: straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270,o2
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E9: straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270,o2
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E0: straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E1: straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E2: straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E3: straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E4: straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E5: straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E6: straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E7: straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90,o1
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E8: straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90,o1
+  bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180,o1: straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180,o2: straight_L6_N2_CSstrip__6f83b763_1083_26000_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180,o1: straight_L23p5_N2_CSstr_50241f05_36750_34500_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180,o2: straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180,o1: straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180,o2: straight_L3_N2_CSstrip__89203208_5417_23000_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180,o1: straight_L14p834_N2_CSs_553a7b33_32417_31500_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180,o2: straight_L1p5_N2_CSstri_8b121729_7583_21500_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180,o1: straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180,o2: free_propagation_region_d147c716_0_0_A90,E0
+  bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180,o1: straight_L45p166_N2_CSs_45e4a131_47583_42000_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180,o2: straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180,o1: straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180,o2: straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270,o1: free_propagation_region_b5e8dfe6_50000_0_A90,E9
+  bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270,o2: straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270,o1: straight_L1p5_N2_CSstri_8b121729_42417_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270,o2: straight_L14p834_N2_CSs_553a7b33_32417_31500_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270,o1: straight_L3_N2_CSstrip__89203208_44583_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270,o2: straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180,o1: straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180,o2: straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270,o1: straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270,o2: straight_L23p5_N2_CSstr_50241f05_36750_34500_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270,o1: straight_L6_N2_CSstrip__6f83b763_48917_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270,o2: straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270,o1: straight_L7p5_N2_CSstri_ff912837_51083_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270,o2: straight_L32p166_N2_CSs_cae5d833_41083_37500_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270,o1: straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270,o2: straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270,o1: straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270,o2: straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270,o1: straight_L12_N2_CSstrip_722dfba6_57583_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270,o2: straight_L45p166_N2_CSs_45e4a131_47583_42000_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270,o1: straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90,o2
+  bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270,o2: straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180,o1
+  bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180,o1: straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180,o2: straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270,o1
+  bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180,o1: straight_L32p166_N2_CSs_cae5d833_41083_37500_A180,o2
+  bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180,o2: straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E0: straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E1: straight_L12_N2_CSstrip_722dfba6_57583_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E2: straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E3: straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E4: straight_L7p5_N2_CSstri_ff912837_51083_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E5: straight_L6_N2_CSstrip__6f83b763_48917_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E6: straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E7: straight_L3_N2_CSstrip__89203208_44583_20000_A90,o1
+  free_propagation_region_b5e8dfe6_50000_0_A90,E8: straight_L1p5_N2_CSstri_8b121729_42417_20000_A90,o1
+  free_propagation_region_d147c716_0_0_A90,E1: straight_L1p5_N2_CSstri_8b121729_7583_21500_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E2: straight_L3_N2_CSstrip__89203208_5417_23000_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E3: straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E4: straight_L6_N2_CSstrip__6f83b763_1083_26000_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E5: straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E6: straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E7: straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E8: straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270,o2
+  free_propagation_region_d147c716_0_0_A90,E9: straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270,o2
 instances:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -92,7 +92,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -126,7 +126,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -160,7 +160,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -194,7 +194,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -228,7 +228,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -262,7 +262,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -296,7 +296,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -330,7 +330,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -364,7 +364,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -398,7 +398,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -432,7 +432,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -466,7 +466,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -500,7 +500,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -534,7 +534,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -568,7 +568,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -602,7 +602,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -636,7 +636,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -670,7 +670,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -704,7 +704,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180:
     component: gdsfactory.components.bends.bend_euler.bend_euler
     settings:
       allow_min_radius_violation: false
@@ -738,17 +738,7 @@ instances:
       radius: 10
       width: null
       with_arc_floorplan: true
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90:
-    component: gpdk.cells.filters.free_propagation_region_input
-    settings:
-      cross_section: strip
-      inputs: 1
-      length: 20
-      outputs: 10
-      wg_width: 0.5
-      width1: 2
-      width2: 20
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90:
+  free_propagation_region_b5e8dfe6_50000_0_A90:
     component: gpdk.cells.filters.free_propagation_region_output
     settings:
       cross_section: strip
@@ -758,7 +748,17 @@ instances:
       wg_width: 0.5
       width1: 10
       width2: 20
-  straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270:
+  free_propagation_region_d147c716_0_0_A90:
+    component: gpdk.cells.filters.free_propagation_region_input
+    settings:
+      cross_section: strip
+      inputs: 1
+      length: 20
+      outputs: 10
+      wg_width: 0.5
+      width1: 2
+      width2: 20
+  straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -787,7 +787,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180:
+  straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -816,7 +816,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90:
+  straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -845,7 +845,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270:
+  straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -874,7 +874,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90:
+  straight_L12_N2_CSstrip_722dfba6_57583_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -903,7 +903,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270:
+  straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -932,7 +932,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90:
+  straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -961,7 +961,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180:
+  straight_L14p834_N2_CSs_553a7b33_32417_31500_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -990,7 +990,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180:
+  straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1019,7 +1019,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90:
+  straight_L1p5_N2_CSstri_8b121729_42417_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1048,7 +1048,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270:
+  straight_L1p5_N2_CSstri_8b121729_7583_21500_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1077,7 +1077,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180:
+  straight_L23p5_N2_CSstr_50241f05_36750_34500_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1106,7 +1106,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180:
+  straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1135,7 +1135,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180:
+  straight_L32p166_N2_CSs_cae5d833_41083_37500_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1164,7 +1164,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180:
+  straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1193,7 +1193,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90:
+  straight_L3_N2_CSstrip__89203208_44583_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1222,7 +1222,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270:
+  straight_L3_N2_CSstrip__89203208_5417_23000_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1251,7 +1251,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180:
+  straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1280,7 +1280,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180:
+  straight_L45p166_N2_CSs_45e4a131_47583_42000_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1309,7 +1309,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180:
+  straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1338,7 +1338,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270:
+  straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1367,7 +1367,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90:
+  straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1396,7 +1396,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270:
+  straight_L6_N2_CSstrip__6f83b763_1083_26000_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1425,7 +1425,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90:
+  straight_L6_N2_CSstrip__6f83b763_48917_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1454,7 +1454,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270:
+  straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1483,7 +1483,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90:
+  straight_L7p5_N2_CSstri_ff912837_51083_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1512,7 +1512,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270:
+  straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1541,7 +1541,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90:
+  straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90:
     component: gdsfactory.components.waveguides.straight.straight
     settings:
       cross_section:
@@ -1571,325 +1571,325 @@ instances:
       port_type: null
       width: null
 nets:
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180,o1
-  p2: straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180,o2
-  p2: straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180,o1
-  p2: straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180,o2
-  p2: straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180,o1
-  p2: straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180,o2
-  p2: straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180,o1
-  p2: straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180,o2
-  p2: straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180,o1
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180,o2
-  p2: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E0
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180,o1
-  p2: straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180,o2
-  p2: straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180,o1
-  p2: straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180,o2
-  p2: straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270,o1
-  p2: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E9
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270,o2
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270,o1
-  p2: straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270,o2
-  p2: straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270,o1
-  p2: straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270,o2
-  p2: straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180,o1
-  p2: straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180,o2
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270,o1
-  p2: straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270,o2
-  p2: straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270,o1
-  p2: straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270,o2
-  p2: straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270,o1
-  p2: straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270,o2
-  p2: straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270,o1
-  p2: straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270,o2
-  p2: straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270,o1
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270,o2
-  p2: straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270,o1
-  p2: straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270,o2
-  p2: straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270,o1
-  p2: straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270,o2
-  p2: straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180,o1
-  p2: straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180,o2
-  p2: straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270,o1
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180,o1
-  p2: straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180,o2
-- p1: bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180,o2
-  p2: straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270,o1
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E1
-  p2: straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E2
-  p2: straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E3
-  p2: straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E4
-  p2: straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E5
-  p2: straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E6
-  p2: straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E7
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E8
-  p2: straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270,o2
-- p1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,E9
-  p2: straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270,o2
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E0
-  p2: straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E1
-  p2: straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E2
-  p2: straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E3
-  p2: straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E4
-  p2: straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E5
-  p2: straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E6
-  p2: straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E7
-  p2: straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90,o1
-- p1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,E8
-  p2: straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180,o1
+  p2: straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180,o2
+  p2: straight_L6_N2_CSstrip__6f83b763_1083_26000_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180,o1
+  p2: straight_L23p5_N2_CSstr_50241f05_36750_34500_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180,o2
+  p2: straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180,o1
+  p2: straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180,o2
+  p2: straight_L3_N2_CSstrip__89203208_5417_23000_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180,o1
+  p2: straight_L14p834_N2_CSs_553a7b33_32417_31500_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180,o2
+  p2: straight_L1p5_N2_CSstri_8b121729_7583_21500_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180,o1
+  p2: straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180,o2
+  p2: free_propagation_region_d147c716_0_0_A90,E0
+- p1: bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180,o1
+  p2: straight_L45p166_N2_CSs_45e4a131_47583_42000_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180,o2
+  p2: straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180,o1
+  p2: straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180,o2
+  p2: straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270,o1
+  p2: free_propagation_region_b5e8dfe6_50000_0_A90,E9
+- p1: bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270,o2
+  p2: straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270,o1
+  p2: straight_L1p5_N2_CSstri_8b121729_42417_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270,o2
+  p2: straight_L14p834_N2_CSs_553a7b33_32417_31500_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270,o1
+  p2: straight_L3_N2_CSstrip__89203208_44583_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270,o2
+  p2: straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180,o1
+  p2: straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180,o2
+  p2: straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270,o1
+  p2: straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270,o2
+  p2: straight_L23p5_N2_CSstr_50241f05_36750_34500_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270,o1
+  p2: straight_L6_N2_CSstrip__6f83b763_48917_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270,o2
+  p2: straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270,o1
+  p2: straight_L7p5_N2_CSstri_ff912837_51083_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270,o2
+  p2: straight_L32p166_N2_CSs_cae5d833_41083_37500_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270,o1
+  p2: straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270,o2
+  p2: straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270,o1
+  p2: straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270,o2
+  p2: straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270,o1
+  p2: straight_L12_N2_CSstrip_722dfba6_57583_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270,o2
+  p2: straight_L45p166_N2_CSs_45e4a131_47583_42000_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270,o1
+  p2: straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270,o2
+  p2: straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180,o1
+  p2: straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180,o2
+  p2: straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270,o1
+- p1: bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180,o1
+  p2: straight_L32p166_N2_CSs_cae5d833_41083_37500_A180,o2
+- p1: bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180,o2
+  p2: straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E0
+  p2: straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E1
+  p2: straight_L12_N2_CSstrip_722dfba6_57583_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E2
+  p2: straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E3
+  p2: straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E4
+  p2: straight_L7p5_N2_CSstri_ff912837_51083_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E5
+  p2: straight_L6_N2_CSstrip__6f83b763_48917_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E6
+  p2: straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E7
+  p2: straight_L3_N2_CSstrip__89203208_44583_20000_A90,o1
+- p1: free_propagation_region_b5e8dfe6_50000_0_A90,E8
+  p2: straight_L1p5_N2_CSstri_8b121729_42417_20000_A90,o1
+- p1: free_propagation_region_d147c716_0_0_A90,E1
+  p2: straight_L1p5_N2_CSstri_8b121729_7583_21500_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E2
+  p2: straight_L3_N2_CSstrip__89203208_5417_23000_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E3
+  p2: straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E4
+  p2: straight_L6_N2_CSstrip__6f83b763_1083_26000_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E5
+  p2: straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E6
+  p2: straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E7
+  p2: straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E8
+  p2: straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270,o2
+- p1: free_propagation_region_d147c716_0_0_A90,E9
+  p2: straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270,o2
 placements:
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_11083_36000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_11083_36000_A-180:
     rotation: -180
     x: 2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_13250_34500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_13250_34500_A-180:
     rotation: -180
     x: 2.2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_15417_33000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_15417_33000_A-180:
     rotation: -180
     x: 2.4
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_17583_31500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_17583_31500_A-180:
     rotation: -180
     x: 2.6
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_19750_30000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_19750_30000_A-180:
     rotation: -180
     x: 2.8
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_2417_42000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_2417_42000_A-180:
     rotation: -180
     x: 1.2
     y: 0.48
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_250_43500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_250_43500_A-180:
     rotation: -180
     x: 1
     y: 0.48
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_40250_20000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_40250_20000_A-270:
     rotation: -270
     x: 4
     y: 0.16
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_42417_21500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_42417_21500_A-270:
     rotation: -270
     x: 4.2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_44583_23000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_44583_23000_A-270:
     rotation: -270
     x: 4.4
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_4583_40500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_4583_40500_A-180:
     rotation: -180
     x: 1.4
     y: 0.48
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_46750_24500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_46750_24500_A-270:
     rotation: -270
     x: 4.6
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_48917_26000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_48917_26000_A-270:
     rotation: -270
     x: 4.8
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_51083_27500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_51083_27500_A-270:
     rotation: -270
     x: 5
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_53250_29000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_53250_29000_A-270:
     rotation: -270
     x: 5.2
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_55417_30500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_55417_30500_A-270:
     rotation: -270
     x: 5.4
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_57583_32000_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_57583_32000_A-270:
     rotation: -270
     x: 5.6
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_59750_33500_A-270:
+  bend_euler_R10_A90_P0p5_35ebb760_59750_33500_A-270:
     rotation: -270
     x: 5.8
     y: 0.32
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_6750_39000_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_6750_39000_A-180:
     rotation: -180
     x: 1.6
     y: 0.48
-  bend_euler_R10_A90_P0p5_WAFTrue_N0_CSstrip_ASNone_LNone_WNone_AMRVFalse_8917_37500_A-180:
+  bend_euler_R10_A90_P0p5_35ebb760_8917_37500_A-180:
     rotation: -180
     x: 1.8
     y: 0.32
-  free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90:
-    rotation: 90
-    x: 1
-    y: 0
-  free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90:
+  free_propagation_region_b5e8dfe6_50000_0_A90:
     rotation: 90
     x: 4.8
     y: 0
-  straight_L10p5_N2_CSstrip_WNone_PTNone_-5417_30500_A270:
+  free_propagation_region_d147c716_0_0_A90:
+    rotation: 90
+    x: 1
+    y: 0
+  straight_L10p5_N2_CSstr_27255ad3_-5417_30500_A270:
     rotation: 270
     x: 0.4
     y: 0.32
-  straight_L10p5_N2_CSstrip_WNone_PTNone_30250_30000_A180:
+  straight_L10p5_N2_CSstr_27255ad3_30250_30000_A180:
     rotation: 180
     x: 3
     y: 0.32
-  straight_L10p5_N2_CSstrip_WNone_PTNone_55417_20000_A90:
+  straight_L10p5_N2_CSstr_27255ad3_55417_20000_A90:
     rotation: 90
     x: 5.4
     y: 0.16
-  straight_L12_N2_CSstrip_WNone_PTNone_-7583_32000_A270:
+  straight_L12_N2_CSstrip_722dfba6_-7583_32000_A270:
     rotation: 270
     x: 0.2
     y: 0.32
-  straight_L12_N2_CSstrip_WNone_PTNone_57583_20000_A90:
+  straight_L12_N2_CSstrip_722dfba6_57583_20000_A90:
     rotation: 90
     x: 5.6
     y: 0.16
-  straight_L13p5_N2_CSstrip_WNone_PTNone_-9750_33500_A270:
+  straight_L13p5_N2_CSstr_b5bc3dea_-9750_33500_A270:
     rotation: 270
     x: 0
     y: 0.32
-  straight_L13p5_N2_CSstrip_WNone_PTNone_59750_20000_A90:
+  straight_L13p5_N2_CSstr_b5bc3dea_59750_20000_A90:
     rotation: 90
     x: 5.8
     y: 0.16
-  straight_L14p834_N2_CSstrip_WNone_PTNone_32417_31500_A180:
+  straight_L14p834_N2_CSs_553a7b33_32417_31500_A180:
     rotation: 180
     x: 3.2
     y: 0.32
-  straight_L19p166_N2_CSstrip_WNone_PTNone_34583_33000_A180:
+  straight_L19p166_N2_CSs_5e77cf00_34583_33000_A180:
     rotation: 180
     x: 3.4
     y: 0.32
-  straight_L1p5_N2_CSstrip_WNone_PTNone_42417_20000_A90:
+  straight_L1p5_N2_CSstri_8b121729_42417_20000_A90:
     rotation: 90
     x: 4.2
     y: 0.16
-  straight_L1p5_N2_CSstrip_WNone_PTNone_7583_21500_A270:
+  straight_L1p5_N2_CSstri_8b121729_7583_21500_A270:
     rotation: 270
     x: 1.6
     y: 0.32
-  straight_L23p5_N2_CSstrip_WNone_PTNone_36750_34500_A180:
+  straight_L23p5_N2_CSstr_50241f05_36750_34500_A180:
     rotation: 180
     x: 3.6
     y: 0.32
-  straight_L27p834_N2_CSstrip_WNone_PTNone_38917_36000_A180:
+  straight_L27p834_N2_CSs_4b8ad0a1_38917_36000_A180:
     rotation: 180
     x: 3.8
     y: 0.32
-  straight_L32p166_N2_CSstrip_WNone_PTNone_41083_37500_A180:
+  straight_L32p166_N2_CSs_cae5d833_41083_37500_A180:
     rotation: 180
     x: 4
     y: 0.32
-  straight_L36p5_N2_CSstrip_WNone_PTNone_43250_39000_A180:
+  straight_L36p5_N2_CSstr_1a0ba4b7_43250_39000_A180:
     rotation: 180
     x: 4.2
     y: 0.48
-  straight_L3_N2_CSstrip_WNone_PTNone_44583_20000_A90:
+  straight_L3_N2_CSstrip__89203208_44583_20000_A90:
     rotation: 90
     x: 4.4
     y: 0.16
-  straight_L3_N2_CSstrip_WNone_PTNone_5417_23000_A270:
+  straight_L3_N2_CSstrip__89203208_5417_23000_A270:
     rotation: 270
     x: 1.4
     y: 0.32
-  straight_L40p834_N2_CSstrip_WNone_PTNone_45417_40500_A180:
+  straight_L40p834_N2_CSs_80ef1b2e_45417_40500_A180:
     rotation: 180
     x: 4.4
     y: 0.48
-  straight_L45p166_N2_CSstrip_WNone_PTNone_47583_42000_A180:
+  straight_L45p166_N2_CSs_45e4a131_47583_42000_A180:
     rotation: 180
     x: 4.6
     y: 0.48
-  straight_L49p5_N2_CSstrip_WNone_PTNone_49750_43500_A180:
+  straight_L49p5_N2_CSstr_a5caf9fd_49750_43500_A180:
     rotation: 180
     x: 4.8
     y: 0.48
-  straight_L4p5_N2_CSstrip_WNone_PTNone_3250_24500_A270:
+  straight_L4p5_N2_CSstri_6e192a7e_3250_24500_A270:
     rotation: 270
     x: 1.2
     y: 0.32
-  straight_L4p5_N2_CSstrip_WNone_PTNone_46750_20000_A90:
+  straight_L4p5_N2_CSstri_6e192a7e_46750_20000_A90:
     rotation: 90
     x: 4.6
     y: 0.16
-  straight_L6_N2_CSstrip_WNone_PTNone_1083_26000_A270:
+  straight_L6_N2_CSstrip__6f83b763_1083_26000_A270:
     rotation: 270
     x: 1
     y: 0.32
-  straight_L6_N2_CSstrip_WNone_PTNone_48917_20000_A90:
+  straight_L6_N2_CSstrip__6f83b763_48917_20000_A90:
     rotation: 90
     x: 4.8
     y: 0.16
-  straight_L7p5_N2_CSstrip_WNone_PTNone_-1083_27500_A270:
+  straight_L7p5_N2_CSstri_ff912837_-1083_27500_A270:
     rotation: 270
     x: 0.8
     y: 0.32
-  straight_L7p5_N2_CSstrip_WNone_PTNone_51083_20000_A90:
+  straight_L7p5_N2_CSstri_ff912837_51083_20000_A90:
     rotation: 90
     x: 5
     y: 0.16
-  straight_L9_N2_CSstrip_WNone_PTNone_-3250_29000_A270:
+  straight_L9_N2_CSstrip__f75d6d06_-3250_29000_A270:
     rotation: 270
     x: 0.6
     y: 0.32
-  straight_L9_N2_CSstrip_WNone_PTNone_53250_20000_A90:
+  straight_L9_N2_CSstrip__f75d6d06_53250_20000_A90:
     rotation: 90
     x: 5.2
     y: 0.16
 ports:
-  E0: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,W0
-  E1: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,W1
-  E2: free_propagation_region_output_W10_W20_L20_WW0p5_I3_O10_CSstrip_50000_0_A90,W2
-  o1: free_propagation_region_input_W2_W20_L20_WW0p5_I1_O10_CSstrip_0_0_A90,o1
+  E0: free_propagation_region_b5e8dfe6_50000_0_A90,W0
+  E1: free_propagation_region_b5e8dfe6_50000_0_A90,W1
+  E2: free_propagation_region_b5e8dfe6_50000_0_A90,W2
+  o1: free_propagation_region_d147c716_0_0_A90,o1

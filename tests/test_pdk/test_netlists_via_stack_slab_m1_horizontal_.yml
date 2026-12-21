@@ -1,5 +1,5 @@
 instances:
-  compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S11_11_LM1_PTel_3b4a1fc1_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -14,7 +14,7 @@ instances:
       size:
       - 11
       - 11
-  compass_S11_11_LSLAB90_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S11_11_LSLAB90__13394806_0_0:
     component: gdsfactory.components.shapes.compass.compass
     settings:
       auto_rename_ports: true
@@ -29,7 +29,7 @@ instances:
       size:
       - 11
       - 11
-  via_S9_0p7_LVIA1_E1_P2_CP0_RP0_BLNone_BO0_BONone_0_-4000:
+  via_S9_0p7_LVIA1_E1_P2__495a1926_0_-4000:
     array:
       column_pitch: 2
       columns: 1
@@ -48,7 +48,7 @@ instances:
       size:
       - 9
       - 0.7
-  via_S9_0p7_LVIAC_E1_P2_CP0_RP0_BLNone_BO0_BONone_0_-4000:
+  via_S9_0p7_LVIAC_E1_P2__f8500c5c_0_-4000:
     array:
       column_pitch: 2
       columns: 1
@@ -69,20 +69,20 @@ instances:
       - 0.7
 nets: []
 placements:
-  compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S11_11_LM1_PTel_3b4a1fc1_0_0:
     x: 0
     y: 0.32
-  compass_S11_11_LSLAB90_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0:
+  compass_S11_11_LSLAB90__13394806_0_0:
     x: 0
     y: 0.48
-  via_S9_0p7_LVIA1_E1_P2_CP0_RP0_BLNone_BO0_BONone_0_-4000:
+  via_S9_0p7_LVIA1_E1_P2__495a1926_0_-4000:
     x: 0
     y: 0
-  via_S9_0p7_LVIAC_E1_P2_CP0_RP0_BLNone_BO0_BONone_0_-4000:
+  via_S9_0p7_LVIAC_E1_P2__f8500c5c_0_-4000:
     x: 0
     y: 0.16
 ports:
-  e1: compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e1
-  e2: compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e2
-  e3: compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e3
-  e4: compass_S11_11_LM1_PTelectrical_PI0_PO180_90_0_-90_ARPTrue_0_0,e4
+  e1: compass_S11_11_LM1_PTel_3b4a1fc1_0_0,e1
+  e2: compass_S11_11_LM1_PTel_3b4a1fc1_0_0,e2
+  e3: compass_S11_11_LM1_PTel_3b4a1fc1_0_0,e3
+  e4: compass_S11_11_LM1_PTel_3b4a1fc1_0_0,e4

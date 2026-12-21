@@ -1,9 +1,9 @@
 connections:
-  mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o1: straight_L5_N2_CScross_section_WNone_PTNone_-10000_0_A180,o1
-  mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o2: straight_L5_N2_CScross_section_WNone_PTNone_15500_625,o1
-  mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o3: straight_L5_N2_CScross_section_WNone_PTNone_15500_-625,o1
+  mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o1: straight_L5_N2_CScross__57171c1c_-10000_0_A180,o1
+  mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o2: straight_L5_N2_CScross__57171c1c_15500_625,o1
+  mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o3: straight_L5_N2_CScross__57171c1c_15500_-625,o1
 instances:
-  mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0:
+  mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0:
     component: gpdk.cells.mmis.mmi1x2
     settings:
       cross_section: strip
@@ -15,7 +15,7 @@ instances:
       width: 0
       width_mmi: 2.5
       width_taper: 1
-  straight_L5_N2_CScross_section_WNone_PTNone_-10000_0_A180:
+  straight_L5_N2_CScross__57171c1c_-10000_0_A180:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -30,13 +30,13 @@ instances:
           dbu_m: 1.0e-09
           domain: optical
           name: gdsfactory.cross_section.presets.strip
-          origin: gdsfactory.cross_section.presets.strip$caa795b1ca7aaafb
+          origin: gdsfactory.cross_section.presets.strip$202a4dd387190ab7
           radius_min: 3500
       length: 5
       npoints: 2
       port_type: null
       width: null
-  straight_L5_N2_CScross_section_WNone_PTNone_15500_-625:
+  straight_L5_N2_CScross__57171c1c_15500_-625:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -51,13 +51,13 @@ instances:
           dbu_m: 1.0e-09
           domain: optical
           name: gdsfactory.cross_section.presets.strip
-          origin: gdsfactory.cross_section.presets.strip$caa795b1ca7aaafb
+          origin: gdsfactory.cross_section.presets.strip$202a4dd387190ab7
           radius_min: 3500
       length: 5
       npoints: 2
       port_type: null
       width: null
-  straight_L5_N2_CScross_section_WNone_PTNone_15500_625:
+  straight_L5_N2_CScross__57171c1c_15500_625:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -72,34 +72,34 @@ instances:
           dbu_m: 1.0e-09
           domain: optical
           name: gdsfactory.cross_section.presets.strip
-          origin: gdsfactory.cross_section.presets.strip$caa795b1ca7aaafb
+          origin: gdsfactory.cross_section.presets.strip$202a4dd387190ab7
           radius_min: 3500
       length: 5
       npoints: 2
       port_type: null
       width: null
 nets:
-- p1: mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o1
-  p2: straight_L5_N2_CScross_section_WNone_PTNone_-10000_0_A180,o1
-- p1: mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o2
-  p2: straight_L5_N2_CScross_section_WNone_PTNone_15500_625,o1
-- p1: mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0,o3
-  p2: straight_L5_N2_CScross_section_WNone_PTNone_15500_-625,o1
+- p1: mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o1
+  p2: straight_L5_N2_CScross__57171c1c_-10000_0_A180,o1
+- p1: mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o2
+  p2: straight_L5_N2_CScross__57171c1c_15500_625,o1
+- p1: mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0,o3
+  p2: straight_L5_N2_CScross__57171c1c_15500_-625,o1
 placements:
-  mmi1x2_W0_WT1_LT10_LM5p5_WM2p5_GM0p25_CSstrip_Ttaper_Sstraight_0_0:
+  mmi1x2_W0_WT1_LT10_LM5p_deb92f98_0_0:
     x: 0.2
     y: 0
-  straight_L5_N2_CScross_section_WNone_PTNone_-10000_0_A180:
+  straight_L5_N2_CScross__57171c1c_-10000_0_A180:
     rotation: 180
     x: 0
     y: 0
-  straight_L5_N2_CScross_section_WNone_PTNone_15500_-625:
+  straight_L5_N2_CScross__57171c1c_15500_-625:
     x: 0.4
     y: 0
-  straight_L5_N2_CScross_section_WNone_PTNone_15500_625:
+  straight_L5_N2_CScross__57171c1c_15500_625:
     x: 0.4
     y: 0.16
 ports:
-  o1: straight_L5_N2_CScross_section_WNone_PTNone_-10000_0_A180,o2
-  o2: straight_L5_N2_CScross_section_WNone_PTNone_15500_625,o2
-  o3: straight_L5_N2_CScross_section_WNone_PTNone_15500_-625,o2
+  o1: straight_L5_N2_CScross__57171c1c_-10000_0_A180,o2
+  o2: straight_L5_N2_CScross__57171c1c_15500_625,o2
+  o3: straight_L5_N2_CScross__57171c1c_15500_-625,o2

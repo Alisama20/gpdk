@@ -1,5 +1,5 @@
 instances:
-  rectangle_S2_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_-18500_-11000:
+  rectangle_S2_22_LWG_CFa_a7269161_-18500_-11000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -13,7 +13,7 @@ instances:
       size:
       - 2
       - 22
-  rectangle_S2_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_16500_-11000:
+  rectangle_S2_22_LWG_CFa_a7269161_16500_-11000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -27,7 +27,7 @@ instances:
       size:
       - 2
       - 22
-  rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_-48500_-5000:
+  rectangle_S30_10_LWG_CF_2a7abb1f_-48500_-5000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -41,7 +41,7 @@ instances:
       size:
       - 30
       - 10
-  rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_18500_-5000:
+  rectangle_S30_10_LWG_CF_2a7abb1f_18500_-5000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -55,7 +55,7 @@ instances:
       size:
       - 30
       - 10
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_-11000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_-11000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -69,7 +69,7 @@ instances:
       size:
       - 30
       - 2
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_-3000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_-3000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -83,7 +83,7 @@ instances:
       size:
       - 30
       - 2
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_5000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_5000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -97,7 +97,7 @@ instances:
       size:
       - 30
       - 2
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_-7000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_-7000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -111,7 +111,7 @@ instances:
       size:
       - 30
       - 2
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_1000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_1000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -125,7 +125,7 @@ instances:
       size:
       - 30
       - 2
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_9000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_9000:
     component: gdsfactory.components.shapes.rectangle.rectangle
     settings:
       centered: false
@@ -141,36 +141,36 @@ instances:
       - 2
 nets: []
 placements:
-  rectangle_S2_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_-18500_-11000:
+  rectangle_S2_22_LWG_CFa_a7269161_-18500_-11000:
     x: 0.2
     y: 0
-  rectangle_S2_22_LWG_CFalse_PTelectrical_PO180_90_0_-90_16500_-11000:
+  rectangle_S2_22_LWG_CFa_a7269161_16500_-11000:
     x: 0.6
     y: 0
-  rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_-48500_-5000:
+  rectangle_S30_10_LWG_CF_2a7abb1f_-48500_-5000:
     x: 0
     y: 0.16
-  rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_18500_-5000:
+  rectangle_S30_10_LWG_CF_2a7abb1f_18500_-5000:
     x: 0.6
     y: 0.16
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_-11000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_-11000:
     x: 0.4
     y: 0
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_-3000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_-3000:
     x: 0.4
     y: 0.16
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-13500_5000:
+  rectangle_S30_2_LWG_CFa_352f3132_-13500_5000:
     x: 0.4
     y: 0.48
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_-7000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_-7000:
     x: 0.2
     y: 0.16
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_1000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_1000:
     x: 0.2
     y: 0.32
-  rectangle_S30_2_LWG_CFalse_PTelectrical_PO180_90_0_-90_-16500_9000:
+  rectangle_S30_2_LWG_CFa_352f3132_-16500_9000:
     x: 0.2
     y: 0.64
 ports:
-  left: rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_-48500_-5000,e1
-  right: rectangle_S30_10_LWG_CFalse_PTelectrical_PO180_90_0_-90_18500_-5000,e3
+  left: rectangle_S30_10_LWG_CF_2a7abb1f_-48500_-5000,e1
+  right: rectangle_S30_10_LWG_CF_2a7abb1f_18500_-5000,e3

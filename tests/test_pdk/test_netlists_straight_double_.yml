@@ -1,5 +1,5 @@
 instances:
-  straight_L20_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L20_N2_CSstrip_d612cb93_0_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -28,7 +28,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L20_N2_CSstrip_WNone_PTNone_0_1250:
+  straight_L20_N2_CSstrip_d612cb93_0_1250:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -59,14 +59,14 @@ instances:
       width: null
 nets: []
 placements:
-  straight_L20_N2_CSstrip_WNone_PTNone_0_0:
+  straight_L20_N2_CSstrip_d612cb93_0_0:
     x: 0
     y: 0
-  straight_L20_N2_CSstrip_WNone_PTNone_0_1250:
+  straight_L20_N2_CSstrip_d612cb93_0_1250:
     x: 0
     y: 0.16
 ports:
-  o1: straight_L20_N2_CSstrip_WNone_PTNone_0_0,o1
-  o2: straight_L20_N2_CSstrip_WNone_PTNone_0_1250,o1
-  o3: straight_L20_N2_CSstrip_WNone_PTNone_0_1250,o2
-  o4: straight_L20_N2_CSstrip_WNone_PTNone_0_0,o2
+  o1: straight_L20_N2_CSstrip_d612cb93_0_0,o1
+  o2: straight_L20_N2_CSstrip_d612cb93_0_1250,o1
+  o3: straight_L20_N2_CSstrip_d612cb93_0_1250,o2
+  o4: straight_L20_N2_CSstrip_d612cb93_0_0,o2

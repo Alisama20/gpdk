@@ -1,8 +1,8 @@
 connections:
-  coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o2: dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_-10010_2350_A180,o1
-  coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o3: dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_10110_2350,o1
+  coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o2: dbr_W0p45_W0p55_L0p159__60416f4c_-10010_2350_A180,o1
+  coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o3: dbr_W0p45_W0p55_L0p159__60416f4c_10110_2350,o1
 instances:
-  coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0:
+  coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0:
     component: gpdk.cells.couplers.coupler
     settings:
       allow_min_radius_violation: false
@@ -33,7 +33,7 @@ instances:
       dy: 4
       gap: 0.2
       length: 0.1
-  dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_-10010_2350_A180:
+  dbr_W0p45_W0p55_L0p159__60416f4c_-10010_2350_A180:
     component: gpdk.cells.filters.dbr
     settings:
       cross_section: strip
@@ -43,7 +43,7 @@ instances:
       straight_length: 0.01
       w1: 0.45
       w2: 0.55
-  dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_10110_2350:
+  dbr_W0p45_W0p55_L0p159__60416f4c_10110_2350:
     component: gpdk.cells.filters.dbr
     settings:
       cross_section: strip
@@ -54,21 +54,21 @@ instances:
       w1: 0.45
       w2: 0.55
 nets:
-- p1: coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o2
-  p2: dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_-10010_2350_A180,o1
-- p1: coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o3
-  p2: dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_10110_2350,o1
+- p1: coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o2
+  p2: dbr_W0p45_W0p55_L0p159__60416f4c_-10010_2350_A180,o1
+- p1: coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o3
+  p2: dbr_W0p45_W0p55_L0p159__60416f4c_10110_2350,o1
 placements:
-  coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0:
+  coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0:
     x: 0.2
     y: 0
-  dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_-10010_2350_A180:
+  dbr_W0p45_W0p55_L0p159__60416f4c_-10010_2350_A180:
     rotation: 180
     x: 0
     y: 0
-  dbr_W0p45_W0p55_L0p159_L0p159_N10_SL0p01_CSstrip_10110_2350:
+  dbr_W0p45_W0p55_L0p159__60416f4c_10110_2350:
     x: 0.4
     y: 0
 ports:
-  o1: coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o1
-  o2: coupler_G0p2_L0p1_D4_D10_CSstrip_AMRVFalse_Bbend_s_0_0,o4
+  o1: coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o1
+  o2: coupler_G0p2_L0p1_D4_D1_8d8abc3f_0_0,o4

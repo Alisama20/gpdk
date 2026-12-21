@@ -1,6 +1,6 @@
 instances:
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_-16971_A45_M
-  : component: gpdk.cells.bends.bezier
+  bezier_CP2p828_2p828_17_b8950aa3_-45255_-16971_A45_M:
+    component: gpdk.cells.bends.bezier
     settings:
       allow_min_radius_violation: false
       bend_radius_error_type: null
@@ -41,8 +41,8 @@ instances:
       width: null
       width_function: null
       with_manhattan_facing_angles: true
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_16971_A315
-  : component: gpdk.cells.bends.bezier
+  bezier_CP2p828_2p828_17_b8950aa3_-45255_16971_A315:
+    component: gpdk.cells.bends.bezier
     settings:
       allow_min_radius_violation: false
       bend_radius_error_type: null
@@ -83,8 +83,8 @@ instances:
       width: null
       width_function: null
       with_manhattan_facing_angles: true
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_-16971_A135
-  : component: gpdk.cells.bends.bezier
+  bezier_CP2p828_2p828_17_b8950aa3_45255_-16971_A135:
+    component: gpdk.cells.bends.bezier
     settings:
       allow_min_radius_violation: false
       bend_radius_error_type: null
@@ -125,8 +125,8 @@ instances:
       width: null
       width_function: null
       with_manhattan_facing_angles: true
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_16971_A225_M
-  : component: gpdk.cells.bends.bezier
+  bezier_CP2p828_2p828_17_b8950aa3_45255_16971_A225_M:
+    component: gpdk.cells.bends.bezier
     settings:
       allow_min_radius_violation: false
       bend_radius_error_type: null
@@ -169,26 +169,26 @@ instances:
       with_manhattan_facing_angles: true
 nets: []
 placements:
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_-16971_A45_M
-  : mirror: true
+  bezier_CP2p828_2p828_17_b8950aa3_-45255_-16971_A45_M:
+    mirror: true
     rotation: 45
     x: 0
     y: 0
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_16971_A315
-  : rotation: 315
+  bezier_CP2p828_2p828_17_b8950aa3_-45255_16971_A315:
+    rotation: 315
     x: 0
     y: 0.16
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_-16971_A135
-  : rotation: 135
+  bezier_CP2p828_2p828_17_b8950aa3_45255_-16971_A135:
+    rotation: 135
     x: 0.2
     y: 0
-  ? bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_16971_A225_M
-  : mirror: true
+  bezier_CP2p828_2p828_17_b8950aa3_45255_16971_A225_M:
+    mirror: true
     rotation: 225
     x: 0.2
     y: 0.16
 ports:
-  o1: bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_-16971_A135,o1
-  o2: bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_-16971_A45_M,o1
-  o3: bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_45255_16971_A225_M,o1
-  o4: bezier_CP2p828_2p828_17p256_17p366_30p858_20p027_40_20_N101_WMFATrue_SA45_EA0_CSstrip_BRETNone_AMRVFalse_WNone_WFNone_-45255_16971_A315,o1
+  o1: bezier_CP2p828_2p828_17_b8950aa3_45255_-16971_A135,o1
+  o2: bezier_CP2p828_2p828_17_b8950aa3_-45255_-16971_A45_M,o1
+  o3: bezier_CP2p828_2p828_17_b8950aa3_45255_16971_A225_M,o1
+  o4: bezier_CP2p828_2p828_17_b8950aa3_-45255_16971_A315,o1

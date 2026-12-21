@@ -1,5 +1,5 @@
 instances:
-  taper_L150_W0p5_W11_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0:
+  taper_L150_W0p5_W11_L_P_d8cdfa61_0_0:
     component: gpdk.cells.tapers.taper
     settings:
       cross_section:
@@ -39,8 +39,8 @@ instances:
       with_two_ports: true
 nets: []
 placements:
-  taper_L150_W0p5_W11_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0:
+  taper_L150_W0p5_W11_L_P_d8cdfa61_0_0:
     x: 0
     y: 0
 ports:
-  o1: taper_L150_W0p5_W11_L_PNone_WTPTrue_CSstrip_PNo1_o2_PToptical_optical_WBTrue_0_0,o1
+  o1: taper_L150_W0p5_W11_L_P_d8cdfa61_0_0,o1

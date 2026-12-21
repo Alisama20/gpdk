@@ -1,5 +1,5 @@
 instances:
-  mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0:
+  mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0:
     component: gpdk.cells.mzis.mzi2x2_2x2
     settings:
       combiner:
@@ -34,11 +34,11 @@ instances:
       with_splitter: true
 nets: []
 placements:
-  mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0:
+  mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0:
     x: 0
     y: 0
 ports:
-  o1: mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0,o1
-  o2: mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0,o2
-  o3: mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0,o3
-  o4: mzi2x2_2x2_DL10_LY2_CSstrip_Smmi2x2_Cmmi2x2_WSTrue_0_0,o4
+  o1: mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0,o1
+  o2: mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0,o2
+  o3: mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0,o3
+  o4: mzi2x2_2x2_DL10_LY2_CSs_0dd91096_0_0,o4

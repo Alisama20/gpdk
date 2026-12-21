@@ -1,5 +1,5 @@
 instances:
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_0_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_0_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -28,7 +28,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1272_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1272_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -57,7 +57,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1590_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1590_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -86,7 +86,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1908_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1908_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -115,7 +115,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2226_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2226_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -144,7 +144,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2544_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2544_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -173,7 +173,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2862_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2862_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -202,7 +202,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_318_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_318_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -231,7 +231,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_636_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_636_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -260,7 +260,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_954_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_954_0:
     component: gpdk.cells.filters.dbr_cell
     settings:
       cross_section:
@@ -289,7 +289,7 @@ instances:
       l2: 0.159
       w1: 0.45
       w2: 0.55
-  straight_L0p01_N2_CSstrip_WNone_PTNone_0_0_A180:
+  straight_L0p01_N2_CSstr_7da54e96_0_0_A180:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -318,7 +318,7 @@ instances:
       npoints: 2
       port_type: null
       width: null
-  straight_L0p01_N2_CSstrip_WNone_PTNone_3180_0:
+  straight_L0p01_N2_CSstr_7da54e96_3180_0:
     component: gpdk.cells.waveguides.straight
     settings:
       cross_section:
@@ -349,42 +349,42 @@ instances:
       width: null
 nets: []
 placements:
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_0_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_0_0:
     x: 0
     y: 0
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1272_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1272_0:
     x: 0
     y: 0.16
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1590_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1590_0:
     x: 0
     y: 0.32
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_1908_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_1908_0:
     x: 0
     y: 0.48
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2226_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2226_0:
     x: 0
     y: 0.64
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2544_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2544_0:
     x: 0
     y: 0.8
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_2862_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_2862_0:
     x: 0
     y: 0.96
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_318_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_318_0:
     x: 0
     y: 1.12
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_636_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_636_0:
     x: 0
     y: 1.28
-  dbr_cell_W0p45_W0p55_L0p159_L0p159_CSstrip_954_0:
+  dbr_cell_W0p45_W0p55_L0_7e7a6532_954_0:
     x: 0
     y: 1.44
-  straight_L0p01_N2_CSstrip_WNone_PTNone_0_0_A180:
+  straight_L0p01_N2_CSstr_7da54e96_0_0_A180:
     rotation: 180
     x: 0
     y: 1.6
-  straight_L0p01_N2_CSstrip_WNone_PTNone_3180_0:
+  straight_L0p01_N2_CSstr_7da54e96_3180_0:
     x: 0
     y: 1.76
 ports:
-  o1: straight_L0p01_N2_CSstrip_WNone_PTNone_0_0_A180,o2
+  o1: straight_L0p01_N2_CSstr_7da54e96_0_0_A180,o2

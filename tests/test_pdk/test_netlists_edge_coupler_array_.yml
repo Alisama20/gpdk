@@ -1,5 +1,5 @@
 instances:
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_0:
+  edge_coupler_silicon_L1_ed05971c_0_0:
     component: gpdk.cells.edge_couplers.edge_coupler_silicon
     settings:
       cross_section: strip
@@ -13,7 +13,7 @@ instances:
       width1: 0.5
       width2: 0.2
       with_two_ports: true
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_127000:
+  edge_coupler_silicon_L1_ed05971c_0_127000:
     component: gpdk.cells.edge_couplers.edge_coupler_silicon
     settings:
       cross_section: strip
@@ -27,7 +27,7 @@ instances:
       width1: 0.5
       width2: 0.2
       with_two_ports: true
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_254000:
+  edge_coupler_silicon_L1_ed05971c_0_254000:
     component: gpdk.cells.edge_couplers.edge_coupler_silicon
     settings:
       cross_section: strip
@@ -41,7 +41,7 @@ instances:
       width1: 0.5
       width2: 0.2
       with_two_ports: true
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_381000:
+  edge_coupler_silicon_L1_ed05971c_0_381000:
     component: gpdk.cells.edge_couplers.edge_coupler_silicon
     settings:
       cross_section: strip
@@ -55,7 +55,7 @@ instances:
       width1: 0.5
       width2: 0.2
       with_two_ports: true
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_508000:
+  edge_coupler_silicon_L1_ed05971c_0_508000:
     component: gpdk.cells.edge_couplers.edge_coupler_silicon
     settings:
       cross_section: strip
@@ -69,7 +69,7 @@ instances:
       width1: 0.5
       width2: 0.2
       with_two_ports: true
-  text_rectangular_T1_S10_P0_0_Jleft_LWG_LNone_FNone_10000_20000:
+  text_rectangular_T1_S10_d71b3dbf_10000_20000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -81,7 +81,7 @@ instances:
       - 0
       size: 10
       text: '1'
-  text_rectangular_T2_S10_P0_0_Jleft_LWG_LNone_FNone_10000_147000:
+  text_rectangular_T2_S10_37159ac0_10000_147000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -93,7 +93,7 @@ instances:
       - 0
       size: 10
       text: '2'
-  text_rectangular_T3_S10_P0_0_Jleft_LWG_LNone_FNone_10000_274000:
+  text_rectangular_T3_S10_6029e1b1_10000_274000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -105,7 +105,7 @@ instances:
       - 0
       size: 10
       text: '3'
-  text_rectangular_T4_S10_P0_0_Jleft_LWG_LNone_FNone_10000_401000:
+  text_rectangular_T4_S10_44eeea2a_10000_401000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -117,7 +117,7 @@ instances:
       - 0
       size: 10
       text: '4'
-  text_rectangular_T5_S10_P0_0_Jleft_LWG_LNone_FNone_10000_528000:
+  text_rectangular_T5_S10_43f1f383_10000_528000:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -131,39 +131,39 @@ instances:
       text: '5'
 nets: []
 placements:
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_0:
+  edge_coupler_silicon_L1_ed05971c_0_0:
     x: 0
     y: 0
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_127000:
+  edge_coupler_silicon_L1_ed05971c_0_127000:
     x: 0
     y: 0.32
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_254000:
+  edge_coupler_silicon_L1_ed05971c_0_254000:
     x: 0
     y: 0.64
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_381000:
+  edge_coupler_silicon_L1_ed05971c_0_381000:
     x: 0
     y: 0.96
-  edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_508000:
+  edge_coupler_silicon_L1_ed05971c_0_508000:
     x: 0
     y: 1.28
-  text_rectangular_T1_S10_P0_0_Jleft_LWG_LNone_FNone_10000_20000:
+  text_rectangular_T1_S10_d71b3dbf_10000_20000:
     x: 0
     y: 0.16
-  text_rectangular_T2_S10_P0_0_Jleft_LWG_LNone_FNone_10000_147000:
+  text_rectangular_T2_S10_37159ac0_10000_147000:
     x: 0
     y: 0.48
-  text_rectangular_T3_S10_P0_0_Jleft_LWG_LNone_FNone_10000_274000:
+  text_rectangular_T3_S10_6029e1b1_10000_274000:
     x: 0
     y: 0.8
-  text_rectangular_T4_S10_P0_0_Jleft_LWG_LNone_FNone_10000_401000:
+  text_rectangular_T4_S10_44eeea2a_10000_401000:
     x: 0
     y: 1.12
-  text_rectangular_T5_S10_P0_0_Jleft_LWG_LNone_FNone_10000_528000:
+  text_rectangular_T5_S10_43f1f383_10000_528000:
     x: 0
     y: 1.44
 ports:
-  o1: edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_0,o1
-  o2: edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_127000,o1
-  o3: edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_254000,o1
-  o4: edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_381000,o1
-  o5: edge_coupler_silicon_L100_W0p5_W0p2_CSstrip_PNo1_o2_PToptical_edge_coupler_WTPTrue_0_508000,o1
+  o1: edge_coupler_silicon_L1_ed05971c_0_0,o1
+  o2: edge_coupler_silicon_L1_ed05971c_0_127000,o1
+  o3: edge_coupler_silicon_L1_ed05971c_0_254000,o1
+  o4: edge_coupler_silicon_L1_ed05971c_0_381000,o1
+  o5: edge_coupler_silicon_L1_ed05971c_0_508000,o1

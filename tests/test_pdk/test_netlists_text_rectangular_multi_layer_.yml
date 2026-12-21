@@ -1,17 +1,5 @@
 instances:
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LM1_LNone_FNone_0_0:
-    component: gpdk.cells.texts.text_rectangular
-    settings:
-      font: null
-      justify: left
-      layer: M1
-      layers: null
-      position:
-      - 0
-      - 0
-      size: 10
-      text: abcd
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LM2_LNone_FNone_0_0:
+  text_rectangular_Tabcd__116ec657_0_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -23,7 +11,19 @@ instances:
       - 0
       size: 10
       text: abcd
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LMTOP_LNone_FNone_0_0:
+  text_rectangular_Tabcd__722594aa_0_0:
+    component: gpdk.cells.texts.text_rectangular
+    settings:
+      font: null
+      justify: left
+      layer: M1
+      layers: null
+      position:
+      - 0
+      - 0
+      size: 10
+      text: abcd
+  text_rectangular_Tabcd__eadf92aa_0_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -35,7 +35,7 @@ instances:
       - 0
       size: 10
       text: abcd
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LWG_LNone_FNone_0_0:
+  text_rectangular_Tabcd__ffd962d6_0_0:
     component: gpdk.cells.texts.text_rectangular
     settings:
       font: null
@@ -49,16 +49,16 @@ instances:
       text: abcd
 nets: []
 placements:
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LM1_LNone_FNone_0_0:
+  text_rectangular_Tabcd__116ec657_0_0:
     x: 0
     y: 0
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LM2_LNone_FNone_0_0:
+  text_rectangular_Tabcd__722594aa_0_0:
     x: 0
     y: 0.16
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LMTOP_LNone_FNone_0_0:
+  text_rectangular_Tabcd__eadf92aa_0_0:
     x: 0
     y: 0.32
-  text_rectangular_Tabcd_S10_P0_0_Jleft_LWG_LNone_FNone_0_0:
+  text_rectangular_Tabcd__ffd962d6_0_0:
     x: 0
     y: 0.48
 ports: {}
