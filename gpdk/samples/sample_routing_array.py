@@ -6,10 +6,10 @@ A* bundle routing and corners bundle routing.
 
 from functools import partial
 
-import doroutes as dr
 import gdsfactory as gf
 
 from gpdk import PDK
+from gpdk._optional import require_module
 
 
 def _pad_arrays() -> gf.Component:
@@ -34,6 +34,7 @@ def sample_routing_array_astar() -> gf.Component:
 
     Routes on the metal-routing cross-section using wire_corner bends.
     """
+    dr = require_module("doroutes", extra="routing")
     c = _pad_arrays()
     ports1 = [p for p in c.ports if p.name in ["e1", "e2", "e3"]]
     ports2 = [p for p in c.ports if p.name in ["e4", "e5", "e6"]]
@@ -58,6 +59,7 @@ def sample_routing_array_corners() -> gf.Component:
     Routes through four absolute corner points producing a Z-shaped
     detour around the centre of the layout.
     """
+    dr = require_module("doroutes", extra="routing")
     c = _pad_arrays()
     ports1 = [p for p in c.ports if p.name in ["e1", "e2", "e3"]]
     ports2 = [p for p in c.ports if p.name in ["e4", "e5", "e6"]]

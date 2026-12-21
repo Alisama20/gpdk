@@ -13,8 +13,9 @@ from .waveguides import *
 
 try:
     import circulax  # noqa: F401
-except ImportError:
-    pass
+except ModuleNotFoundError as error:
+    if error.name != "circulax":
+        raise
 else:
     from .active import *
 

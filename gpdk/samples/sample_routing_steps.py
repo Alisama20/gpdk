@@ -6,8 +6,9 @@ one-axis step. The same step recipe works at any placement, making it
 natural for reusable routing patterns.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -17,6 +18,7 @@ def sample_routing_steps() -> gf.Component:
     Mixes relative moves (dx, dy) and absolute anchors (x, y) to
     route between two straights.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
 
     wg_in = c << gf.c.straight(length=1, width=1)

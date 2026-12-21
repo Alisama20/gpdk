@@ -5,8 +5,9 @@ wires converge onto a single bundle line, then routes that bundle
 through user-specified corners or steps.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -16,6 +17,7 @@ def sample_routing_bundle_from_corners() -> gf.Component:
     Routes through a Z-shape detour via four corners, going south
     at x=50, east at y=30, north at x=80 back to the output bundle line.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame2(transition="ew", add_frame=True)
     c.add_ports(ref)
@@ -44,6 +46,7 @@ def sample_routing_bundle_from_steps() -> gf.Component:
     Same Z-shape detour expressed as relative moves from the bundle
     exit.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame2(transition="ew", add_frame=True)
     c.add_ports(ref)

@@ -47,6 +47,23 @@ def main():
                 "sample_routing_ai_path_length_finetune",
             )
         ]
+        for name in (
+            "sample_routing_array",
+            "sample_routing_astar",
+            "sample_routing_astar_bundle",
+            "sample_routing_bundle_comparison",
+            "sample_routing_bundle_from_corners",
+            "sample_routing_circuit_from_netlist",
+            "sample_routing_corners",
+            "sample_routing_discretization",
+            "sample_routing_fan_in",
+            "sample_routing_fan_in_out",
+            "sample_routing_gf_route_bundle",
+            "sample_routing_steps",
+            "test_1x16_switch",
+        ):
+            import_module(f"gpdk.samples.{name}")
+        assert not {"doroutes", "playdough", "jax"} & sys.modules.keys()
         for feature in (
             gpdk.get_models,
             add_bundle_astar,

@@ -284,16 +284,28 @@
     {
       "command": "uv run --locked --extra dev pre-commit run --all-files",
       "result": "pass after formatting; rerun before commit"
+    },
+    {
+      "command": "python -I tools/packaging/check_install.py --va in final wheel core/VA consumer",
+      "result": "pass after final optional-import audit: all 13 doroutes samples and three playdough samples import without loading optional dependencies; explicit missing features give installation guidance"
+    },
+    {
+      "command": "python -I -m unittest discover -s packages/gpdk-py-models/tests -v in final full wheel consumer",
+      "result": "8 tests; 7 passed; 1 skipped because Circulax is installed (absence-only error-guidance check)"
+    },
+    {
+      "command": "python -I -m unittest discover -s packages/gpdk-py-models/tests -v in separate standalone Python-model wheel consumer without Circulax/layout",
+      "result": "8 tests; 5 passed; 3 skipped because active extra is absent; missing-extra error guidance and pip check pass"
     }
   ],
   "date": "2026-12-22",
   "distributions": {
     "gpdk-0.0.4-py3-none-any.whl": "33b1c4b645453b2a9827121e2f9877cb6ca3e574300f1e783885e349f5f24ee9",
     "gpdk-0.0.4.tar.gz": "521103c3e1cc839cb0b40b3b5a8523f0d3b37cb9f006088ce1c339036c52efeb",
-    "gpdk_core-0.0.4-py3-none-any.whl": "42cc3512ef99709a57500d7a3ef02193c6e223b32f69637e5fd3462e45343184",
-    "gpdk_core-0.0.4.tar.gz": "e4ff2848732d281144715bd6b88818c01823bad3ae02f8f0e0765630145ded46",
-    "gpdk_py_models-0.0.4-py3-none-any.whl": "eb57c9d9d93801bbe7c68f28e4bab427b648af0ed6599114437bd371e9e25bc2",
-    "gpdk_py_models-0.0.4.tar.gz": "561e9dbdd5e1fe30cdc5c6c7358aa34e95951415394d6349563d18222a1f92db",
+    "gpdk_core-0.0.4-py3-none-any.whl": "e98d53e135b8e1a55cd0626806534a48a941986bdfdb2060e15a0d85cd01c1aa",
+    "gpdk_core-0.0.4.tar.gz": "1b7549fa037f674d7618f19c45a4e0c631f0dd4ae4831c6f30228c41de79e288",
+    "gpdk_py_models-0.0.4-py3-none-any.whl": "847c5d8478504d3d5e92f93ab29f20a582621a403328b6c4acf5b42db7b79fde",
+    "gpdk_py_models-0.0.4.tar.gz": "26061a3a46e109b2e791caa5a1d11c3d93812a737446c8d3f777008c2157d103",
     "gpdk_va_models-0.0.4-py3-none-manylinux_2_34_x86_64.whl": "fe96e40169692fa7c0161454be7e29a1e838b63069c25d0d856166c0e2ba5776"
   },
   "independent_simplify_review": {
@@ -301,7 +313,8 @@
       "pip ownership migration documented and approved by user",
       "BOSDI namespace packaging supports editable/source imports",
       "routing samples defer optional imports and give installation guidance",
-      "runtime ownership checked by wheel smoke; unused adapter packaging branches removed"
+      "runtime ownership checked by wheel smoke; unused adapter packaging branches removed",
+      "All older doroutes samples now load routing lazily; standalone active-model error guidance tested with and without Circulax; broken transitive imports propagate"
     ],
     "result": "no remaining concrete blockers after fixes",
     "reviewer": "separate simplify_review agent"
@@ -599,7 +612,7 @@
       "widgetsnbextension": "4.0.16"
     }
   },
-  "source_integrity": "No changes to model sources, catalog, builder or compiler pin; reused exact qualified canonical pack bytes.",
+  "source_integrity": "No changes to Verilog-A model sources, catalog, builder or compiler pin; Python model equations unchanged; reused exact qualified canonical pack bytes.",
   "timezone": "Europe/Stockholm",
   "versions": {
     "gpdk": "0.0.4",

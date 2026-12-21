@@ -5,8 +5,9 @@ The A* router projects everything onto a uniform grid. ``grid_unit``
 produce boxier paths; finer grids hug obstacles closely.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -16,6 +17,7 @@ def sample_routing_discretization_coarse() -> gf.Component:
     Exactly half the 5 um bend radius (the coarsest the router
     accepts). The path looks blocky with limited freedom per step.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
 
     wg_in = c << gf.c.straight(length=1, width=1)
@@ -45,6 +47,7 @@ def sample_routing_discretization_fine() -> gf.Component:
     A twentieth of the bend radius. The path hugs obstacles closely
     and takes a more compact route.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
 
     wg_in = c << gf.c.straight(length=1, width=1)

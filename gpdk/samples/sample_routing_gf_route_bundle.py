@@ -4,8 +4,9 @@ Routes the same frame layout using doroutes add_route_from_steps and
 gdsfactory's built-in route_bundle for comparison.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -15,6 +16,7 @@ def sample_routing_gf_route_bundle_steps() -> gf.Component:
     Each port pair is routed individually with computed step offsets
     based on port positions and spacing.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.routing_frame()
     c.add_ports(ref)
@@ -54,6 +56,7 @@ def sample_routing_gf_route_bundle_steps() -> gf.Component:
 @gf.cell(tags=["routing"])
 def sample_routing_gf_route_bundle_builtin() -> gf.Component:
     """Route a frame using gdsfactory's built-in route_bundle."""
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.routing_frame()
     c.add_ports(ref)

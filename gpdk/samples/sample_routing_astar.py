@@ -5,8 +5,9 @@ to another while avoiding collision layers, with control over grid
 resolution and clearance.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -17,6 +18,7 @@ def sample_routing_astar() -> gf.Component:
     obstacles in between. A* finds a path on the WG layer that
     doesn't cross any of those obstacles.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
 
     wg_in = c << gf.c.straight(length=1, width=1)

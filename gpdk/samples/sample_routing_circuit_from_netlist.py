@@ -6,9 +6,9 @@ the PDK, then uses it declaratively in YAML netlists via
 """
 
 import gdsfactory as gf
-from doroutes import add_bundle_astar
 
 from gpdk import PDK
+from gpdk.routing_strategies import add_bundle_astar
 
 PDK.routing_strategies["doroute_astar"] = add_bundle_astar
 

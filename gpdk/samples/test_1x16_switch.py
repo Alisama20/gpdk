@@ -5,12 +5,12 @@ __all__ = ["switch_nxn", "switch_nxn_with_fiber_array"]
 from functools import partial
 
 import gdsfactory as gf
-from doroutes import make_pin
 from gdsfactory.typings import ComponentSpec, CrossSectionSpec, Spacing
 
+from gpdk._optional import require_module
 from gpdk.cells.containers import array, splitter_tree
 from gpdk.cells.mzis import mzi1x2_2x2
-from gpdk.routing_3d import GPDK_CONFIG, route_bundle_3d, via_m2_m3  # noqa: F401
+from gpdk.routing_strategies import route_bundle_3d
 
 _mzi1x2_2x2 = partial(
     mzi1x2_2x2,
@@ -75,6 +75,7 @@ def switch_nxn_with_fiber_array(
         cross_section_metal: metal cross section for electrical routing.
         noutputs: number of outputs.
     """
+    make_pin = require_module("doroutes", extra="routing").make_pin
     c = gf.Component()
 
     switch = c << switch_nxn(
