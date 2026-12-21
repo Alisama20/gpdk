@@ -8,17 +8,20 @@ requires non-empty geometry so an empty schematic cannot pass.
 gdsfactory 10's ``from_yaml`` turns a routing strategy that raises (or that it cannot
 find) into a ``UserWarning`` "Routing failed for ..." and skips the route, so a
 schematic whose routes are all missing still yields instances. The test therefore
-passes the PDK's strategies in explicitly (a ``Pdk`` value is not consulted for them)
-and fails on any such warning (docs/adr/0002-gdsfactory-10.md, item 8).
+reads through ``gpdk.from_yaml``, which passes the PDK's strategies in explicitly, and
+fails on any such warning (docs/adr/0002-gdsfactory-10.md, item 8). It also reads
+inside gpdk's build, the workaround for gdsfactory#5199 (``gpdk/_from_yaml.py``).
 """
 
 from __future__ import annotations
 
 import importlib.util
+import os
 import pathlib
+import subprocess
+import sys
 import warnings
 
-import gdsfactory as gf
 import pytest
 import yaml
 
@@ -125,9 +128,8 @@ def test_sample_schematic_builds(path: pathlib.Path) -> None:
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        component = gf.read.from_yaml(
-            str(path), routing_strategies=gpdk.PDK.routing_strategies
-        )
+        # gpdk.from_yaml reads inside gpdk's build: the workaround for gdsfactory#5199
+        component = gpdk.from_yaml(str(path))
     failed = [str(w.message) for w in caught if "Routing failed" in str(w.message)]
     assert not failed, f"{path.name}: routes were skipped: {failed}"
 
@@ -135,6 +137,53 @@ def test_sample_schematic_builds(path: pathlib.Path) -> None:
         assert component.insts or component.get_polygons(), (
             f"{path.name} built no nested references or polygons"
         )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="gdsfactory#5199: from_yaml outside a build of the cells' technology "
+    "has no realization to compose (gpdk.from_yaml is the workaround)",
+)
+def test_from_yaml_without_build_scope_5199() -> None:
+    """The bare reader fails on a schematic of gpdk cells; ``gpdk.from_yaml`` does not.
+
+    Run in a fresh interpreter, as a script would: inside this pytest process the bare
+    reader succeeds (the process-wide store state differs; ``plan-gf10/NOTES.md``),
+    so an in-process check would be an XPASS today.
+
+    When this XPASSes, gdsfactory has fixed the issue: remove ``gpdk/_from_yaml.py``
+    and this test, and call ``gf.read.from_yaml`` again.
+    """
+    code = (
+        "import gdsfactory as gf, gpdk\n"
+        f"gf.read.from_yaml({str(SAMPLES / 'lvs_pass.pic.yml')!r}, "
+        "routing_strategies=gpdk.PDK.routing_strategies)\n"
+    )
+    root = SAMPLES.parent.parent
+    pythonpath = os.pathsep.join(
+        part for part in (str(root), os.environ.get("PYTHONPATH", "")) if part
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=root,
+        env={**os.environ, "PYTHONPATH": pythonpath},
+        capture_output=True,
+        text=True,
+        timeout=280,
+        check=False,
+    )
+    last = proc.stderr.strip().splitlines()[-1:] or [""]
+    if proc.returncode != 0 and "has no realization" not in proc.stderr:
+        # a real failure, not the known one
+        pytest.fail(f"the script failed for another reason: {last[0]}")
+    assert proc.returncode == 0, last[0]
+
+
+def test_gpdk_from_yaml_builds_a_pad_sample() -> None:
+    """``gpdk.from_yaml`` builds a pad schematic with its route, inside gpdk's build."""
+    component = gpdk.from_yaml(SAMPLES / "lvs_pass.pic.yml")
+    assert len(component.insts) >= 4
 
 
 # Size (width, height in um) of the two transceiver samples as built on gdsfactory 10.

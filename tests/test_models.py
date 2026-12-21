@@ -59,7 +59,8 @@ def test_model_cell_links_name_existing_cells():
     } <= set(linked)
     for name, cells in linked.items():
         assert cells == (f"{gpdk.PDK.cells[name].__module__}.{name}",), name
-        assert cells[0] in gpdk.PDK.cells, name
+        # PDK.cells is keyed by leaf name; the link is the qualified name
+        assert cells[0].rsplit(".", 1)[-1] in gpdk.PDK.cells, name
 
 
 def test_declared_model_matches_the_direct_model():

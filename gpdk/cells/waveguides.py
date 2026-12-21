@@ -9,7 +9,6 @@ from __future__ import annotations
 import collections.abc
 import functools
 
-import gdsfactory
 import gdsfactory as gf
 from gdsfactory import components as _components
 from gdsfactory.typings import *  # noqa: F403
@@ -215,7 +214,7 @@ def crossing_linear_taper(
 
 @gf.cell
 def straight(
-    length: Annotated[float, gdsfactory.Range(1.0, 1000.0)] = 10.0,
+    length: Annotated[float, "um"] = 10.0,
     npoints: int = 2,
     cross_section: CrossSection
     | str
@@ -1215,8 +1214,11 @@ def wire_corner45(
         with_corner90_ports: if True adds ports at 90 degrees.
 
     Notes:
-        A 45-degree chamfered metal corner of `radius`: in from the west at the
-        origin (`e1`), out to the north at `(radius, radius)` (`e2`).
+        A 45-degree chamfered metal corner of `radius` with squared ends: in
+        from the west at `(-d, 0)` (`e1`), out to the north at `(radius,
+        radius + d)` (`e2`), where `d` is `sqrt(2) * width` rounded to the 1 nm
+        grid. `with_corner90_ports=False` keeps the mitre, whose 45-degree tips
+        are the ports.
     """
     return _components.wire_corner45(
         radius=radius,

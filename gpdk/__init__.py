@@ -17,6 +17,7 @@ from gpdk import (
     models,
     tech,
 )
+from gpdk._from_yaml import from_yaml
 from gpdk.config import PATH
 from gpdk.material_cards import MATERIAL_CARDS
 from gpdk.models import declarations as _model_declarations  # noqa: F401
@@ -209,6 +210,7 @@ __all__ = [
     "activate_pdk",
     "cells",
     "config",
+    "from_yaml",
     "get_pdk",
     "models",
     "tech",

@@ -508,7 +508,10 @@ def _annotation_modules(spec: CellSpec) -> set[str]:
 
     gdsfactory 10 modules do not use postponed annotations, so ``inspect.signature``
     returns live objects and ``inspect.formatannotation`` renders a ``Callable`` as
-    ``collections.abc.Callable[...]`` and a ``Range`` as ``gdsfactory.Range(...)``.
+    ``collections.abc.Callable[...]``, and any other object with its dotted module
+    path (the ``Range`` of gdsfactory 9 was rendered as ``gdsfactory.Range(...)``; it is
+    gone in gdsfactory 10, whose ``Annotated`` metadata is a plain string such as
+    ``"um"``).
     ``render_module`` imports each module found here; ruff drops any import that
     turns out to be unused (the ``ruff check --fix`` pass in ``write_all``).
     """

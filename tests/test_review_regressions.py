@@ -1,5 +1,6 @@
 """Regression checks for the sample-to-PDK integration boundary."""
 
+import importlib
 import importlib.util
 import pathlib
 import subprocess
@@ -14,7 +15,13 @@ from gpdk import tech
 
 def test_routing_preserves_existing_keys():
     """Extending demo routing must retain every existing strategy."""
-    assert set(tech.routing_strategies) <= set(gpdk.PDK.routing_strategies)
+    assert set(tech.ROUTING_STRATEGY_NAMES) <= set(gpdk.PDK.routing_strategies)
+    # the technology names exactly the callables the kit carries, by dotted name
+    assert set(gpdk.TECH.routing_strategies) == set(gpdk.PDK.routing_strategies)
+    for key, dotted in gpdk.TECH.routing_strategies.items():
+        module, _, leaf = dotted.rpartition(".")
+        resolved = getattr(importlib.import_module(module), leaf)
+        assert resolved is gpdk.PDK.routing_strategies[key], key
 
 
 def test_route_bundle_accepts_schematic_nets():

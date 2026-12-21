@@ -495,7 +495,7 @@ def grating_coupler_elliptical_te(
     | dict[str, object]
     | collections.abc.Callable[..., CrossSection] = "strip",
 ) -> gf.Component:
-    r"""`grating_coupler_elliptical` for TE (its defaults).
+    r"""`grating_coupler_elliptical` for TE, its defaults (gdsfactory9's alias).
 
     Args:
         polarization: te or tm.
@@ -524,6 +524,12 @@ def grating_coupler_elliptical_te(
                    layer_slab |
             o1  ______________|
     ```
+
+    Notes:
+        gdsfactory9 makes this name the same object as
+        `grating_coupler_elliptical`. Here it is its own cell, so the
+        factory scan and the name lookup still find it: it draws what
+        `grating_coupler_elliptical` draws, under its own cell name.
     """
     return _components.grating_coupler_elliptical_te(
         polarization=polarization,

@@ -22,7 +22,7 @@ pytest.importorskip(
 import gdstk  # noqa: E402
 from kfnetlist import morphnet  # noqa: E402
 
-from gpdk import PDK, cells  # noqa: E402
+from gpdk import cells, from_yaml  # noqa: E402
 from gpdk.lvs.rules import DEFAULT_LVS_CONFIG  # noqa: E402
 
 CORPUS = Path(__file__).parent / "lvs_corpus"
@@ -67,10 +67,9 @@ def extracted_devices(
 @cache
 def corpus_component(name: str) -> gf.Component:
     """The gpdk layout of the corpus schematic *name*."""
-    # gdsfactory 10 does not look a Pdk's routing strategies up: pass them in.
-    return gf.read.from_yaml(
-        CORPUS / f"{name}.pic.yml", routing_strategies=PDK.routing_strategies
-    )
+    # gpdk.from_yaml passes gpdk's routing strategies and reads inside gpdk's build
+    # (workaround for gdsfactory#5199).
+    return from_yaml(CORPUS / f"{name}.pic.yml")
 
 
 # corpus layout -> extracted device classes and counts. The routes (straight, wire_corner, taper cells) and

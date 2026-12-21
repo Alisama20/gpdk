@@ -66,7 +66,10 @@ _MIN_ANNOTATED_CELLS = 47
 
 def _factory(name: str):
     """Return the GPDK cell function of the annotated cell ``name``."""
-    return PDK.cells[_TARGETS[name]]
+    # PDK.cells is keyed by leaf name; the annotation targets are qualified
+    factory = PDK.cells[name]
+    assert f"{factory.__module__}.{name}" == _TARGETS[name], name
+    return factory
 
 
 def _metadata(name: str) -> SimpleNamespace:
