@@ -36,8 +36,11 @@ active = [
 ]
 dev = [
   "jsondiff",
+  "mapbox-earcut",
   "pre-commit",
   "pytest",
+  "shapely",
+  "trimesh",
   "pytest-cov",
   "pytest-github-actions-annotate-failures",
   "pytest-randomly",

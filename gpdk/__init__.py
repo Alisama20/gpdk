@@ -77,6 +77,13 @@ class GpdkKit:
         )
 
     @property
+    def models(self) -> dict[str, Callable[..., Any]]:
+        """The SAX models by cell name, a new dict on each access."""
+        from gpdk.models import get_models
+
+        return get_models()
+
+    @property
     def name(self) -> str:
         """The technology's name."""
         return self.tech.name
