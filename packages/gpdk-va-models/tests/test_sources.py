@@ -121,7 +121,7 @@ class BaseModelsVa(unittest.TestCase):
             self.assertEqual(len(data["artifacts"]), 35)
             self.assertEqual(
                 {artifact["abi"] for artifact in data["artifacts"]},
-                {"osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535"},
+                {"osdi-0.5"},
             )
             self.assertEqual(
                 data["provenance"]["compiler_provenance"], "source+patch-sha256"

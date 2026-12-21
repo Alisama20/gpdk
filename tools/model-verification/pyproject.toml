@@ -10,4 +10,4 @@ exclude-newer = "7 days"
 [tool.uv.sources]
 # Published source fix for explicit current-layout Python loading (BOSDI PR #52).
 # This is a producer-verification dependency, never a model-wheel runtime dependency.
-bosdi = { git = "https://github.com/gdsfactory/bosdi.git", rev = "475a145b18762a13542f2a58766edd07710cfffd" }
+bosdi = { git = "https://github.com/gdsfactory/bosdi.git", rev = "1167de0eea5dcb8a1f9fac22b1081d37fa7b3909" }

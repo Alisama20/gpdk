@@ -8,7 +8,7 @@ revision = 3
 version = 1
 
 [options]
-exclude-newer = "2026-12-14T08:40:53.880736013Z"
+exclude-newer = "2026-12-14T08:55:30.940586238Z"
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -36,8 +36,8 @@ dependencies = [
   { name = "jaxlib" }
 ]
 name = "bosdi"
-source = { git = "https://github.com/gdsfactory/bosdi.git?rev=475a145b18762a13542f2a58766edd07710cfffd#475a145b18762a13542f2a58766edd07710cfffd" }
-version = "0.1.12.dev1+g475a145b1"
+source = { git = "https://github.com/gdsfactory/bosdi.git?rev=1167de0eea5dcb8a1f9fac22b1081d37fa7b3909#1167de0eea5dcb8a1f9fac22b1081d37fa7b3909" }
+version = "0.1.12.dev2+g1167de0ee"
 
 [[package]]
 dependencies = [
@@ -170,7 +170,7 @@ version = "0.0.1"
 
 [package.metadata]
 requires-dist = [
-  { name = "bosdi", git = "https://github.com/gdsfactory/bosdi.git?rev=475a145b18762a13542f2a58766edd07710cfffd" },
+  { name = "bosdi", git = "https://github.com/gdsfactory/bosdi.git?rev=1167de0eea5dcb8a1f9fac22b1081d37fa7b3909" },
   { name = "circulax", extras = ["verilog-a"], specifier = "==0.2.7" }
 ]
 

@@ -34,7 +34,7 @@ def circulax_checks(manifest, catalog):
         m["id"]: osdi_component(
             str(manifest.parent / artifacts[m["id"]]["path"]),
             tuple(m["ports"]),
-            version=BUILDER["OSDI_ABI"],
+            version="0.5",
             default_params={"$mfactor": 1.0, **m["parameters"]},
         )
         for m in catalog["models"]

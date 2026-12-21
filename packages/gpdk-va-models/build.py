@@ -16,7 +16,7 @@ from pathlib import Path
 
 PACK = Path(__file__).resolve().parent
 SOURCES = PACK / "src-python/gpdk_va_models"
-OSDI_ABI = "osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535"
+OSDI_ABI = "osdi-0.5"
 OSDI_DESCRIPTOR_SIZE_64 = 400
 
 

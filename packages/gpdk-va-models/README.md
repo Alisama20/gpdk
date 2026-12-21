@@ -165,9 +165,11 @@ manifest bindings identify their elements as `port_references[0]`, etc.
 See the [reference-array contract](../../docs/verilog-a.md#per-port-coordinate-references)
 for macro overrides, host validation, complete-array overrides and release gates.
 The compiler pin includes fixed-size real parameter-array support and producer
-checks for array defaults and overrides. Producer numerical verification pins the published BOSDI source revision adding
-explicit current-layout Python loading after 0.1.11. Native manifests use the exact
-`osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535` descriptor-layout identity;
-the native builder checks its exported 400-byte descriptor size before reading
-metadata. Qualification, archiving and wheel packaging reject legacy
-`osdi-0.5` manifest tags. Browser execution remains separately qualified.
+checks for array defaults and overrides. Producer numerical verification pins the
+BOSDI source revision making version-only 0.5 loading select the current layout.
+Native manifests retain the canonical `osdi-0.5` tag. This intentionally breaks
+compatibility with historical 0.5 layouts: the native builder checks the exported
+400-byte descriptor size before reading metadata. Qualification, archiving and
+wheel packaging require the canonical tag and verified artifact hashes; compiler
+source identities remain separate provenance. Browser execution remains separately
+qualified.

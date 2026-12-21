@@ -39,8 +39,8 @@ class VerificationTests(unittest.TestCase):
                 VERIFY["qualify"](root / "missing.json", evidence)
             self.assertFalse(evidence.exists())
 
-    def test_legacy_manifest_abi_rejects_before_loading(self):
-        """Do not qualify ambiguous version-only tags for current-layout binaries."""
+    def test_obsolete_manifest_abi_rejects_before_loading(self):
+        """Reject obsolete source-suffixed tags before loading binaries."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "catalog.json").write_text(json.dumps({"models": [{"id": "r"}]}))
@@ -52,7 +52,7 @@ class VerificationTests(unittest.TestCase):
                             {
                                 "id": "r",
                                 "path": "missing.osdi",
-                                "abi": "osdi-0.5",
+                                "abi": "osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535",
                                 "target": VERIFY["BUILDER"]["native_target"](),
                             }
                         ]
