@@ -46,13 +46,16 @@ def test_pdk_containers_are_the_container_module_cells():
 
     ``PDK.cells`` holds every cell of ``gpdk.cells``, also by leaf name (``get_cells``),
     so the containers are in it too, as the same factories. ``pack_doe`` of
-    gdsfactory 9 is in neither: gdsfactory 10 has no such cell (it has
-    ``pack_doe_grid``; docs/adr/0002-gdsfactory-10.md, item 4).
+    gdsfactory 9 is a review stub in gdsfactory 10 (which has ``pack_doe_grid``;
+    docs/adr/0002-gdsfactory-10.md, item 4): GPDK carries its own hand-written
+    ``pack_doe`` (``gpdk/cells/pack_doe.py``, item 25), which is a cell but not one
+    of the generated container cells.
     """
     assert gpdk.PDK.containers
     assert "pack_doe_grid" in gpdk.PDK.containers
     assert "pack_doe" not in gpdk.PDK.containers
-    assert "pack_doe" not in gpdk.PDK.cells
+    assert "pack_doe" in gpdk.PDK.cells
+    assert gpdk.PDK.cells["pack_doe"].__module__ == "gpdk.cells.pack_doe"
     for name, factory in gpdk.PDK.containers.items():
         assert factory.__module__ == "gpdk.cells.containers", name
         assert gpdk.PDK.cells[name] is factory, name

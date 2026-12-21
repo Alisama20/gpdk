@@ -253,15 +253,36 @@ def transceiver_rings(fill: bool = False) -> gf.Component:
         dpd2.name = f"DET_TM_{i}"
         transform(dpd1, Tf(rot=1, mirrx=True, x=dbr_te.dx - 585 + i * 600, y=2500))
         transform(dpd2, Tf(rot=1, mirrx=True, x=dbr_tm.dx - 555 + i * 600, y=2500))
+        dpd_esl = 54 if i in [0, 3] else 0
+        dpd_steps: list[dict[str, float]] = [
+            {"dx": br + 33.75 + i * 45, "dy": br + 3.75},
+            {"y": 1691},
+        ]
+        if dpd_esl:
+            # gdsfactory 9 ran the horizontal lanes of this bundle at ``end_y -
+            # end_straight_length - radius``. gdsfactory 10's closing corner of a
+            # bundle ignores ``end_straight_length`` (as for a single route, see
+            # ``finish_steps``), so all four bundles ran at ``end_y - radius`` and the
+            # bundles 2 and 3 (and 0 and 1) lay on top of one another along y = 2422.5
+            # and 2430 (docs/adr/0002-gdsfactory-10.md, item 28).
+            # A waypoint on the vertical lane would not turn it (the router continues
+            # straight), so the last two steps set the level and then the x of the end
+            # port nearest to the lane. The level is the middle of the two lanes: the
+            # outer lane of gdsfactory 9 sat at ``end_y - esl - radius``, the other one
+            # 7.5 um (separation 7 plus width 0.5) below it, so the middle is 3.75 um
+            # below the outer lane.
+            end_xs = sorted([dpd1.ports["o1"].center[0], dpd2.ports["o1"].center[0]])
+            x_close = end_xs[0] if end_xs[0] > dbr_te.dx else end_xs[-1]
+            dpd_steps += [
+                {"y": dpd1.ports["o1"].center[1] - dpd_esl - BEND_RADIUS - 3.75},
+                {"x": x_close},
+            ]
         dpd_te_route, dpd_tm_route = route_bundle(
             [dbr_te.ports["o2"], dbr_tm.ports["o2"]],
             [dpd1.ports["o1"], dpd2.ports["o1"]],
             separation=7,
-            steps=[
-                {"dx": br + 33.75 + i * 45, "dy": br + 3.75},
-                {"y": 1691},
-            ],
-            end_straight_length=54 if i in [0, 3] else 0,
+            steps=dpd_steps,
+            end_straight_length=dpd_esl,
         )
 
         mpd_det = c << det_two_ports()

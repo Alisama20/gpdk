@@ -42,15 +42,23 @@ STRATEGY_REQUIRES = {
 # Schematics that do not build on gdsfactory 10 yet. Each is a strict xfail: when the
 # cause is fixed the test reports XPASS as a failure, and the entry must be removed.
 KNOWN_FAILURES = {
+    # GPDK has its own pack_doe now (gpdk/cells/pack_doe.py; tests/test_pack_doe.py
+    # builds one from a schematic). The sample still needs `add_fiber_array`, a plain
+    # function of gdsfactory.routing in gdsfactory 10 that GPDK registers no cell for
+    # (docs/adr/0002-gdsfactory-10.md, items 4 and 25; open question Q7): from_yaml
+    # raises "no cell factory named 'add_fiber_array'".
     "sample_pack_doe.pic.yml": (
-        "pack_doe is a review stub in gdsfactory 10 and GPDK registers no cell of that "
-        "name (docs/adr/0002-gdsfactory-10.md, item 4; open question Q7)"
+        "add_fiber_array is not a registered cell in gdsfactory 10 or GPDK (Q7)"
     ),
     # The ports of the pads and via stacks have another cross-section than the routing
     # strategy's `metal3`. gdsfactory 9 inserted a taper from `layer_transitions`;
     # gdsfactory 10's route raises "the route changes cross-section but the config has
     # no transition" (`gdsfactory/_routes.py`), which `from_yaml` reports as a skipped
     # route. GPDK keeps `layer_transitions` as inert data (plan, inventory row 10; Q6).
+    # Tried and not kept (docs/adr/0002-gdsfactory-10.md, item 29): a strategy that
+    # tapers the ports first. The route then builds, but the schematic compose step
+    # rejects the net ("incompatible port cross-sections", 11 um against 100 um): the
+    # transition must be declared in the route's config (a materializer).
     "lvs_pass2.pic.yml": (
         "route changes cross-section, no transition in gdsfactory 10 (Q6)"
     ),

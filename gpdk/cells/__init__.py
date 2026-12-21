@@ -19,6 +19,7 @@ from .mmis import *  # noqa: F403
 from .modulator import *  # noqa: F403
 from .mos import *  # noqa: F403
 from .mzis import *  # noqa: F403
+from .pack_doe import *  # noqa: F403
 from .pads import *  # noqa: F403
 from .pcms import *  # noqa: F403
 from .quantum import *  # noqa: F403
