@@ -33,10 +33,10 @@ PASS means gdsfactory 10 supports what GPDK does today in the form the port need
 | 8 | `from_yaml` with a strategy dict | FAIL | `support_nets` strategies fail silently. Replace with a positional adapter. |
 | 9 | Wrapper cells | PASS | The generated-wrapper design works. |
 | 10 | Scratch components | FAIL on one point | Keep polygons, not instances. |
-| 11 | Port types | FAIL | Keep the strings with `set_port_type`. **waiting for Q5** |
+| 11 | Port types | FAIL | Superseded: `port_type` is legacy, GPDK declares the domain (`optical` / `electrical`). See item 11. |
 | 12 | `gf.kcl.metadata_for` | FAIL | Local registry (`CELL_METADATA`). **waiting for Q4** |
 | 13 | Database unit | PASS | 1 nm, as the references. |
-| 14 | `@gf.model` | INFO | Accepts `engine="sax"`. |
+| 14 | `@gf.model` | INFO | Accepts any engine string. GPDK uses `engine="circuitsim"` (maintainer). |
 | 15 | Packages | INFO | See above. |
 | 16 | 9.51 names and port types | INFO | See item 4 and item 11. |
 | 17 | Anonymous top component | INFO | Fails to write when it places a library cell. |
@@ -157,7 +157,15 @@ A throwaway `gf.Component()` inside a cell body is accepted. Reading its polygon
 - `CrossSection(port_type="vertical_te")` gives `domain='optical'`; `port_type="electrical"` gives `domain='electrical'`.
 - Over the 340 shared cells built with default arguments, 297 have the same port names and port types as 9.51 and 43 differ. Counted per port on those 43 cells: `electrical` to `pad` 148, `optical` to `unspecified` 45, `vertical_te` to `unspecified` 21, `optical` to `electrical` 14, `electrical` to `unspecified` 7, `electrical` to `optical` 4, `vertical_tm` to `unspecified` 2, and 4 `optical` ports missing. The probe's own table also counts the unchanged ports of those cells (`electrical` to `electrical` 3, `optical` to `optical` 17).
 
-**Decision (default until Q5 is answered).** `dc` maps to the `electrical` domain in `PORT_LAYER_TO_TYPE`. Hand-written code that needs `vertical_te`, `vertical_tm` or `edge_coupler` calls `set_port_type`, which does not warn. GPDK reports what gdsfactory 10's core cells report for the cells it re-exports. Step 8 compares the ports and lists the 43 cells. **waiting for Q5**
+**Decision (Step 11 of the pin update; replaces the default that waited for Q5).** The maintainer's answer is that `port_type` is legacy and the port `domain` is what matters. GPDK therefore declares domains and no free-form port types:
+
+- `gpdk/tech.py`: `PORT_MARKER_LAYER_TO_DOMAIN`, `PORT_LAYER_TO_DOMAIN`, `DOMAIN_TO_PORT_MARKER_LAYER` replace the three `..._TYPE` tables (nothing in the repository read them). `vertical_te`, `vertical_tm` and `dc` are gone: the fibre-port marker layers (TE, TM) map to `optical`, the metal layers to `electrical`. The inverse has one marker layer per domain (`PORT`, `PORTE`).
+- `gpdk/_schematic.py`: the port `kind` is a domain, `{"optical", "electrical"}`. The three fibre ports of grating couplers (`grating_coupler_elliptical`, `grating_coupler_rectangular`, and the shared `_GRATING_TE` list) were `vertical_te`; they are `optical` now and keep the old output otherwise: they carry no stub `cross_section` hint (an explicit `"cross_section": None` in the port declaration, which `_port_specs` honours).
+- `tests/test_schematics.py` compares the declared kind with the built port's `domain`, not `port_type`.
+- Not changed: `edge_coupler_silicon` (generated wrapper in `gpdk/cells/edge_couplers.py`) still has the core default `port_types=("optical", "edge_coupler")`. It is core's signature, the generator has no default override, and a hand edit would be undone by regeneration and change the settings golden file. The port's domain is `optical` anyway. Core also still makes `grating_coupler_rectangular` ports `vertical_te` with a `UserWarning`; its domain is `optical`.
+- A default build of all 366 cells in the `gpdk.PDK.cells` view gives these (`port_type`, `domain`) pairs, counted per port (`build/gf10/reports/s18-port-domains.json`): `electrical`/`electrical` 1003, `optical`/`optical` 683, `pad`/`unspecified` 157, `unspecified`/`unspecified` 81, `placement`/`unspecified` 20, `vertical_te`/`optical` 2, `edge_coupler`/`optical` 1. One cell (`component_sequence`) needs an argument and was not built. So no port of an `optical` or `electrical` domain carries a different `port_type`, and the only free-form strings left come from core cells.
+
+Eight cells still report the domain `unspecified` on a port the annotation declares `optical` (item 20). They are not fixed in GPDK: core builds those ports from a bare rectangle cross-section.
 
 ### 12. Schematic metadata
 
@@ -173,7 +181,7 @@ A written GDS has UNITS (0.001, 1e-9): 1 nm, the unit of `tests/gds_ref`. `gf.kc
 
 ### 14. `@gf.model` (Step 10 input)
 
-`@gf.model(engine="sax", cells=["probepkg.cells.straight"])` is accepted, `gf.models()` lists it, and the function is returned unchanged. Only the call form was tested; whether `engine="sax"` is the right engine name for GPDK's models is not known (**Q16**).
+`@gf.model(engine="sax", cells=["probepkg.cells.straight"])` is accepted, `gf.models()` lists it, and the function is returned unchanged. The engine is any string (`gdsfactory/_model.py`, `engine: str`; its own default is `"circulox"`). The maintainer's answer to Q16 is `"circuitsim"`, which `gpdk/models/declarations.py` now uses (`ENGINE`). Only the declaration and the listing were tested at the new pin (`tests/test_models.py`); that the circuitsim engine executes these functions was not tested.
 
 ### 17. Anonymous top component
 
@@ -189,11 +197,11 @@ An anonymous `gf.Component()` created outside a cell, into which a library cell 
 
 `gpdk/models/declarations.py` declares every model of `gpdk_py_models.get_models()` (35 in an environment without circulax) with `@gf.model(engine="sax", name="gpdk.models.declarations.<model>", cells=[...])`. Each declaration wraps the model in a function with the same signature that calls it unchanged, because `gf.model` sets `model_name` and `engine` on the function it decorates and `gpdk_py_models` must stay free of gdsfactory. A model links to the GPDK cell of the same leaf name when there is one: 15 models do (the 14 SAX links of `gpdk/_schematic.py` and `straight_heater_metal`; counted from a probe listing, the cell names are `gpdk.cells.<module>.<name>`), 20 variant or building-block models (`straight_strip`, `mmi1x2_rib`, `directional_coupler`, ...) carry no link. `gpdk.models.declarations.MODELS` holds the wrappers by model name and replaces `PDK.models` in the tests.
 
-Not known: whether `"sax"` is the engine name gdsfactory expects for these models (**Q16**), and whether a tool that scans source files for `@gf.model` sees declarations made in a loop; only the in-process `gf.models()` was checked. The notebooks that read `PDK.models` are not changed yet (Step 17).
+The engine was `"sax"` here first; it is `"circuitsim"` now (item 14). Not known: whether a tool that scans source files for `@gf.model` sees declarations made in a loop; only the in-process `gf.models()` was checked. The notebooks that read `PDK.models` are not changed yet (Step 17).
 
 ### 20. Schematic metadata in the tests (Step 11)
 
-`tests/test_schematics.py` reads `gpdk._schematic.CELL_METADATA` (item 12) and looks the cells up with `PDK.cells[<qualified name>]`. Eight cells fail the per-port check "declared kind equals the GDS `port_type`" because the gdsfactory 10 core cell reports `unspecified` where the annotation says `optical` or `vertical_te`: `crossing_etched`, `grating_coupler_elliptical`, `grating_coupler_elliptical_arbitrary`, `grating_coupler_elliptical_lumerical`, `grating_coupler_elliptical_trenches`, `taper_nc_sc`, `taper_parabolic`, `taper_sc_nc`. That is the divergence of item 11, so the check stays for them as a strict `xfail` (it fails the day the ports report the annotated kind). The annotations and the cells are not changed. **waiting for Q4, Q5**
+`tests/test_schematics.py` reads `gpdk._schematic.CELL_METADATA` (item 12) and looks the cells up with `PDK.cells[<qualified name>]`. The check reads the port `domain` (item 11). Eight cells fail the per-port check "declared kind equals the GDS port domain" because the gdsfactory 10 core cell reports `unspecified` where the annotation says `optical` (all four ports of `crossing_etched`, both ports of `taper_parabolic`, one port of each of the other taper and grating-coupler cells; probe at the new pin, the same eight cells as with `port_type`): `crossing_etched`, `grating_coupler_elliptical`, `grating_coupler_elliptical_arbitrary`, `grating_coupler_elliptical_lumerical`, `grating_coupler_elliptical_trenches`, `taper_nc_sc`, `taper_parabolic`, `taper_sc_nc`. That is the divergence of item 11, so the check stays for them as a strict `xfail` (it fails the day the ports report the annotated kind). The annotations of those cells and the cells are not changed (only the three fibre-port kinds, item 11). **waiting for Q4** (where the metadata should live); Q5 is answered (item 11).
 
 ### 21. GDS comparison in the tests (Step 12)
 

@@ -58,13 +58,18 @@ def _num(x):
 def port_record(p) -> dict:
     """Return name, centre, orientation, width and port type of one port."""
     center = _get(p, "center", "dcenter")
-    return {
+    record = {
         "name": str(_get(p, "name")),
         "center": [_num(center[0]), _num(center[1])] if center is not None else None,
         "orientation": _num(_get(p, "orientation", "dangle")),
         "width": _num(_get(p, "width", "dwidth")),
         "port_type": str(_get(p, "port_type")),
     }
+    # gdsfactory 10 only: the legacy port_type string stays, the domain is added
+    domain = _get(p, "domain")
+    if domain is not None:
+        record["domain"] = str(domain)
+    return record
 
 
 def _ports(component) -> list[dict]:

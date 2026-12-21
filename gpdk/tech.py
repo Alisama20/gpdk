@@ -61,32 +61,34 @@ def support_nets(func: Callable[..., Any]) -> RoutingStrategy:
     return wrapper
 
 
-# Port types by marker / port layer. gdsfactory 10 knows three port domains
-# (optical, electrical, unspecified): a port of the old free-form type "dc" gets the
-# domain "unspecified" there (plan-gf10/step8_port_types.py), so the metal layers map to
-# "electrical". "vertical_te" and "vertical_tm" stay as port-type strings:
-# `Component.set_port_type` stores them with no warning and leaves the domain
-# "optical" (docs/adr/0002-gdsfactory-10.md, item 11; open question Q5). They stay
-# distinct, so `PORT_TYPE_TO_MARKER_LAYER` below is still a one-to-one inverse.
-PORT_MARKER_LAYER_TO_TYPE = {
+# Port domains by marker / port layer. In gdsfactory 10 a port has a `domain`, one of
+# "optical", "electrical" or "unspecified"; `port_type` is the legacy free-form string.
+# The old strings "vertical_te", "vertical_tm" (fibre ports) and "dc" are not domains
+# and are not used any more: the vertical fibre ports are "optical" and the metal
+# layers "electrical". The TE / TM marker layers therefore share the domain "optical"
+# and the inverse map below holds one marker layer per domain (the plain port markers).
+PORT_MARKER_LAYER_TO_DOMAIN = {
     LAYER.PORT: "optical",
     LAYER.PORTE: "electrical",
-    LAYER.TE: "vertical_te",
-    LAYER.TM: "vertical_tm",
+    LAYER.TE: "optical",
+    LAYER.TM: "optical",
 }
 
-PORT_LAYER_TO_TYPE = {
+PORT_LAYER_TO_DOMAIN = {
     LAYER.WG: "optical",
     LAYER.WGN: "optical",
     LAYER.SLAB150: "optical",
     LAYER.M1: "electrical",
     LAYER.M2: "electrical",
     LAYER.M3: "electrical",
-    LAYER.TE: "vertical_te",
-    LAYER.TM: "vertical_tm",
+    LAYER.TE: "optical",
+    LAYER.TM: "optical",
 }
 
-PORT_TYPE_TO_MARKER_LAYER = {v: k for k, v in PORT_MARKER_LAYER_TO_TYPE.items()}
+DOMAIN_TO_PORT_MARKER_LAYER = {
+    "optical": LAYER.PORT,
+    "electrical": LAYER.PORTE,
+}
 
 LAYER_CONNECTIVITY = [
     ("NPP", "VIAC", "M1"),

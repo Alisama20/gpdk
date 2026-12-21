@@ -53,19 +53,23 @@ _SIDE_ORIENTATION = {
     "bottom": 270,
 }
 
-# port "kind" -> cross-section hint for the port stub. Kinds without an entry
-# (e.g. the vertical fiber ports of grating couplers) get no hint.
+# port "kind" -> cross-section hint for the port stub. A port declaration can override
+# it with its own "cross_section" key (None for no hint), which the vertical fibre
+# ports of the grating couplers do: they are "optical" but not a strip waveguide.
 _PORT_CROSS_SECTION = {
     "optical": "strip",
     "electrical": "metal_routing",
 }
 
-# valid port kinds: the gdsfactory port_type values used by gpdk cells. The vertical
-# kinds are port-type strings, not gdsfactory 10 domains (their domain is "optical").
-# On gdsfactory 10 some core cells report "unspecified" for ports declared here as
-# "optical" or "vertical_te"; the declarations are left unchanged until Q4 and Q5 are
-# answered (docs/adr/0002-gdsfactory-10.md, item 11).
-_PORT_KINDS = {"optical", "electrical", "vertical_te", "vertical_tm"}
+# valid port kinds: the gdsfactory 10 port domains used by gpdk cells. The vertical
+# fibre ports ("vertical_te" before) are "optical". On gdsfactory 10 some core cells
+# report the domain "unspecified" for ports declared "optical" here; the check in
+# tests/test_schematics.py keeps them as strict xfails (docs/adr/0002-gdsfactory-10.md,
+# item 11).
+_PORT_KINDS = {"optical", "electrical"}
+
+# the vertical fibre port of a grating coupler: optical, with no strip stub hint
+_FIBRE_PORT = {"kind": "optical", "cross_section": None}
 
 # dotted path of the SAX models module referenced by sax_model() entries
 _MODULE = "gpdk_py_models"
@@ -120,7 +124,8 @@ def _port_specs(ports: list[dict]) -> list[dict]:
             "orientation": _SIDE_ORIENTATION[side],
             "order": order,
         }
-        cross_section = _PORT_CROSS_SECTION.get(kind)
+        # an explicit "cross_section" overrides the hint of the kind; None gives no hint
+        cross_section = port.get("cross_section", _PORT_CROSS_SECTION.get(kind))
         if cross_section is not None:
             spec["cross_section"] = cross_section
         specs.append(spec)
@@ -386,7 +391,7 @@ def grating_coupler_elliptical_metadata() -> dict:
         "ports": _port_specs(
             [
                 {"name": "o1", "side": "left", "kind": "optical"},
-                {"name": "o2", "side": "right", "kind": "vertical_te"},
+                {"name": "o2", "side": "right", **_FIBRE_PORT},
             ]
         ),
         "models": [sax_model("grating_coupler_elliptical", _MODULE, ["o1", "o2"])],
@@ -401,7 +406,7 @@ def grating_coupler_rectangular_metadata() -> dict:
         "ports": _port_specs(
             [
                 {"name": "o1", "side": "left", "kind": "optical"},
-                {"name": "o2", "side": "right", "kind": "vertical_te"},
+                {"name": "o2", "side": "right", **_FIBRE_PORT},
             ]
         ),
         "models": [sax_model("grating_coupler_rectangular", _MODULE, ["o1", "o2"])],
@@ -606,7 +611,7 @@ _CROSSING = [
 
 _GRATING_TE = [
     {"name": "o1", "side": "left", "kind": "optical"},
-    {"name": "o2", "side": "right", "kind": "vertical_te"},
+    {"name": "o2", "side": "right", **_FIBRE_PORT},
 ]
 
 _TERMINATOR = [

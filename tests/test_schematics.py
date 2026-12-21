@@ -7,7 +7,8 @@ Every annotated gpdk cell must
 * declare only ports that exist on the built component,
 * declare each port on the ``side`` matching the component's GDS port
   orientation (left=180, right=0, top=90, bottom=270),
-* declare each port ``kind`` matching the component's GDS ``port_type``,
+* declare each port ``kind`` (``optical`` or ``electrical``) matching the component's
+  GDS port ``domain``,
 * list same-side ports clockwise-from-left (left bottom->top, right top->bottom,
   top left->right, bottom right->left),
 * link SAX models whose SDict port names map onto the cell's own port names.
@@ -151,10 +152,11 @@ def test_port_sides_match_gds(name: str) -> None:
         )
 
 
-# Annotated cells whose gdsfactory 10 core cell reports port_type "unspecified" on a
-# port the annotation declares "optical" or "vertical_te" (docs/adr/0002-gdsfactory-10.md,
-# item 11: GPDK reports what the core cells report until Q5 is answered). The check
-# stays for them as a strict xfail, so it fails loudly when the divergence goes away.
+# Annotated cells whose gdsfactory 10 core cell reports the port domain "unspecified"
+# on a port the annotation declares "optical" (docs/adr/0002-gdsfactory-10.md, item 11):
+# core builds those ports from a bare rectangle cross-section with no domain, and GPDK
+# reports what the core cells report. The check stays for them as a strict xfail, so
+# it fails loudly when the divergence goes away.
 _PORT_KIND_UNSPECIFIED_ON_GF10 = {
     "crossing_etched",
     "grating_coupler_elliptical",
@@ -174,7 +176,7 @@ _PORT_KIND_UNSPECIFIED_ON_GF10 = {
             name,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="gdsfactory 10 reports port_type 'unspecified' (ADR item 11)",
+                reason="gdsfactory 10 reports the port domain 'unspecified' (ADR item 11)",
             ),
         )
         if name in _PORT_KIND_UNSPECIFIED_ON_GF10
@@ -183,15 +185,25 @@ _PORT_KIND_UNSPECIFIED_ON_GF10 = {
     ],
 )
 def test_port_kinds_match_gds(name: str) -> None:
-    """Each declared kind matches the real GDS port_type."""
+    """Each declared kind matches the real GDS port domain."""
     ports = {p.name: p for p in _factory(name)().ports}
     for p in _metadata(name).ports:
         ap = ports.get(p["name"])
         assert ap is not None, f"{name}.{p['name']}: missing on the GDS component"
-        assert p["kind"] == ap.port_type, (
+        assert p["kind"] == ap.domain, (
             f"{name}.{p['name']}: declared kind {p['kind']!r} but GDS "
-            f"port_type is {ap.port_type!r}"
+            f"port domain is {ap.domain!r}"
         )
+
+
+def test_kinds_are_port_domains() -> None:
+    """Declared kinds are gdsfactory 10 domains; the fibre port carries no stub hint."""
+    kinds = {p["kind"] for name in ANNOTATED_CELLS for p in _metadata(name).ports}
+    assert kinds <= {"optical", "electrical"}, sorted(kinds)
+    fibre = {p["name"]: p for p in _metadata("grating_coupler_rectangular").ports}
+    assert fibre["o2"]["kind"] == "optical"
+    assert "cross_section" not in fibre["o2"]
+    assert fibre["o1"]["cross_section"] == "strip"
 
 
 @pytest.mark.parametrize("name", ANNOTATED_CELLS)

@@ -16,9 +16,11 @@ model to the GPDK cell of the same name (``gpdk.cells.<module>.<name>``); models
 describe a variant or a building block (``straight_strip``, ``directional_coupler``,
 ``mmi1x2_rib``, ...) have no cell of that name and carry no link.
 
-The engine name ``"sax"`` is a guess [unverified]: gdsfactory records the string and
-its default is ``"circulox"``. The question is open (docs/adr/0002-gdsfactory-10.md,
-item 14 and Q16).
+The engine is ``"circuitsim"``, the name the gdsfactory maintainer gave for these
+models (docs/adr/0002-gdsfactory-10.md, item 14). gdsfactory records the string and its
+own default is ``"circulox"``; `gf.model` accepts any string, and this module only
+checks that the declarations are made and listed under that engine. Whether the
+circuitsim engine runs these functions is not checked here [unverified].
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ from gdsfactory.get_factories import get_cells
 
 from gpdk import cells as _cells
 
-ENGINE = "sax"
+ENGINE = "circuitsim"
 PREFIX = f"{__name__}."
 
 
