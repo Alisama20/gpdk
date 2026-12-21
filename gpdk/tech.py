@@ -2,7 +2,6 @@
 
 import functools
 from collections.abc import Callable, Sequence
-from functools import partial
 from typing import Any
 
 import gdsfactory as gf
@@ -13,6 +12,7 @@ from gdsfactory.typings import RoutingStrategy
 from gpdk.config import PATH
 from gpdk.layer_map import LAYER
 from gpdk.layer_stack import LAYER_STACK
+from gpdk.simulation_settings import MATERIALS
 
 LAYER_VIEWS = LayerViews.from_yaml(PATH.lyp_yaml)
 
@@ -110,57 +110,67 @@ CONSTANTS: dict[str, float | tuple[float, float]] = {
 }
 
 
-layer_transitions = {
-    LAYER.WG: "taper",
-    LAYER.WG_ABSTRACT: partial(gf.c.taper, cross_section="rib_with_trenches"),
-    (LAYER.WG, LAYER.WGN): "taper_sc_nc",
-    (LAYER.WGN, LAYER.WG): "taper_nc_sc",
-    LAYER.M3: "taper_electrical",
+# A transition names a factory (a ``Technology`` stores no callable): the layer, or a
+# (from, to) pair of layers, maps to the cell that joins them. Keys are plain tuples.
+# The old ``WG_ABSTRACT`` entry, a ``partial(taper, cross_section="rib_with_trenches")``,
+# cannot be named and nothing in gdsfactory 10 read it (docs/adr/0002-gdsfactory-10.md,
+# item 3): it is dropped.
+LAYER_TRANSITIONS: dict[Any, str] = {
+    tuple(LAYER.WG): "taper",
+    (tuple(LAYER.WG), tuple(LAYER.WGN)): "taper_sc_nc",
+    (tuple(LAYER.WGN), tuple(LAYER.WG)): "taper_nc_sc",
+    tuple(LAYER.M3): "taper_electrical",
 }
 
-route_bundle = partial(gf.routing.route_bundle, cross_section="strip")
+# The routing strategies by key. ``Technology.routing_strategies`` maps a key to the
+# dotted name of a callable, which gdsfactory imports when it needs it, so this module
+# holds names only (the callables live in ``gpdk.routing_strategies``, which imports
+# the cells).
+_ROUTING_STRATEGY_KEYS = (
+    "route_bundle",
+    "route_bundle_all_angle",
+    "route_bundle_electrical",
+    "route_bundle_nitride",
+    "route_bundle_rib",
+    "route_bundle_metal1",
+    "route_bundle_metal2",
+    "route_bundle_metal3",
+    "route_bundle_sbend",
+    "route_bundle_sbend_nitride",
+    "route_bundle_sbend_metal3",
+    "route_astar",
+    "route_astar_metal3",
+    "route_bundle_3d",
+    "route_bundle_playdough",
+)
 
-routing_strategies: dict[str, RoutingStrategy] = {
-    "route_bundle": support_nets(route_bundle),
-    "route_bundle_all_angle": support_nets(
-        partial(gf.routing.route_bundle_all_angle, cross_section="strip")
-    ),
-    "route_bundle_electrical": support_nets(
-        partial(gf.routing.route_bundle, cross_section="metal_routing")
-    ),
-    "route_bundle_nitride": support_nets(
-        partial(gf.routing.route_bundle, cross_section="nitride")
-    ),
-    "route_bundle_rib": support_nets(
-        partial(gf.routing.route_bundle, cross_section="rib")
-    ),
-    "route_bundle_metal1": support_nets(
-        partial(gf.routing.route_bundle, cross_section="metal1")
-    ),
-    "route_bundle_metal2": support_nets(
-        partial(gf.routing.route_bundle, cross_section="metal2")
-    ),
-    "route_bundle_metal3": support_nets(
-        partial(gf.routing.route_bundle, cross_section="metal3")
-    ),
-    "route_bundle_sbend": partial(gf.routing.route_bundle_sbend, cross_section="strip"),
-    "route_bundle_sbend_nitride": partial(
-        gf.routing.route_bundle_sbend, cross_section="nitride"
-    ),
-    # `bend_s` ports are `o1`/`o2` in gdsfactory 10 whatever the cross-section, so no
-    # `port_name="e1"` (see gpdk/routing_strategies.py).
-    "route_bundle_sbend_metal3": partial(
-        gf.routing.route_bundle_sbend, cross_section="metal3"
-    ),
+ROUTING_STRATEGY_NAMES: dict[str, str] = {
+    key: f"gpdk.routing_strategies.{key}" for key in _ROUTING_STRATEGY_KEYS
 }
+
+# The process data of the generic PDK: a plain module-level assignment, which
+# gdsfactory's technology discovery reads from source (docs/guide/pdk.md of gdsfactory).
+TECH = gf.Technology(
+    name="gpdk",
+    layers=LAYER,
+    layer_stack=LAYER_STACK,
+    layer_views=LAYER_VIEWS,
+    constants=CONSTANTS,
+    connectivity=LAYER_CONNECTIVITY,
+    layer_transitions=LAYER_TRANSITIONS,
+    routing_strategies=ROUTING_STRATEGY_NAMES,
+    materials=MATERIALS,
+)
 
 __all__ = [
+    "CONSTANTS",
     "LAYER",
     "LAYER_CONNECTIVITY",
     "LAYER_STACK",
+    "LAYER_TRANSITIONS",
     "LAYER_VIEWS",
-    "CONSTANTS",
+    "ROUTING_STRATEGY_NAMES",
+    "TECH",
     "cross_sections",
-    "layer_transitions",
-    "routing_strategies",
+    "support_nets",
 ]

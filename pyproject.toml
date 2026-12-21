@@ -190,7 +190,7 @@ gsim = "2026-11-13T21:04:12Z"
 
 [tool.uv.sources]
 # gdsfactory 10, pinned to a commit (never a branch): see docs/adr/0002-gdsfactory-10.md.
-gdsfactory = { git = "https://github.com/gdsfactory/gdsfactory", rev = "1e14e40dd0f0a7bb7c3ea1a12c158743fa5c8dc0" }
+gdsfactory = { git = "https://github.com/gdsfactory/gdsfactory", rev = "436d4fa6588c0b70a4d0b71d13a71ed20c398cb6" }
 gpdk-py-models = { path = "packages/gpdk-py-models", editable = true }
 # Source development can run layout checks before model wheels are released.
 # Published metadata retains the exact model distribution dependencies above.
