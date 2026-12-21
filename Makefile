@@ -44,6 +44,7 @@ docs:
 build:
 	rm -rf dist
 	uv build
+	uv build packages/gpdk --out-dir dist
 
 update-pre:
 	pre-commit autoupdate

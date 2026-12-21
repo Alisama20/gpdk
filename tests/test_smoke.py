@@ -8,7 +8,7 @@ import gpdk
 def test_version_matches_distribution():
     """The package exposes the installed distribution version."""
     assert isinstance(gpdk.__version__, str)
-    assert gpdk.__version__ == version("gpdk")
+    assert gpdk.__version__ == version("gpdk-core")
 
 
 def test_paths_point_inside_the_package():

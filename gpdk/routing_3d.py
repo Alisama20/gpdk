@@ -13,16 +13,23 @@ from dataclasses import dataclass
 from typing import Any
 
 import gdsfactory as gf
-from doroutes.multilayer import (
-    MetalLayerSpec,
-    PortGeometry,
-    RouteNetSpec,
-    RoutingConfig,
-    route_batch_multilayer,
-)
-from doroutes.multilayer.engine_multinet import _precompute_port_geometries
 
+from gpdk._optional import require_module
 from gpdk.cells.vias import via_stack
+
+try:
+    from doroutes.multilayer import (
+        MetalLayerSpec,
+        PortGeometry,
+        RouteNetSpec,
+        RoutingConfig,
+        route_batch_multilayer,
+    )
+    from doroutes.multilayer.engine_multinet import _precompute_port_geometries
+except ModuleNotFoundError as error:
+    if error.name == "doroutes":
+        require_module("doroutes", extra="routing")
+    raise
 
 
 # Older doroutes builds don't accept stats_sink on route_batch_multilayer.
