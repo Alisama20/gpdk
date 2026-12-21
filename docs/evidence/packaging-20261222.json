@@ -296,6 +296,12 @@
     {
       "command": "python -I -m unittest discover -s packages/gpdk-py-models/tests -v in separate standalone Python-model wheel consumer without Circulax/layout",
       "result": "8 tests; 5 passed; 3 skipped because active extra is absent; missing-extra error guidance and pip check pass"
+    },
+    {
+      "command": "python -I tools/packaging/check_install.py --full --va; corresponding core/VA checks under /tmp/gpdk/ownership-core",
+      "initial_ci_finding": "https://github.com/gdsfactory/gpdk/actions/runs/50928528189",
+      "result": "pass after fixing CI ownership assertion to use the imported package root rather than any ancestor directory named gpdk",
+      "scope": "acceptance-check path assertion only; built wheel contents unchanged"
     }
   ],
   "date": "2026-12-22",

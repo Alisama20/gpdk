@@ -90,6 +90,7 @@ def main():
                 == artifact["sha256"]
             )
         print(f"manifest={path}; sha256={pin}; artifacts={len(manifest['artifacts'])}")
+    gpdk_root = Path(gpdk.__file__).resolve().parent
     owners = {}
     for name in ("gpdk-core", "gpdk", "gpdk-py-models", "gpdk-va-models"):
         if name not in installed:
@@ -102,7 +103,7 @@ def main():
             assert path not in owners, (path, name, owners.get(path))
             owners[path] = name
             assert path.is_file(), (name, path)
-            if "gpdk" in path.parts and path.suffix == ".py":
+            if path.is_relative_to(gpdk_root) and path.suffix == ".py":
                 assert name == "gpdk-core", (name, path)
     print(
         f"GPDK {gpdk.__version__}: {'full' if args.full else 'core'} installed checks passed"
