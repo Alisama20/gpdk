@@ -48,21 +48,21 @@ jobs:
       - name: Build and validate packages
         run: |
           make build
-          twine check python-wheels/*.whl model-wheels/*.whl dist/*
+          twine check python-wheels/*.whl model-wheels/dist/*.whl dist/*
       - name: Attach qualified native archives and checksums
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          (cd model-wheels && sha256sum *.tar.gz > SHA256SUMS)
-          gh release upload "$TAG" model-wheels/*.tar.gz model-wheels/SHA256SUMS --clobber
+          (cd model-wheels/build/audited && sha256sum *.tar.gz > SHA256SUMS)
+          gh release upload "$TAG" model-wheels/build/audited/*.tar.gz model-wheels/build/audited/SHA256SUMS --clobber
       - name: Publish packages
         env:
           TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
           TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
         run: |
           twine upload --skip-existing --verbose python-wheels/*.whl
-          twine upload --skip-existing --verbose model-wheels/*.whl
+          twine upload --skip-existing --verbose model-wheels/dist/*.whl
           twine upload --skip-existing --verbose dist/*
   release_environment:
     needs: release_pypi
