@@ -1,9 +1,29 @@
 {
   "repository": "https://github.com/cdaunt/OpenVAF.git",
-  "commit": "6e55ab924f23a2910a604c58f6fdac06030bb2c8",
-  "cargo_lock_sha256": "6db124da8b4eee30b0c8da06933d9c1c0554f8af2bbe47d0c278451b92600e4a",
+  "commit": "00c2906f951f02785044b4b6ff5409a6f6623030",
+  "cargo_lock_sha256": "fda36d7524228fe62d96c6c0a49ecf6d6db5f78833bebef04918e420ef049058",
   "pixi_lock_sha256": "e6f84dbcf6f53ff104970238c9ac79178181140496e5442872a0b11b455f26de",
   "pixi_manifest_sha256": "90a72cbb4649a82cdf07041ff592e83b6a0ba8e618b06f502a2bbe16fe035ba1",
   "rust": "1.94.0",
-  "llvm_major": 21
+  "llvm_major": 21,
+  "artifact_run": "https://github.com/cdaunt/OpenVAF/actions/runs/50505282785",
+  "release": "https://github.com/cdaunt/OpenVAF/releases/tag/openvaf-r-osdi05-arrays-20261219",
+  "artifacts": {
+    "x86_64-linux": {
+      "url": "https://github.com/cdaunt/OpenVAF/releases/download/openvaf-r-osdi05-arrays-20261219/openvaf-r-osdi05-x86_64-linux-00c2906f951f02785044b4b6ff5409a6f6623030-bundle.zip",
+      "sha256": "28bbff24abdb83c789dd0d30197f08d8bf1597dad4cf1cbf865202bc213c215a"
+    },
+    "aarch64-macos": {
+      "url": "https://github.com/cdaunt/OpenVAF/releases/download/openvaf-r-osdi05-arrays-20261219/openvaf-r-osdi05-aarch64-macos-00c2906f951f02785044b4b6ff5409a6f6623030-bundle.zip",
+      "sha256": "8016c73b872434d9ac46c5a8c1806e754f581fcd60e8ec391e7b29c461eaac3e"
+    },
+    "x86_64-macos": {
+      "url": "https://github.com/cdaunt/OpenVAF/releases/download/openvaf-r-osdi05-arrays-20261219/openvaf-r-osdi05-x86_64-macos-00c2906f951f02785044b4b6ff5409a6f6623030-bundle.zip",
+      "sha256": "b3f72005684a889f98fea5219e7aa4f63a772f27f9e4ceb38efe9541dd8d9997"
+    },
+    "x86_64-windows": {
+      "url": "https://github.com/cdaunt/OpenVAF/releases/download/openvaf-r-osdi05-arrays-20261219/openvaf-r-osdi05-x86_64-windows-00c2906f951f02785044b4b6ff5409a6f6623030-bundle.zip",
+      "sha256": "233a8ff86241fcd084b292ca8e8a15553824ff3ff5f04168620acb86d2db03ff"
+    }
+  }
 }

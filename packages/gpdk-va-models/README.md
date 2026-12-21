@@ -26,11 +26,38 @@ resistor = files("gpdk_va_models") / "electronics" / "resistor.va"
 waveguide = files("gpdk_va_models") / "photonics" / "waveguide.va"
 ```
 
+The reusable [optical wave includes and authoring examples](src-python/gpdk_va_models/photonics/examples/wave_helpers/README.md)
+cover complex S rows, nonlinear outgoing waves, independent matched sources and
+ordinary electrical branches/charge. Shared includes live in `photonics/`; the
+nine examples live in `photonics/examples/wave_helpers/`. They are packaged as
+source examples outside the production binary catalog. Circulax is the
+verification host for them. Adding sources/includes changes the source-closure pin; published artifact wheels
+still require fresh qualification against that closure.
+
 The manifest describes each OSDI 0.5 binary, its descriptor, terminals,
 parameters, target and checksum. A simulator can load these files directly.
-Descriptor names and physical equations are unchanged; the pack identity is
+Descriptor names remain stable; the pack identity is
 `gpdk-generic-models@0.2.0`. The pack schema version is independent of the Python
 package version. GPDK and both model packages use matching release versions.
+
+## Waveguide carrier dispersion
+
+`cl_waveguide` takes `neff` at the fixed reference `center_wavelength_nm`
+(default 1550 nm). `wavelength_nm` is the operating carrier and can be swept
+independently. The first-order law is
+`n(lambda) = neff + (neff - n_group) * (lambda - center) / center`.
+It preserves the original phase at the reference and gives constant group index
+`n - lambda * dn/dlambda = n_group`, so interferometer fringe spacing follows
+`n_group`. This is a local dispersion approximation, not a broadband material fit.
+
+The existing envelope delay remains `length_um * 1e-6 * n_group / c`;
+AC modulation adds that delay to the carrier phase. Carrier and modulation
+frequencies are distinct. Previously the carrier phase used constant `neff`,
+so old artifacts give incorrect fringe spacing when `neff != n_group`.
+Rebuild and approve a new manifest pin to use this correction. For a fitted
+index at another reference, set `center_wavelength_nm` explicitly; do not bind
+it to the swept carrier. Caller requirements include a positive reference
+wavelength and nonnegative group delay; artifact domain enforcement is unqualified.
 
 ## Supported artifact platforms
 
@@ -63,13 +90,20 @@ other builds require their own toolchain and verification. The companion is an o
 
 ## Producer verification
 
-CI builds the pinned `cdaunt/OpenVAF` fork with its locked compiler toolchain,
-compiles all 35 models for a generic CPU, and loads every binary to check its
+CI downloads the checksum-pinned portable compiler built in
+[`cdaunt/OpenVAF` run 50505282785](https://github.com/cdaunt/OpenVAF/actions/runs/50505282785).
+Permanent release bundles preserve those exact compiler archives after the run
+artifacts expire. `compiler.json` pins each platform bundle's URL and SHA-256,
+as well as the compiler source identity. Before executing the compiler, CI checks
+the bundle checksum, source/target provenance and safe extraction. It then tests
+compiler metadata and real-array support, compiles all 35 models for a generic
+CPU, and loads every binary to check its
 OSDI ABI, descriptor name and terminal count. Native binary architecture and
 SHA-256 checks precede loading. Each wheel contains these exact verified files.
 
-On Linux, CI uses Circulax with its OSDI/BOSDI integration to load every model
-explicitly as OSDI 0.5 and check a resistor divider, diode DC current, RC AC
+On Linux, CI checks every native descriptor and uses Circulax with its OSDI/BOSDI
+integration to load resistor, diode and capacitor with the exact current ABI tag.
+It checks a resistor divider, diode DC current, RC AC
 transfer and RC transient decay against analytic values. The verification
 versions and dependencies are pinned in `tools/model-verification/uv.lock`.
 The numerical results must pass before publishing Linux artifacts. Circulax is
@@ -87,11 +121,21 @@ checksums are also attached to GPDK releases.
 
 ## Local reproduction
 
-Select an explicit OpenVAF-r executable built from `compiler.json`. It is a
-build prerequisite, not an installed-package dependency:
+Download the pinned compiler for your platform, or pass `--archive` with a local
+copy of that platform's release bundle. Targets are `x86_64-linux`,
+`aarch64-macos`, `x86_64-macos` and `x86_64-windows` (use `openvaf-r.exe` on Windows).
+The compiler is a build prerequisite, not an installed-package dependency.
+Rust, Pixi and a compiler source checkout are unnecessary. Native runtime audits
+still use `readelf`, `otool` or a Windows PE dependency inspector:
 
 ```sh
-python packages/gpdk-va-models/build.py --openvaf /path/to/openvaf-r --output build/models
+python packages/gpdk-va-models/prepare_compiler.py build/compiler --target x86_64-linux
+```
+
+Then build and qualify the model pack:
+
+```sh
+python packages/gpdk-va-models/build.py --openvaf build/compiler/bin/openvaf-r --output build/models
 uv sync --locked --project tools/model-verification
 uv run --locked --project tools/model-verification python packages/gpdk-va-models/qualify.py --pack build/models/manifest.json --evidence build/models/qualification.json --circulax
 python packages/gpdk-va-models/distribute.py --manifest build/models/manifest.json --qualification build/models/qualification.json --release-tag gpdk-candidate --output build/audited
@@ -109,3 +153,23 @@ requires an installed artifact wheel and gives a clear error otherwise.
 Tag release workflows publish companion wheels before the main package and
 support retrying an existing tag. Package publication follows the repository's
 normal version-bump and release process.
+
+## Per-port coordinate references
+
+Photonic catalog models expose one fixed-size real `port_references` array,
+ordered by complex optical port. Every element defaults to
+`GPDK_OPTICAL_REFERENCE` (`1.0` Ohm); there is no `r0` parameter. Catalog arrays
+are instance-scoped. The catalog records complete default arrays and generated
+manifest bindings identify their elements as `port_references[0]`, etc.
+
+See the [reference-array contract](../../docs/verilog-a.md#per-port-coordinate-references)
+for macro overrides, host validation, complete-array overrides and release gates.
+The compiler pin includes fixed-size real parameter-array support and producer
+checks for array defaults and overrides. Producer numerical verification pins the
+BOSDI source revision making version-only 0.5 loading select the current layout.
+Native manifests retain the canonical `osdi-0.5` tag. This intentionally breaks
+compatibility with historical 0.5 layouts: the native builder checks the exported
+400-byte descriptor size before reading metadata. Qualification, archiving and
+wheel packaging require the canonical tag and verified artifact hashes; compiler
+source identities remain separate provenance. Browser execution remains separately
+qualified.

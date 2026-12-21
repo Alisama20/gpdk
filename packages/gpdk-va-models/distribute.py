@@ -13,9 +13,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-validate_binary = runpy.run_path(str(Path(__file__).with_name("build.py")))[
-    "validate_binary"
-]
+BUILDER = runpy.run_path(str(Path(__file__).with_name("build.py")))
 
 TARGETS = ("x86_64-linux", "aarch64-macos", "x86_64-macos", "x86_64-windows")
 
@@ -158,9 +156,12 @@ def package(
             source = manifest.parent / relative
             if not source.resolve().is_relative_to(manifest.parent.resolve()):
                 raise ValueError("artifact escapes pack directory")
-            if artifact["abi"] != "osdi-0.5" or digest(source) != artifact["sha256"]:
+            if (
+                artifact["abi"] != BUILDER["OSDI_ABI"]
+                or digest(source) != artifact["sha256"]
+            ):
                 raise ValueError(f"artifact integrity/ABI mismatch: {relative}")
-            validate_binary(source, target)
+            BUILDER["validate_binary"](source, target)
             audits[artifact["id"]] = audit(source, target, windows_objdump)
             destination = stage / relative
             destination.parent.mkdir(parents=True, exist_ok=True)

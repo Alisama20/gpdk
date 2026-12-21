@@ -30,12 +30,35 @@ class BaseModelsVa(unittest.TestCase):
             {m["source"] for m in models},
             {p.relative_to(SOURCES).as_posix() for p in SOURCES.glob("*/*.va")},
         )
+        defines = dict(
+            re.findall(
+                r"`define (GPDK_OPTICAL_REFERENCE) ([0-9.]+)",
+                (SOURCES / "photonics/photonic_disciplines.vams").read_text(),
+            )
+        )
         for model in models:
             source = (SOURCES / model["source"]).read_text()
-            declared = {
-                k: float(v)
-                for k, v in re.findall(r"parameter real (\w+)=([^;]+);", source)
-            }
+            declared = {}
+            for name, bounds, value in re.findall(
+                r"parameter real (\w+)(\[0:\d+\])?\s*=([^;]+);", source
+            ):
+                value = value.split(" from ")[0].strip()
+                values = value[2:-1].split(",") if bounds else [value]
+                parsed = [
+                    float(defines[v.strip()[1:]] if v.strip().startswith("`") else v)
+                    for v in values
+                ]
+                if bounds:
+                    self.assertEqual(len(parsed), int(bounds[3:-1]) + 1)
+                declared[name] = parsed if bounds else parsed[0]
+            if model["domain"] == "photonics":
+                self.assertNotIn("r0", declared)
+                self.assertNotIn("parameter_default_bindings", model)
+                count = sum(bool(re.fullmatch(r"p\d+_re", p)) for p in model["ports"])
+                self.assertEqual(
+                    model["optical_port_references"],
+                    [f"port_references[{i}]" for i in range(count)],
+                )
             self.assertEqual(model["parameters"], declared, model["id"])
             self.assertEqual(set(declared), set(model["parameter_units"]))
             self.assertEqual(set(declared), set(model["parameter_domains"]))
@@ -43,6 +66,28 @@ class BaseModelsVa(unittest.TestCase):
         self.assertEqual(
             sum(m["origin"] == "maintained_verilog_a_source" for m in models), 24
         )
+
+    def test_optical_catalog_and_examples_use_one_reference_array(self):
+        """Keep the shared default and one real array across all optical sources."""
+        sources = list((SOURCES / "photonics").rglob("*.va"))
+        self.assertEqual(len(sources), 32)
+        for path in sources:
+            with self.subTest(source=path.relative_to(SOURCES)):
+                source = path.read_text()
+                arrays = re.findall(
+                    r"parameter real port_references\[0:(\d+)\]\s*=\s*'\{([^}]+)\};",
+                    source,
+                )
+                self.assertEqual(len(arrays), 1)
+                upper, defaults = arrays[0]
+                self.assertEqual(
+                    [value.strip() for value in defaults.split(",")],
+                    ["`GPDK_OPTICAL_REFERENCE"] * (int(upper) + 1),
+                )
+                self.assertNotRegex(
+                    source, r"parameter real (?:r0|reference_(?:p\d+|[pqrs]))\b"
+                )
+                self.assertNotRegex(source, r"port_references\[\d+\].*from ")
 
     @unittest.skipIf(os.name == "nt", "fixture executable uses a POSIX shebang")
     def test_browser_linker_keeps_its_dispatch_name(self):
@@ -75,6 +120,10 @@ class BaseModelsVa(unittest.TestCase):
             data = json.loads(manifest.read_text())
             self.assertEqual(len(data["artifacts"]), 35)
             self.assertEqual(
+                {artifact["abi"] for artifact in data["artifacts"]},
+                {"osdi-0.5"},
+            )
+            self.assertEqual(
                 data["provenance"]["compiler_provenance"], "source+patch-sha256"
             )
             self.assertEqual(
@@ -83,6 +132,17 @@ class BaseModelsVa(unittest.TestCase):
             )
             source = next(model for model in data["models"] if model["id"] == "source")
             self.assertEqual(source["optical_role"], "matched_source")
+            self.assertEqual(source["optical_port_references"], ["port_references[0]"])
+            catalog = json.loads((PACK / "catalog.json").read_text())
+            expected_references = {
+                model["id"]: model.get("optical_port_references")
+                for model in catalog["models"]
+            }
+            for model in data["models"]:
+                self.assertEqual(
+                    model.get("optical_port_references"),
+                    expected_references[model["id"]],
+                )
             self.assertEqual(
                 {a["target"] for a in data["artifacts"]}, {"wasm32-unknown-emscripten"}
             )
@@ -114,6 +174,32 @@ class BaseModelsVa(unittest.TestCase):
                 target="browser",
                 wasm_ld=Path("missing-linker"),
             )
+
+    def test_native_loader_rejects_other_descriptor_layouts_before_reading(self):
+        """Version 0.5 alone must not authorize reading an incompatible descriptor."""
+        import ctypes
+
+        for size in (0, 392, 408):
+            values = {
+                "OSDI_VERSION_MAJOR": 0,
+                "OSDI_VERSION_MINOR": 5,
+                "OSDI_DESCRIPTOR_SIZE": size,
+            }
+            with (
+                self.subTest(size=size),
+                mock.patch.object(ctypes, "CDLL"),
+                mock.patch.object(
+                    ctypes.c_uint32,
+                    "in_dll",
+                    side_effect=lambda library, name, values=values: ctypes.c_uint32(
+                        values[name]
+                    ),
+                ),
+                self.assertRaisesRegex(
+                    ValueError, "incompatible OSDI descriptor layout"
+                ),
+            ):
+                builder.validate_artifact(Path("model.osdi"), "not_read", 2)
 
     def test_native_target_matches_rust_platform_names(self):
         """Normalize platform names to the public loader contract."""

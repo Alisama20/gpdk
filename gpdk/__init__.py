@@ -31,7 +31,7 @@ from gpdk.tech import (
     layer_transitions,
 )
 
-__version__ = "0.0.1"
+__version__ = "0.0.3"
 
 # The cells of ``gpdk.cells.containers``, by leaf name. gdsfactory 10's ``Pdk`` has no
 # ``containers`` field and its ``cells`` is a view of every declaration under the
