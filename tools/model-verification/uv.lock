@@ -8,11 +8,8 @@ revision = 3
 version = 1
 
 [options]
-exclude-newer = "2026-12-04T14:01:18.876296792Z"
+exclude-newer = "2026-12-14T08:40:53.880736013Z"
 exclude-newer-span = "P7D"
-
-[options.exclude-newer-package]
-gsim = "2026-11-13T21:04:12Z"
 
 [[package]]
 name = "absl-py"
@@ -39,14 +36,8 @@ dependencies = [
   { name = "jaxlib" }
 ]
 name = "bosdi"
-sdist = { url = "https://files.pythonhosted.org/packages/6f/e4/50a5731d5de877ff4e4cc335cb6cc2d53a8d6be9e6436370b8db9f2bd559/bosdi-0.1.9.tar.gz", hash = "sha256:1c9d75fb657a1969207201f2d54dccb71eef1480fe50738e162e553f81bf6073", size = 1021073, upload-time = "2026-11-05T18:49:06.352Z" }
-source = { registry = "https://pypi.org/simple" }
-version = "0.1.9"
-wheels = [
-  { url = "https://files.pythonhosted.org/packages/da/8a/53050c552fd067582ed50d760b34d34546c313c8b66047e6d2362d8b9cf0/bosdi-0.1.9-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f78818de98f5ff5d39cde36769be7942e1be532c0a8cffb1d4717397f0015d57", size = 883408, upload-time = "2026-11-05T18:48:56.784Z" },
-  { url = "https://files.pythonhosted.org/packages/59/0d/e0a071dc6c93b96cdc577e5ce9b3cc40c7449c5b653cc0870c569167c2ff/bosdi-0.1.9-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:8a01cdfb46b6ea7634b01ca0a6f81bf09f0a7e922209160ee2d83c79315abbd8", size = 3106303, upload-time = "2026-11-05T18:48:58.682Z" },
-  { url = "https://files.pythonhosted.org/packages/95/a9/cad491b3fb33867d17b571e748e6eb859a127ac1ac5de70e432b7a3c7690/bosdi-0.1.9-cp312-cp312-win_amd64.whl", hash = "sha256:263c0a824770e3dc0c070a81f668d847052fc5ec77a41e0ea43f072083cb17dd", size = 374946, upload-time = "2026-11-05T18:49:00.359Z" }
-]
+source = { git = "https://github.com/gdsfactory/bosdi.git?rev=475a145b18762a13542f2a58766edd07710cfffd#475a145b18762a13542f2a58766edd07710cfffd" }
+version = "0.1.12.dev1+g475a145b1"
 
 [[package]]
 dependencies = [
@@ -179,7 +170,7 @@ version = "0.0.1"
 
 [package.metadata]
 requires-dist = [
-  { name = "bosdi", specifier = "==0.1.9" },
+  { name = "bosdi", git = "https://github.com/gdsfactory/bosdi.git?rev=475a145b18762a13542f2a58766edd07710cfffd" },
   { name = "circulax", extras = ["verilog-a"], specifier = "==0.2.7" }
 ]
 

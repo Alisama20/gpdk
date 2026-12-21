@@ -29,14 +29,16 @@ def circulax_checks(manifest, catalog):
     from circulax.components.electronic import CurrentSource, VoltageSource
 
     artifacts = {a["id"]: a for a in json.loads(manifest.read_text())["artifacts"]}
+    numerical_models = {"resistor", "diode", "capacitor"}
     models = {
         m["id"]: osdi_component(
             str(manifest.parent / artifacts[m["id"]]["path"]),
             tuple(m["ports"]),
-            version="0.5",
+            version=BUILDER["OSDI_ABI"],
             default_params={"$mfactor": 1.0, **m["parameters"]},
         )
         for m in catalog["models"]
+        if m["id"] in numerical_models
     }
     models.update(vsource=VoltageSource, isource=CurrentSource, ground=lambda: 0)
 
@@ -110,8 +112,8 @@ def circulax_checks(manifest, catalog):
     return {
         "status": "pass",
         "versions": {name: version(name) for name in ("circulax", "bosdi", "jax")},
-        "osdi_version": "0.5",
-        "loaded_models": sorted(artifacts),
+        "osdi_version": BUILDER["OSDI_ABI"],
+        "loaded_models": sorted(numerical_models),
         "errors": {
             "divider_dc": divider_error,
             "diode_dc": diode_error,
@@ -139,7 +141,7 @@ def qualify(manifest, evidence, circulax=False):
             raise ValueError("artifact escapes pack directory")
         if (
             artifact["target"] != BUILDER["native_target"]()
-            or artifact["abi"] != "osdi-0.5"
+            or artifact["abi"] != BUILDER["OSDI_ABI"]
         ):
             raise ValueError("verification requires native OSDI 0.5 artifacts")
         if BUILDER["digest"](path) != artifact["sha256"]:

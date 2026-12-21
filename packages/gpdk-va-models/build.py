@@ -16,6 +16,8 @@ from pathlib import Path
 
 PACK = Path(__file__).resolve().parent
 SOURCES = PACK / "src-python/gpdk_va_models"
+OSDI_ABI = "osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535"
+OSDI_DESCRIPTOR_SIZE_64 = 400
 
 
 def digest(path: Path) -> str:
@@ -32,6 +34,9 @@ def validate_artifact(path: Path, descriptor: str, terminals: int) -> None:
     )
     if version != (0, 5):
         raise ValueError(f"{path}: OSDI 0.5 required, found {version}")
+    size = ctypes.c_uint32.in_dll(library, "OSDI_DESCRIPTOR_SIZE").value
+    if ctypes.sizeof(ctypes.c_void_p) != 8 or size != OSDI_DESCRIPTOR_SIZE_64:
+        raise ValueError(f"{path}: incompatible OSDI descriptor layout: {size}")
     if ctypes.c_uint32.in_dll(library, "OSDI_NUM_DESCRIPTORS").value != 1:
         raise ValueError(f"{path}: expected one independently compiled descriptor")
 
@@ -178,7 +183,7 @@ def build(
                     "id": model["id"],
                     "path": relative.as_posix(),
                     "target": artifact_target,
-                    "abi": "osdi-0.5",
+                    "abi": OSDI_ABI,
                     "sha256": digest(artifact),
                 }
             )
@@ -228,13 +233,12 @@ def build(
                 "commands_json": json.dumps(commands),
                 "standard_includes": "compiler-bundled disciplines.vams; covered by compiler binary hash",
                 "validation": (
-                    "OSDI 0.5, single descriptor, exact descriptor name and terminal count"
+                    f"{OSDI_ABI}, single descriptor, exact descriptor name and terminal count"
                     if target == "native"
                     else "WebAssembly header only; OSDI ABI/descriptor admission requires the browser host"
                 ),
                 "target": artifact_target,
                 "target_cpu": target_cpu if target == "native" else "wasm32",
-                "source_baseline": "PR #89 cbc97b1e5c85daf8415889fe038a418053a8b4ac",
                 "purity": "false; no qualification inferred from language or descriptors",
                 "host": f"{target}; numerical/BOSDI/parameter AD qualification is separate",
             },

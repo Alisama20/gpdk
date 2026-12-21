@@ -101,8 +101,9 @@ CPU, and loads every binary to check its
 OSDI ABI, descriptor name and terminal count. Native binary architecture and
 SHA-256 checks precede loading. Each wheel contains these exact verified files.
 
-On Linux, CI uses Circulax with its OSDI/BOSDI integration to load every model
-explicitly as OSDI 0.5 and check a resistor divider, diode DC current, RC AC
+On Linux, CI checks every native descriptor and uses Circulax with its OSDI/BOSDI
+integration to load resistor, diode and capacitor with the exact current ABI tag.
+It checks a resistor divider, diode DC current, RC AC
 transfer and RC transient decay against analytic values. The verification
 versions and dependencies are pinned in `tools/model-verification/uv.lock`.
 The numerical results must pass before publishing Linux artifacts. Circulax is
@@ -164,5 +165,9 @@ manifest bindings identify their elements as `port_references[0]`, etc.
 See the [reference-array contract](../../docs/verilog-a.md#per-port-coordinate-references)
 for macro overrides, host validation, complete-array overrides and release gates.
 The compiler pin includes fixed-size real parameter-array support and producer
-checks for array defaults and overrides. BOSDI array transport and browser
-qualification remain separate release gates.
+checks for array defaults and overrides. Producer numerical verification pins the published BOSDI source revision adding
+explicit current-layout Python loading after 0.1.11. Native manifests use the exact
+`osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535` descriptor-layout identity;
+the native builder checks its exported 400-byte descriptor size before reading
+metadata. Qualification, archiving and wheel packaging reject legacy
+`osdi-0.5` manifest tags. Browser execution remains separately qualified.

@@ -17,7 +17,7 @@ classifiers = [
   "Operating System :: OS Independent"
 ]
 dependencies = [
-  "gpdk-py-models==0.0.1",
+  "gpdk-py-models==0.0.3",
   "gdsfactory~=9.51.0",
   "gplugins~=2.1.0",
   "doroutes>=1.5,<1.7",
@@ -31,11 +31,11 @@ license = { file = "LICENSE" }
 name = "gpdk"
 readme = "README.md"
 requires-python = "~=3.12.0"
-version = "0.0.2"
+version = "0.0.3"
 
 [project.optional-dependencies]
 active = [
-  "gpdk-py-models[active]==0.0.1"
+  "gpdk-py-models[active]==0.0.3"
 ]
 dev = [
   "jsondiff",
@@ -71,7 +71,7 @@ femwell = [
   "pandas",
   "tqdm"
 ]
-verilog-a = ["gpdk-va-models==0.0.1"]
+verilog-a = ["gpdk-va-models==0.0.3"]
 
 [tool.codespell]
 ignore-words-list = "te, te/tm, ba, fpr, fpr_spacing, ro, nd, donot, schem, distrubuted, intered, thi, whe, Aline, Adrea, inout"
@@ -153,7 +153,7 @@ message_template = "Bump to {new_version}"
 tag_template = "v{new_version}"
 
 [tool.tbump.version]
-current = "0.0.2"
+current = "0.0.3"
 regex = '''
   (?P<major>\d+)
   \.

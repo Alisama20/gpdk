@@ -39,6 +39,30 @@ class VerificationTests(unittest.TestCase):
                 VERIFY["qualify"](root / "missing.json", evidence)
             self.assertFalse(evidence.exists())
 
+    def test_legacy_manifest_abi_rejects_before_loading(self):
+        """Do not qualify ambiguous version-only tags for current-layout binaries."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "catalog.json").write_text(json.dumps({"models": [{"id": "r"}]}))
+            manifest = root / "manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "artifacts": [
+                            {
+                                "id": "r",
+                                "path": "missing.osdi",
+                                "abi": "osdi-0.5",
+                                "target": VERIFY["BUILDER"]["native_target"](),
+                            }
+                        ]
+                    }
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "native OSDI 0.5 artifacts"):
+                VERIFY["qualify"](manifest, root / "qualification.json")
+            self.assertFalse((root / "qualification.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

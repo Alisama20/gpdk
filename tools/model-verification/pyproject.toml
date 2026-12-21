@@ -1,5 +1,13 @@
 [project]
-dependencies = ["circulax[verilog-a]==0.2.7", "bosdi==0.1.9"]
+dependencies = ["circulax[verilog-a]==0.2.7", "bosdi>=0.1.11"]
 name = "gpdk-model-verification"
 requires-python = "~=3.12.0"
 version = "0.0.1"
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.uv.sources]
+# Published source fix for explicit current-layout Python loading (BOSDI PR #52).
+# This is a producer-verification dependency, never a model-wheel runtime dependency.
+bosdi = { git = "https://github.com/gdsfactory/bosdi.git", rev = "475a145b18762a13542f2a58766edd07710cfffd" }
