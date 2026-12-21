@@ -120,6 +120,10 @@ class BaseModelsVa(unittest.TestCase):
             data = json.loads(manifest.read_text())
             self.assertEqual(len(data["artifacts"]), 35)
             self.assertEqual(
+                {artifact["abi"] for artifact in data["artifacts"]},
+                {"osdi-0.5"},
+            )
+            self.assertEqual(
                 data["provenance"]["compiler_provenance"], "source+patch-sha256"
             )
             self.assertEqual(
@@ -170,6 +174,32 @@ class BaseModelsVa(unittest.TestCase):
                 target="browser",
                 wasm_ld=Path("missing-linker"),
             )
+
+    def test_native_loader_rejects_other_descriptor_layouts_before_reading(self):
+        """Version 0.5 alone must not authorize reading an incompatible descriptor."""
+        import ctypes
+
+        for size in (0, 392, 408):
+            values = {
+                "OSDI_VERSION_MAJOR": 0,
+                "OSDI_VERSION_MINOR": 5,
+                "OSDI_DESCRIPTOR_SIZE": size,
+            }
+            with (
+                self.subTest(size=size),
+                mock.patch.object(ctypes, "CDLL"),
+                mock.patch.object(
+                    ctypes.c_uint32,
+                    "in_dll",
+                    side_effect=lambda library, name, values=values: ctypes.c_uint32(
+                        values[name]
+                    ),
+                ),
+                self.assertRaisesRegex(
+                    ValueError, "incompatible OSDI descriptor layout"
+                ),
+            ):
+                builder.validate_artifact(Path("model.osdi"), "not_read", 2)
 
     def test_native_target_matches_rust_platform_names(self):
         """Normalize platform names to the public loader contract."""

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / "src-python/gpdk_va_models"
 BUILD = ROOT.parents[1] / "build/gpdk-va-models"
 BUILD.mkdir(parents=True, exist_ok=True)
-validate_binary = runpy.run_path(str(ROOT / "build.py"))["validate_binary"]
+BUILDER = runpy.run_path(str(ROOT / "build.py"))
 PLATFORMS = {
     "x86_64-linux": "manylinux_2_34_x86_64",
     "aarch64-macos": "macosx_13_0_arm64",
@@ -112,11 +112,11 @@ def qualified_pack():
         if not path.resolve().is_relative_to(pack):
             raise ValueError("artifact escapes pack directory")
         if (
-            artifact["abi"] != "osdi-0.5"
+            artifact["abi"] != BUILDER["OSDI_ABI"]
             or hashlib.sha256(path.read_bytes()).hexdigest() != artifact["sha256"]
         ):
             raise ValueError("artifact integrity/ABI mismatch")
-        validate_binary(path, target)
+        BUILDER["validate_binary"](path, target)
         files.append(name)
     return pack, files, pin, PLATFORMS[target]
 

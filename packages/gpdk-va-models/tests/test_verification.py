@@ -39,6 +39,30 @@ class VerificationTests(unittest.TestCase):
                 VERIFY["qualify"](root / "missing.json", evidence)
             self.assertFalse(evidence.exists())
 
+    def test_obsolete_manifest_abi_rejects_before_loading(self):
+        """Reject obsolete source-suffixed tags before loading binaries."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "catalog.json").write_text(json.dumps({"models": [{"id": "r"}]}))
+            manifest = root / "manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "artifacts": [
+                            {
+                                "id": "r",
+                                "path": "missing.osdi",
+                                "abi": "osdi-0.5-c8f7a30143e8ac28cc68819879ba1f8b2f12e535",
+                                "target": VERIFY["BUILDER"]["native_target"](),
+                            }
+                        ]
+                    }
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "native OSDI 0.5 artifacts"):
+                VERIFY["qualify"](manifest, root / "qualification.json")
+            self.assertFalse((root / "qualification.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
