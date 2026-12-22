@@ -4,11 +4,8 @@ requires = ["flit_core>=3.2,<5"]
 
 [project]
 dependencies = [
-  "jax>=0.7.2,<0.10",
-  "sax~=0.18.2",
   "numpy>=2.2,<3",
   "xarray>=2025.1",
-  "jaxtyping>=0.3,<0.4",
   "scipy>=1.12,<2"
 ]
 description = "Standalone GPDK SAX and Circulax Python circuit models"
@@ -19,7 +16,8 @@ requires-python = ">=3.12"
 version = "0.0.4"
 
 [project.optional-dependencies]
-active = ["circulax>=0.2.3"]
+active = ["gpdk-py-models[jax]==0.0.4", "circulax>=0.2.3"]
+jax = ["jax>=0.7.2,<0.10", "sax~=0.18.2", "jaxtyping>=0.3,<0.4"]
 
 [tool.flit.module]
 name = "gpdk_py_models"

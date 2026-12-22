@@ -68,7 +68,7 @@ femwell = [
   "pandas",
   "tqdm"
 ]
-models = ["gpdk-py-models==0.0.4"]
+models = ["gpdk-py-models[jax]==0.0.4"]
 plugins = ["gplugins~=2.1.0"]
 routing = ["doroutes>=1.5,<1.7", "playdough>=0.5.2,<0.7.0"]
 verilog-a = ["gpdk-va-models==0.0.4"]

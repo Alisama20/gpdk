@@ -11,7 +11,7 @@ required-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-14T23:22:44.079301919Z"
+exclude-newer = "2026-12-15T22:13:25.464214442Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -876,7 +876,7 @@ source = { editable = "packages/gpdk" }
 dependencies = [
     { name = "doroutes" },
     { name = "gpdk-core" },
-    { name = "gpdk-py-models" },
+    { name = "gpdk-py-models", extra = ["jax"] },
     { name = "gplugins" },
     { name = "playdough" },
 ]
@@ -885,8 +885,8 @@ dependencies = [
 requires-dist = [
     { name = "doroutes", specifier = ">=1.5,<1.7" },
     { name = "gpdk-core", specifier = "==0.0.4" },
-    { name = "gpdk-py-models", specifier = "==0.0.4" },
     { name = "gpdk-py-models", extras = ["active"], marker = "extra == 'active'", specifier = "==0.0.4" },
+    { name = "gpdk-py-models", extras = ["jax"], specifier = "==0.0.4" },
     { name = "gpdk-va-models", marker = "extra == 'verilog-a'", specifier = "==0.0.4" },
     { name = "gplugins", specifier = "~=2.1.0" },
     { name = "gplugins", extras = ["femwell"], marker = "extra == 'femwell'", specifier = "~=2.1.0" },
@@ -964,7 +964,7 @@ femwell = [
     { name = "tqdm" },
 ]
 models = [
-    { name = "gpdk-py-models" },
+    { name = "gpdk-py-models", extra = ["jax"] },
 ]
 plugins = [
     { name = "gplugins" },
@@ -988,8 +988,8 @@ dev = [
 requires-dist = [
     { name = "doroutes", marker = "extra == 'routing'", specifier = ">=1.5,<1.7" },
     { name = "gdsfactory", specifier = "~=9.51.0" },
-    { name = "gpdk-py-models", marker = "extra == 'models'", editable = "packages/gpdk-py-models" },
     { name = "gpdk-py-models", extras = ["active"], marker = "extra == 'active'", editable = "packages/gpdk-py-models" },
+    { name = "gpdk-py-models", extras = ["jax"], marker = "extra == 'models'", editable = "packages/gpdk-py-models" },
     { name = "gpdk-va-models", marker = "extra == 'verilog-a'", editable = "packages/gpdk-va-models" },
     { name = "gplugins", marker = "extra == 'plugins'", specifier = "~=2.1.0" },
     { name = "gplugins", extras = ["femwell"], marker = "extra == 'femwell'", specifier = "~=2.1.0" },
@@ -1021,7 +1021,7 @@ requires-dist = [
     { name = "tqdm", marker = "extra == 'femwell'" },
     { name = "zensical", marker = "extra == 'docs'", specifier = ">=0.0.40,<0.2.0" },
 ]
-provides-extras = ["models", "routing", "plugins", "active", "dev", "docs", "femwell", "verilog-a"]
+provides-extras = ["active", "dev", "docs", "femwell", "models", "plugins", "routing", "verilog-a"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1035,10 +1035,7 @@ name = "gpdk-py-models"
 version = "0.0.4"
 source = { editable = "packages/gpdk-py-models" }
 dependencies = [
-    { name = "jax" },
-    { name = "jaxtyping" },
     { name = "numpy" },
-    { name = "sax" },
     { name = "scipy" },
     { name = "xarray" },
 ]
@@ -1046,19 +1043,28 @@ dependencies = [
 [package.optional-dependencies]
 active = [
     { name = "circulax" },
+    { name = "jax" },
+    { name = "jaxtyping" },
+    { name = "sax" },
+]
+jax = [
+    { name = "jax" },
+    { name = "jaxtyping" },
+    { name = "sax" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "circulax", marker = "extra == 'active'", specifier = ">=0.2.3" },
-    { name = "jax", specifier = ">=0.7.2,<0.10" },
-    { name = "jaxtyping", specifier = ">=0.3,<0.4" },
+    { name = "gpdk-py-models", extras = ["jax"], marker = "extra == 'active'", specifier = "==0.0.4" },
+    { name = "jax", marker = "extra == 'jax'", specifier = ">=0.7.2,<0.10" },
+    { name = "jaxtyping", marker = "extra == 'jax'", specifier = ">=0.3,<0.4" },
     { name = "numpy", specifier = ">=2.2,<3" },
-    { name = "sax", specifier = "~=0.18.2" },
+    { name = "sax", marker = "extra == 'jax'", specifier = "~=0.18.2" },
     { name = "scipy", specifier = ">=1.12,<2" },
     { name = "xarray", specifier = ">=2025.1" },
 ]
-provides-extras = ["active"]
+provides-extras = ["jax", "active"]
 
 [[package]]
 name = "gpdk-va-models"

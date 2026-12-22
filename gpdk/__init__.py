@@ -54,6 +54,8 @@ class _MaterialCardPdk(Pdk):
 
 def get_models() -> dict:
     """Return Python circuit models, requiring the optional model distribution."""
+    require_module("jax", extra="models")
+    require_module("sax", extra="models")
     return require_module("gpdk_py_models", extra="models").get_models()
 
 
@@ -84,7 +86,13 @@ def get_pdk() -> _MaterialCardPdk:
         constants=GenericConstants(),
         connectivity=LAYER_CONNECTIVITY,
         routing_strategies=routing_strategies,
-        models=get_models() if find_spec("gpdk_py_models") is not None else {},
+        models=(
+            get_models()
+            if all(
+                find_spec(name) is not None for name in ("gpdk_py_models", "jax", "sax")
+            )
+            else {}
+        ),
     )
 
 
