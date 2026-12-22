@@ -7,3 +7,10 @@ Runtime model dependencies:
 SAX: https://github.com/flaport/sax
 Circulax (optional): https://github.com/gdsfactory/circulax
 Their respective licenses apply to those separate dependencies.
+
+The analytical models in gpdk_py_models/_sax_models.py are adapted from
+SAX 0.18.2 (sax/models/straight.py, mmis.py, crossings.py, couplers.py).
+Copyright 2025 Floris Laporte. Licensed under Apache-2.0 in LICENSE-SAX,
+also included in gpdk_py_models/LICENSE-SAX in the wheel. Changes fix the
+optical port names, remove SAX imports/decorators, and make scalar MMI
+normalization explicit without changing its numerical semantics.

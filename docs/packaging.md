@@ -109,10 +109,20 @@ source/data discovery and dependency checks pass. CircuitSim's authoring-only
 wheel at `8fc7dfc6fca9d6411c38e15e3365a3dfc5c2e7bd` also installs without these
 packages, and a bounded JAX/SAX source-capture control succeeds.
 
-The unchanged installed GPDK waveguide source fails capture at `sax.models`.
-Couplers, the package initializer and active models first fail at `pathlib`,
-`inspect` and `circulax.components.base_component`, respectively. These first
-errors are not an exhaustive audit. This patch enables source installation;
-it does not establish real GPDK model capture or numerical execution. Adapter
-support and end-to-end qualification are tracked in
+GPDK now owns the five analytical model functions previously imported from
+`sax.models`, with the upstream Apache-2.0 license and attribution preserved.
+The waveguide, passive-component and grating source modules load those local
+laws without importing the registry/lookup-table package initializer.
+
+The installed-wheel Frosdi regression captures and compiles twelve analytical
+entry points, evaluates their native F/Q at three wavelengths, and checks their
+local state Jacobians against finite differences. Actual JAX/JAXlib/SAX/Circulax
+imports are blocked throughout. Separate reference tests compare all five
+ported laws against SAX 0.18.2 for scalar/vector inputs and nondefault settings,
+and check ordinary JAX JIT/derivative behavior. The scalar MMI normalization
+is deliberately retained; see the [model guide](../packages/gpdk-py-models/README.md).
+
+These are native Linux Frosdi model-expression checks, not a new whole-circuit
+CircuitSim or browser qualification. Table-based couplers and active-model
+capture remain separately tracked in
 [CircuitSim #464](https://github.com/doplaydo/gdsf-circuitsim/issues/464).

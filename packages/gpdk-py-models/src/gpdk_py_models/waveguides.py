@@ -2,14 +2,13 @@
 
 import jax.numpy as jnp
 import sax
-import sax.models as sm
 from numpy.typing import NDArray
 
-sax.set_port_naming_strategy("optical")
+from . import _sax_models as sm
 
 nm = 1e-3
 
-FloatArray = NDArray[jnp.floating]
+FloatArray = NDArray
 Float = float | FloatArray
 
 ################

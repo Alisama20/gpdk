@@ -71,9 +71,11 @@ that a matching optical model is available for that solver.
 `gpdk-py-models` provides Python model sources and lookup data without JAX or
 layout tools, for source-capture consumers such as Frosdi. Install
 `gpdk-py-models[jax]` for ordinary `import gpdk_py_models` and SAX execution,
-or `gpdk-py-models[active]` for
-its Circulax active models. GPDK includes the Python package by default and
-keeps the existing `gpdk.models` imports as compatibility exports.
+or `gpdk-py-models[active]` for its Circulax active models. GPDK includes the Python package by default and
+keeps the existing `gpdk.models` imports as compatibility exports. The analytical
+waveguide/MMI/grating/crossing laws live in GPDK; their installed sources can
+be captured through Frosdi without installing JAX or SAX. See the
+[model package guide](packages/gpdk-py-models/README.md).
 
 `gpdk-va-models` provides the [Verilog-A sources and precompiled OSDI models](packages/gpdk-va-models/README.md).
 Install it on its own for simulation, or select `gpdk[verilog-a]` alongside

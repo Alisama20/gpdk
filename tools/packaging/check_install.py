@@ -48,6 +48,9 @@ def main():
             for name in (
                 "__init__.py",
                 "waveguides.py",
+                "_sax_models.py",
+                "passive.py",
+                "LICENSE-SAX",
                 "couplers.py",
                 "active.py",
                 "directional_coupler_strip.nc",
