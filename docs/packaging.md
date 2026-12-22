@@ -78,9 +78,3 @@ If a direct upgrade already damaged core, reinstall `gpdk-core==0.0.4` with
 `python -m pip install --force-reinstall gpdk-core==0.0.4`, then run `pip check`.
 The analogous BOSDI ownership transfer requires removing old `bosdi` before
 installing `bosdi==0.1.13`; its numerical JAX bounds are unchanged.
-
-The ordinary pip wheel matrix also resolved playdough 0.6.17 with JAX/JAXlib
-0.9.2, SAX 0.18.2 and Circulax 0.2.7 in the full environment; its seven
-standalone model tests passed. Exact resolved installations, artifact pins,
-commands and candidate checksums are recorded in
-[evidence/packaging-20261222.json](evidence/packaging-20261222.json).
