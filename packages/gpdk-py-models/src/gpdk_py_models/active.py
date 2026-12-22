@@ -6,13 +6,24 @@ Requires ``circulax`` to be installed (``pip install gpdk-py-models[active]``).
 from __future__ import annotations
 
 import jax.numpy as jnp
-from circulax.components.base_component import (
-    PhysicsReturn,
-    Signals,
-    States,
-    component,
-)
-from circulax.s_transforms import s_to_y
+
+try:
+    from circulax.components.base_component import (
+        PhysicsReturn,
+        Signals,
+        States,
+        component,
+    )
+    from circulax.s_transforms import s_to_y
+except ModuleNotFoundError as error:
+    if error.name != "circulax":
+        raise
+    raise ModuleNotFoundError(
+        "Active GPDK models require Circulax. Install 'gpdk-py-models[active]' "
+        "or 'gpdk[active]'.",
+        name="circulax",
+    ) from error
+
 
 __all__ = [
     "ge_photodetector",

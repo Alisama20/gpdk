@@ -19,10 +19,9 @@ obstacle, and watch the routes update.
 from __future__ import annotations
 
 import gdsfactory as gf
-import jax
-import playdough as pld
 
 import gpdk
+from gpdk._optional import require_module
 from gpdk.routing_strategies import route_bundle_playdough
 
 _CONFIGURED = False
@@ -30,6 +29,8 @@ _CONFIGURED = False
 
 def _ensure_configured() -> None:
     global _CONFIGURED  # noqa: PLW0603
+    pld = require_module("playdough", extra="routing")
+    jax = require_module("jax", extra="routing")
     if _CONFIGURED:
         return
     gpdk.PDK.activate()

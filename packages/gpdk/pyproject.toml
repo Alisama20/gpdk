@@ -1,0 +1,61 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=77"]
+
+[project]
+dependencies = [
+  "gpdk-core==0.0.4",
+  "gpdk-py-models==0.0.4",
+  "gplugins~=2.1.0",
+  "doroutes>=1.5,<1.7",
+  "playdough>=0.5.2,<0.7.0"
+]
+description = "Full generic PDK with layout, SAX/JAX models and routing integrations"
+license = { file = "LICENSE" }
+name = "gpdk"
+readme = "README.md"
+requires-python = "~=3.12.0"
+version = "0.0.4"
+
+[project.optional-dependencies]
+active = [
+  "gpdk-py-models[active]==0.0.4"
+]
+dev = [
+  "jsondiff",
+  "pre-commit",
+  "pytest",
+  "pytest-cov",
+  "pytest-github-actions-annotate-failures",
+  "pytest-randomly",
+  "pytest_regressions",
+  "tbump",
+  "towncrier"
+]
+docs = [
+  "jupyter",
+  "jupyter-book",
+  "jupytext",
+  "matplotlib",
+  "nbconvert",
+  "soupsieve>=4.0",  # Security floor for nbconvert's Beautiful Soup dependency.
+  "mkdocstrings[python]>=0.27.0",
+  "zensical>=0.0.40,<0.2.0"
+]
+# Renders and executes the notebooks under notebooks/ (the femwell stack).
+# tidy3d is intentionally excluded: it pins filelock<4, which reverts the
+# security floor the repo keeps on filelock (see the Code Security scan).
+femwell = [
+  "gplugins[femwell]~=2.1.0",
+  "ipykernel",
+  "ipywidgets",
+  "jupyter",
+  "matplotlib",
+  "nbconvert",
+  "pandas",
+  "tqdm"
+]
+verilog-a = ["gpdk-va-models==0.0.4"]
+
+[tool.setuptools]
+packages = []

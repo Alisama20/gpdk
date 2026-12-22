@@ -1,6 +1,7 @@
 """Generic PDK for gdsfactory."""
 
 from functools import lru_cache
+from importlib.util import find_spec
 from typing import Any
 
 from gdsfactory.get_factories import get_cells
@@ -12,12 +13,11 @@ from gpdk import (
     _schematic,  # noqa: F401  # registers cell metadata annotations
     cells,
     config,
-    models,
     tech,
 )
+from gpdk._optional import require_module
 from gpdk.config import PATH
 from gpdk.material_cards import MATERIAL_CARDS
-from gpdk.models import get_models
 from gpdk.routing_strategies import routing_strategies
 from gpdk.simulation_settings import materials_index
 from gpdk.tech import (
@@ -30,7 +30,7 @@ from gpdk.tech import (
     layer_transitions,
 )
 
-__version__ = "0.0.3"
+__version__ = "0.0.4"
 
 _cells = get_cells([cells])
 _containers = get_cells([cells.containers])
@@ -52,6 +52,20 @@ class _MaterialCardPdk(Pdk):
         self.material_cards = _material_cards_adapter.validate_python(material_cards)
 
 
+def get_models() -> dict:
+    """Return Python circuit models, requiring the optional model distribution."""
+    return require_module("gpdk_py_models", extra="models").get_models()
+
+
+def __getattr__(name: str) -> Any:
+    if name == "models":
+        require_module("gpdk_py_models", extra="models")
+        from importlib import import_module
+
+        return import_module("gpdk.models")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 @lru_cache
 def get_pdk() -> _MaterialCardPdk:
     """Return the generic PDK."""
@@ -70,7 +84,7 @@ def get_pdk() -> _MaterialCardPdk:
         constants=GenericConstants(),
         connectivity=LAYER_CONNECTIVITY,
         routing_strategies=routing_strategies,
-        models=get_models(),
+        models=get_models() if find_spec("gpdk_py_models") is not None else {},
     )
 
 

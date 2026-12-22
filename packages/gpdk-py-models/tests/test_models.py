@@ -1,6 +1,8 @@
 """Exercise the installed model library without importing layout tools."""
 
+import importlib
 import importlib.metadata
+import importlib.util
 import re
 import sys
 import unittest
@@ -15,6 +17,13 @@ import sax
 
 class StandaloneModels(unittest.TestCase):
     """Keep the numerical model API usable independently of the layout PDK."""
+
+    def test_missing_active_dependency_is_actionable(self):
+        """An absent optional adapter explains how to install the active extra."""
+        if importlib.util.find_spec("circulax") is not None:
+            self.skipTest("active adapter is installed")
+        with self.assertRaisesRegex(ModuleNotFoundError, r"gpdk-py-models\[active\]"):
+            importlib.import_module("gpdk_py_models.active")
 
     def test_registry_and_waveguide(self):
         """The public registry supplies callable models with their original ports."""

@@ -12,9 +12,9 @@ from __future__ import annotations
 from functools import partial
 
 import gdsfactory as gf
-from doroutes import add_bundle_astar
-from doroutes.routing import add_route_manual
 from gdsfactory.typings import ComponentSpec
+
+from gpdk._optional import require_module
 
 # Escape stub lengths from the l_e2 / r_e2 heater ports to their
 # shelves; r_e2 shelves higher to pass over its sibling's via pad.
@@ -111,6 +111,10 @@ def _route_side(
     Stage 2: one doroutes A* bundle per column carries the staged
     traces to the column's pad group, rightmost column first.
     """
+    add_bundle_astar = require_module("doroutes", extra="routing").add_bundle_astar
+    add_route_manual = require_module(
+        "doroutes.routing", extra="routing"
+    ).add_route_manual
     dbu = 1000
     xs_metal = gf.get_cross_section("metal_routing")
     metal_width = xs_metal.width

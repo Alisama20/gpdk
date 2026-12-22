@@ -1,4 +1,4 @@
-# gpdk 0.0.3
+# gpdk 0.0.4
 
 The generic PDK for [gdsfactory](https://github.com/gdsfactory/gdsfactory), packaged as a
 standalone PDK.
@@ -9,6 +9,32 @@ standalone PDK.
 ## Installation
 
     pip install gpdk
+
+The full `gpdk==0.0.4` installation retains SAX/JAX models and the existing
+routing/plugin dependencies. Its `active`, `verilog-a`, `dev`, `docs` and
+`femwell` extras remain explicit. VA models remain opt-in.
+
+For layout and compiled-model consumers without JAX:
+
+```sh
+pip install gpdk-core==0.0.4 gpdk-va-models==0.0.4
+pip check
+```
+
+`gpdk-core` exclusively owns the `gpdk` import package, layout cells and
+technology. Its base runtime dependency closure excludes JAX/JAXlib, SAX and
+Circulax. `gpdk` is a dependency aggregate and installs no `gpdk/` files.
+`gpdk-py-models` owns `gpdk_py_models`; existing `gpdk.models` imports and full
+PDK model registration are preserved when that distribution is installed.
+A core-only PDK has an empty Python model registry. Requesting Python models
+or optional routing without their dependencies raises installation guidance.
+`gpdk-core[models]`, `[routing]` and `[plugins]` opt into those integrations.
+
+`gpdk-va-models` discovers and validates the installed qualified pack offline;
+installation never compiles a model. Native consumers select the checked
+`bosdi-runtime` library explicitly through Circulox's public typed facade.
+The full BOSDI JAX adapter has a separate supported JAX environment and is not
+a dependency of core or VA models. See [packaging and release checks](docs/packaging.md).
 
 ## Usage
 

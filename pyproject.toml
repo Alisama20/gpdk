@@ -7,6 +7,7 @@ requires = ["flit_core>=3.2,<5"]
 [dependency-groups]
 dev = [
   "gdsfactoryplus",
+  "gpdk==0.0.4",
   "ruff>=0.16.5"
 ]
 
@@ -17,25 +18,21 @@ classifiers = [
   "Operating System :: OS Independent"
 ]
 dependencies = [
-  "gpdk-py-models==0.0.3",
   "gdsfactory~=9.51.0",
-  "gplugins~=2.1.0",
-  "doroutes>=1.5,<1.7",
-  "playdough>=0.5.2,<0.7.0",
   "pdk-schema~=0.3.0",
   "pytz"
 ]
 description = "Generic PDK for gdsfactory"
 keywords = ["eda", "photonics", "python", "pdk"]
 license = { file = "LICENSE" }
-name = "gpdk"
+name = "gpdk-core"
 readme = "README.md"
 requires-python = "~=3.12.0"
-version = "0.0.3"
+version = "0.0.4"
 
 [project.optional-dependencies]
 active = [
-  "gpdk-py-models[active]==0.0.3"
+  "gpdk-py-models[active]==0.0.4"
 ]
 dev = [
   "jsondiff",
@@ -71,10 +68,16 @@ femwell = [
   "pandas",
   "tqdm"
 ]
-verilog-a = ["gpdk-va-models==0.0.3"]
+models = ["gpdk-py-models==0.0.4"]
+plugins = ["gplugins~=2.1.0"]
+routing = ["doroutes>=1.5,<1.7", "playdough>=0.5.2,<0.7.0"]
+verilog-a = ["gpdk-va-models==0.0.4"]
 
 [tool.codespell]
 ignore-words-list = "te, te/tm, ba, fpr, fpr_spacing, ro, nd, donot, schem, distrubuted, intered, thi, whe, Aline, Adrea, inout"
+
+[tool.flit.module]
+name = "gpdk"
 
 [tool.gdsfactoryplus]
 name = "gpdk"
@@ -142,18 +145,20 @@ select = ["B", "C", "D", "E", "F", "I", "T10", "UP", "W"]
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+# Retained for the shared PDK structure checks. Flit includes the complete
+# gpdk module tree, including these technology assets.
 [tool.setuptools.package-data]
 "*" = ["klayout/**/*", "gds/**/*"]
 
 [tool.tbump]
-file = [{ src = "README.md" }, { src = "pyproject.toml" }, { src = "gpdk/__init__.py" }, { src = "packages/gpdk-va-models/pyproject.toml" }, { src = "packages/gpdk-py-models/pyproject.toml" }]
+file = [{ src = "packages/gpdk/pyproject.toml" }, { src = "README.md" }, { src = "pyproject.toml" }, { src = "gpdk/__init__.py" }, { src = "packages/gpdk-va-models/pyproject.toml" }, { src = "packages/gpdk-py-models/pyproject.toml" }]
 
 [tool.tbump.git]
 message_template = "Bump to {new_version}"
 tag_template = "v{new_version}"
 
 [tool.tbump.version]
-current = "0.0.3"
+current = "0.0.4"
 regex = '''
   (?P<major>\d+)
   \.
@@ -187,6 +192,8 @@ required-environments = [
 gsim = "2026-11-13T21:04:12Z"
 
 [tool.uv.sources]
+gpdk = { path = "packages/gpdk", editable = true }
+gpdk-core = { path = ".", editable = true }
 gpdk-py-models = { path = "packages/gpdk-py-models", editable = true }
 # Source development can run layout checks before model wheels are released.
 # Published metadata retains the exact model distribution dependencies above.

@@ -4,8 +4,9 @@
 waveguides that converge into a tightly-pitched bundle line.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -14,6 +15,7 @@ def sample_routing_fan_in_manhattan() -> gf.Component:
 
     Each port goes straight then turns 90 degrees onto the bundle line.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame(orientation="e")
     c.add_ports(ref)
@@ -33,6 +35,7 @@ def sample_routing_fan_in_sbend() -> gf.Component:
     Each port is routed via two euler bends connected by an angled
     straight. Best when port pitch < 2*radius.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame(
         orientation="e",
@@ -58,6 +61,7 @@ def sample_routing_fan_in_lbend() -> gf.Component:
     Each port emits straight, 90-degree bend, straight. The bundle
     direction ends up perpendicular to the input direction.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame(orientation="e")
     c.add_ports(ref)

@@ -11,7 +11,7 @@ required-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-14T08:28:39.594412849Z"
+exclude-newer = "2026-12-14T23:22:44.079301919Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -871,15 +871,60 @@ wheels = [
 
 [[package]]
 name = "gpdk"
-version = "0.0.3"
-source = { editable = "." }
+version = "0.0.4"
+source = { editable = "packages/gpdk" }
 dependencies = [
     { name = "doroutes" },
-    { name = "gdsfactory" },
+    { name = "gpdk-core" },
     { name = "gpdk-py-models" },
     { name = "gplugins" },
-    { name = "pdk-schema" },
     { name = "playdough" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "doroutes", specifier = ">=1.5,<1.7" },
+    { name = "gpdk-core", specifier = "==0.0.4" },
+    { name = "gpdk-py-models", specifier = "==0.0.4" },
+    { name = "gpdk-py-models", extras = ["active"], marker = "extra == 'active'", specifier = "==0.0.4" },
+    { name = "gpdk-va-models", marker = "extra == 'verilog-a'", specifier = "==0.0.4" },
+    { name = "gplugins", specifier = "~=2.1.0" },
+    { name = "gplugins", extras = ["femwell"], marker = "extra == 'femwell'", specifier = "~=2.1.0" },
+    { name = "ipykernel", marker = "extra == 'femwell'" },
+    { name = "ipywidgets", marker = "extra == 'femwell'" },
+    { name = "jsondiff", marker = "extra == 'dev'" },
+    { name = "jupyter", marker = "extra == 'docs'" },
+    { name = "jupyter", marker = "extra == 'femwell'" },
+    { name = "jupyter-book", marker = "extra == 'docs'" },
+    { name = "jupytext", marker = "extra == 'docs'" },
+    { name = "matplotlib", marker = "extra == 'docs'" },
+    { name = "matplotlib", marker = "extra == 'femwell'" },
+    { name = "mkdocstrings", extras = ["python"], marker = "extra == 'docs'", specifier = ">=0.27.0" },
+    { name = "nbconvert", marker = "extra == 'docs'" },
+    { name = "nbconvert", marker = "extra == 'femwell'" },
+    { name = "pandas", marker = "extra == 'femwell'" },
+    { name = "playdough", specifier = ">=0.5.2,<0.7.0" },
+    { name = "pre-commit", marker = "extra == 'dev'" },
+    { name = "pytest", marker = "extra == 'dev'" },
+    { name = "pytest-cov", marker = "extra == 'dev'" },
+    { name = "pytest-github-actions-annotate-failures", marker = "extra == 'dev'" },
+    { name = "pytest-randomly", marker = "extra == 'dev'" },
+    { name = "pytest-regressions", marker = "extra == 'dev'" },
+    { name = "soupsieve", marker = "extra == 'docs'", specifier = ">=4.0" },
+    { name = "tbump", marker = "extra == 'dev'" },
+    { name = "towncrier", marker = "extra == 'dev'" },
+    { name = "tqdm", marker = "extra == 'femwell'" },
+    { name = "zensical", marker = "extra == 'docs'", specifier = ">=0.0.40,<0.2.0" },
+]
+provides-extras = ["active", "dev", "docs", "femwell", "verilog-a"]
+
+[[package]]
+name = "gpdk-core"
+version = "0.0.4"
+source = { editable = "." }
+dependencies = [
+    { name = "gdsfactory" },
+    { name = "pdk-schema" },
     { name = "pytz" },
 ]
 
@@ -918,6 +963,16 @@ femwell = [
     { name = "pandas" },
     { name = "tqdm" },
 ]
+models = [
+    { name = "gpdk-py-models" },
+]
+plugins = [
+    { name = "gplugins" },
+]
+routing = [
+    { name = "doroutes" },
+    { name = "playdough" },
+]
 verilog-a = [
     { name = "gpdk-va-models" },
 ]
@@ -925,17 +980,18 @@ verilog-a = [
 [package.dev-dependencies]
 dev = [
     { name = "gdsfactoryplus" },
+    { name = "gpdk" },
     { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "doroutes", specifier = ">=1.5,<1.7" },
+    { name = "doroutes", marker = "extra == 'routing'", specifier = ">=1.5,<1.7" },
     { name = "gdsfactory", specifier = "~=9.51.0" },
-    { name = "gpdk-py-models", editable = "packages/gpdk-py-models" },
+    { name = "gpdk-py-models", marker = "extra == 'models'", editable = "packages/gpdk-py-models" },
     { name = "gpdk-py-models", extras = ["active"], marker = "extra == 'active'", editable = "packages/gpdk-py-models" },
     { name = "gpdk-va-models", marker = "extra == 'verilog-a'", editable = "packages/gpdk-va-models" },
-    { name = "gplugins", specifier = "~=2.1.0" },
+    { name = "gplugins", marker = "extra == 'plugins'", specifier = "~=2.1.0" },
     { name = "gplugins", extras = ["femwell"], marker = "extra == 'femwell'", specifier = "~=2.1.0" },
     { name = "ipykernel", marker = "extra == 'femwell'" },
     { name = "ipywidgets", marker = "extra == 'femwell'" },
@@ -951,7 +1007,7 @@ requires-dist = [
     { name = "nbconvert", marker = "extra == 'femwell'" },
     { name = "pandas", marker = "extra == 'femwell'" },
     { name = "pdk-schema", specifier = "~=0.3.0" },
-    { name = "playdough", specifier = ">=0.5.2,<0.7.0" },
+    { name = "playdough", marker = "extra == 'routing'", specifier = ">=0.5.2,<0.7.0" },
     { name = "pre-commit", marker = "extra == 'dev'" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pytest-cov", marker = "extra == 'dev'" },
@@ -965,17 +1021,18 @@ requires-dist = [
     { name = "tqdm", marker = "extra == 'femwell'" },
     { name = "zensical", marker = "extra == 'docs'", specifier = ">=0.0.40,<0.2.0" },
 ]
-provides-extras = ["active", "dev", "docs", "femwell", "verilog-a"]
+provides-extras = ["models", "routing", "plugins", "active", "dev", "docs", "femwell", "verilog-a"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "gdsfactoryplus" },
+    { name = "gpdk", editable = "packages/gpdk" },
     { name = "ruff", specifier = ">=0.16.5" },
 ]
 
 [[package]]
 name = "gpdk-py-models"
-version = "0.0.3"
+version = "0.0.4"
 source = { editable = "packages/gpdk-py-models" }
 dependencies = [
     { name = "jax" },
@@ -1005,7 +1062,7 @@ provides-extras = ["active"]
 
 [[package]]
 name = "gpdk-va-models"
-version = "0.0.3"
+version = "0.0.4"
 source = { editable = "packages/gpdk-va-models" }
 
 [[package]]

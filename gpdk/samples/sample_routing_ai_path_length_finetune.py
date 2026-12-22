@@ -6,10 +6,9 @@ routes (R0-R3, R1-R4, R2-R5) to sub-micron accuracy.
 """
 
 import gdsfactory as gf
-import jax
-import playdough as pld
 
 import gpdk
+from gpdk._optional import require_module
 
 _SCALE = 2.0
 _N_PORTS = 3
@@ -20,6 +19,8 @@ _CONFIGURED = False
 
 def _ensure_configured() -> None:
     global _CONFIGURED  # noqa: PLW0603
+    pld = require_module("playdough", extra="routing")
+    jax = require_module("jax", extra="routing")
     if _CONFIGURED:
         return
     gpdk.PDK.activate()
@@ -122,6 +123,7 @@ def sample_routing_ai_path_length_manhattan() -> gf.Component:
     ``sample_routing_ai_path_length_finetune`` to see the effect
     of gradient-based length matching.
     """
+    pld = require_module("playdough", extra="routing")
     _ensure_configured()
     c, b0_sp, b0_ep, b1_sp, b1_ep, obstacles, xs = _build_scene()
 
@@ -145,6 +147,7 @@ def sample_routing_ai_path_length_finetune() -> gf.Component:
     Finetuning adjusts pivot positions until paired routes match
     to sub-micron accuracy.
     """
+    pld = require_module("playdough", extra="routing")
     _ensure_configured()
     c, b0_sp, b0_ep, b1_sp, b1_ep, obstacles, xs = _build_scene()
 

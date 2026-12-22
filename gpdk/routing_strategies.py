@@ -7,12 +7,28 @@ from functools import partial
 from typing import Any, Protocol
 
 import gdsfactory as gf
-from doroutes.bundles import add_bundle_astar
 from gdsfactory.routing.factories import support_nets
 
+from gpdk._optional import require_module
 from gpdk.cells.bends import bend_s as _bend_s
-from gpdk.routing_3d import route_bundle_3d
 from gpdk.tech import routing_strategies as _base_strategies
+
+
+def add_bundle_astar(*args: Any, **kwargs: Any) -> Any:
+    """Load the optional A* routing integration when requested."""
+    require_module("doroutes", extra="routing")
+    from doroutes.bundles import add_bundle_astar as route
+
+    return route(*args, **kwargs)
+
+
+def route_bundle_3d(*args: Any, **kwargs: Any) -> Any:
+    """Load the optional multilayer routing integration when requested."""
+    require_module("doroutes", extra="routing")
+    from gpdk.routing_3d import route_bundle_3d as route
+
+    return route(*args, **kwargs)
+
 
 route_single = partial(gf.routing.route_single, cross_section="strip")
 route_bundle = partial(gf.routing.route_bundle, cross_section="strip")
@@ -101,8 +117,8 @@ def route_bundle_playdough(
     etc.) are extracted from ``kwargs`` and passed to ``router.finetune()``.
     If none are present, only manhattan initialization runs.
     """
+    pld = require_module("playdough", extra="routing")
     import jax
-    import playdough as pld
 
     jax.config.update("jax_enable_x64", False)
     pld.config.BACKEND = "hlo"
