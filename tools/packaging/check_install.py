@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata as md
 import json
 import sys
+import warnings
 from importlib import import_module
 from pathlib import Path
 
@@ -18,7 +19,15 @@ def main():
         "--sources", action="store_true", help="Check JAX-free Python model sources"
     )
     args = parser.parse_args()
-    import gpdk
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", UserWarning)
+        import gpdk
+    model_warnings = [w for w in caught if "PDK.models is empty" in str(w.message)]
+    if args.sources:
+        assert len(model_warnings) == 1
+        assert "gpdk-py-models[jax]" in str(model_warnings[0].message)
+    else:
+        assert not model_warnings
     from gpdk.routing_strategies import add_bundle_astar
 
     assert Path(gpdk.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())

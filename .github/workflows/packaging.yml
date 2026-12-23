@@ -24,6 +24,12 @@ jobs:
           python -m build --outdir dist
           python -m build --outdir dist packages/gpdk
           python -m build --outdir dist packages/gpdk-py-models
+      - name: Check JAX-free model sources and installation guidance
+        run: |
+          python -m venv source-consumer
+          source-consumer/bin/python -m pip install dist/gpdk_core-*.whl dist/gpdk_py_models-*.whl
+          source-consumer/bin/python -m pip check
+          source-consumer/bin/python -I tools/packaging/check_install.py --sources
       - name: Check full models and exclusive file ownership
         run: |
           python -m venv consumer

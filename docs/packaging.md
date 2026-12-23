@@ -31,7 +31,9 @@ python -I tools/packaging/check_install.py --sources --va
 ```
 
 The core PDK stays usable with an empty Python model registry when source models
-are present without JAX/SAX. Frosdi consumers locate sources through distribution
+are present without JAX, SAX or jaxtyping. A warning points to
+`gpdk-py-models[jax]` when execution dependencies are missing. Frosdi consumers
+locate sources through distribution
 metadata without importing `gpdk_py_models`; see the
 [model package guide](../packages/gpdk-py-models/README.md). GPDK does not depend
 on Frosdi or install a JAX shim. Capture support is qualified separately against
@@ -100,29 +102,3 @@ If a direct upgrade already damaged core, reinstall `gpdk-core==0.0.4` with
 `python -m pip install --force-reinstall gpdk-core==0.0.4`, then run `pip check`.
 The analogous BOSDI ownership transfer requires removing old `bosdi` before
 installing `bosdi==0.1.13`; its numerical JAX bounds are unchanged.
-
-## Frosdi trial, 22 December 2026
-
-Clean Python 3.12.14 Linux installs of the patched core and Python-source wheels
-resolve without JAX/JAXlib, SAX, jaxtyping or Circulax. Installed layout builds,
-source/data discovery and dependency checks pass. CircuitSim's authoring-only
-wheel at `8fc7dfc6fca9d6411c38e15e3365a3dfc5c2e7bd` also installs without these
-packages, and a bounded JAX/SAX source-capture control succeeds.
-
-GPDK now owns the five analytical model functions previously imported from
-`sax.models`, with the upstream Apache-2.0 license and attribution preserved.
-The waveguide, passive-component and grating source modules load those local
-laws without importing the registry/lookup-table package initializer.
-
-The installed-wheel Frosdi regression captures and compiles twelve analytical
-entry points, evaluates their native F/Q at three wavelengths, and checks their
-local state Jacobians against finite differences. Actual JAX/JAXlib/SAX/Circulax
-imports are blocked throughout. Separate reference tests compare all five
-ported laws against SAX 0.18.2 for scalar/vector inputs and nondefault settings,
-and check ordinary JAX JIT/derivative behavior. The scalar MMI normalization
-is deliberately retained; see the [model guide](../packages/gpdk-py-models/README.md).
-
-These are native Linux Frosdi model-expression checks, not a new whole-circuit
-CircuitSim or browser qualification. Table-based couplers and active-model
-capture remain separately tracked in
-[CircuitSim #464](https://github.com/doplaydo/gdsf-circuitsim/issues/464).
