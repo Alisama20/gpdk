@@ -1,1 +1,0 @@
-Add `gpdk.from_yaml`, which reads a `.pic.yml` schematic inside `gf.build(tech=gpdk.TECH)` with the PDK's routing strategies. It works around gdsfactory issue 5199 ("instance has no realization"); remove it when that is fixed upstream.

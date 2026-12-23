@@ -1,1 +1,0 @@
-Add a hand-written `pack_doe` cell (gdsfactory 10 only has a stub of that name). It packs a DOE with `gf.pack`, a shelf packer, so the layout of a DOE of several shapes differs from gdsfactory 9's rectpack; children, ports and spacing are kept.

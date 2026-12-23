@@ -163,7 +163,7 @@ def _flatten(d, prefix="") -> dict:
     if isinstance(d, dict):
         for k, v in d.items():
             out.update(_flatten(v, f"{prefix}{k}."))
-    elif isinstance(d, (list, tuple)):
+    elif isinstance(d, list | tuple):
         for i, v in enumerate(d):
             out.update(_flatten(v, f"{prefix}{i}."))
     else:
@@ -183,7 +183,7 @@ def settings_diff(ref: dict, run: dict) -> dict:
         if ignore(k):
             continue
         x, y = a[k], b[k]
-        if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+        if isinstance(x, int | float) and isinstance(y, int | float):
             if not math.isclose(x, y, rel_tol=1e-9, abs_tol=1e-12):
                 diff.append(f"{k}: {x} -> {y}")
         elif x != y:
