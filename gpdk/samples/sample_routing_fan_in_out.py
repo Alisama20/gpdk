@@ -6,10 +6,10 @@ for the bundle backbone, including obstacles in the routing channel.
 
 from functools import partial
 
-import doroutes as dr
 import gdsfactory as gf
 import numpy as np
 
+from gpdk._optional import require_module
 from gpdk.cells.mmis import mmi
 
 
@@ -21,6 +21,7 @@ def sample_routing_fan_in_out() -> gf.Component:
     route connects the bundle backbones while avoiding obstacles on
     the WG layer.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame2(transition=("e", "w"), add_frame=True)
     c.add_ports(ref)

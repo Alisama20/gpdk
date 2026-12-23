@@ -7,10 +7,10 @@ route_bundle and add_bundle_astar with manhattan fan-in.
 
 from functools import partial
 
-import doroutes as dr
 import gdsfactory as gf
 
 from gpdk import PDK
+from gpdk._optional import require_module
 
 NUM_PORTS = 5
 SRC_PITCH = 200
@@ -54,6 +54,7 @@ def sample_routing_bundle_comparison_gf() -> gf.Component:
 @gf.cell(tags=["routing"])
 def sample_routing_bundle_comparison_manhattan() -> gf.Component:
     """A* bundle with default manhattan fan-in (5 ports)."""
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     pad = PDK.get_component("pad")
     top = c.add_ref(

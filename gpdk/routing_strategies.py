@@ -12,8 +12,18 @@ from typing import Any, Protocol
 
 import gdsfactory as gf
 
+from gpdk._optional import require_module
 from gpdk.cells.bends import bend_s as _bend_s
 from gpdk.tech import ROUTING_STRATEGY_NAMES, support_nets
+
+
+def add_bundle_astar(*args: Any, **kwargs: Any) -> Any:
+    """Load the optional A* routing integration when requested."""
+    require_module("doroutes", extra="routing")
+    from doroutes.bundles import add_bundle_astar as route
+
+    return route(*args, **kwargs)
+
 
 route_single = partial(gf.routing.route_single, cross_section="strip")
 _route_bundle = partial(gf.routing.route_bundle, cross_section="strip")
@@ -86,8 +96,6 @@ route_bundle_sbend_metal3 = support_nets(
 # are imported on first call, so ``import gpdk`` works without them.
 def _route_astar(*args: Any, **kwargs: Any) -> Any:
     """Route a bundle with the doroutes A* router on the ``WG`` layer."""
-    from doroutes.bundles import add_bundle_astar
-
     defaults: dict[str, Any] = {
         "layers": ["WG"],
         "bend": "bend_euler",
@@ -103,8 +111,6 @@ route_astar = support_nets(_route_astar)
 
 def _route_astar_metal3(*args: Any, **kwargs: Any) -> Any:
     """Route a bundle with the doroutes A* router on the ``M3`` layer."""
-    from doroutes.bundles import add_bundle_astar
-
     defaults: dict[str, Any] = {
         "layers": ["M3"],
         "bend": "wire_corner",
@@ -120,6 +126,7 @@ route_astar_metal3 = support_nets(_route_astar_metal3)
 
 def _route_bundle_3d(*args: Any, **kwargs: Any) -> Any:
     """Route a multi-layer electrical bundle (see ``gpdk.routing_3d``)."""
+    require_module("doroutes", extra="routing")
     from gpdk.routing_3d import route_bundle_3d as _impl
 
     return _impl(*args, **kwargs)
@@ -144,8 +151,8 @@ def _route_bundle_playdough(
     etc.) are extracted from ``kwargs`` and passed to ``router.finetune()``.
     If none are present, only manhattan initialization runs.
     """
+    pld = require_module("playdough", extra="routing")
     import jax
-    import playdough as pld
 
     jax.config.update("jax_enable_x64", False)
     pld.config.BACKEND = "hlo"

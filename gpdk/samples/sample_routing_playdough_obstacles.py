@@ -19,9 +19,8 @@ obstacle, and watch the routes update.
 from __future__ import annotations
 
 import gdsfactory as gf
-import jax
-import playdough as pld
 
+from gpdk._optional import require_module
 from gpdk.routing_strategies import route_bundle_playdough
 
 _CONFIGURED = False
@@ -29,6 +28,8 @@ _CONFIGURED = False
 
 def _ensure_configured() -> None:
     global _CONFIGURED  # noqa: PLW0603
+    pld = require_module("playdough", extra="routing")
+    jax = require_module("jax", extra="routing")
     if _CONFIGURED:
         return
     jax.config.update("jax_enable_x64", False)

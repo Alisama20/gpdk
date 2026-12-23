@@ -5,9 +5,9 @@ arrays, with fan-in, A* search, and fan-out stages. Useful when
 the exact path shape doesn't matter as long as it avoids obstacles.
 """
 
-import doroutes as dr
 import gdsfactory as gf
 
+from gpdk._optional import require_module
 from gpdk.cells.mmis import mmi
 
 
@@ -19,6 +19,7 @@ def sample_routing_astar_bundle_inline() -> gf.Component:
     dropped into the routing channel as obstacles that A* must
     weave around while keeping the bundle intact.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame2(transition="ew", add_frame=True)
     c.add_ports(ref)
@@ -49,6 +50,7 @@ def sample_routing_astar_bundle_corner() -> gf.Component:
     other, so the bundle has to make a corner turn. The bundle's
     effective radius scales with port count and spacing.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
     ref = c << dr.pcells.fanout_frame3(transition="ew")
     c.add_ports(ref)

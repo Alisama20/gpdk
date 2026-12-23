@@ -5,8 +5,9 @@ of explicit corner points in absolute coordinates. Useful for keeping
 a waveguide inside a routing channel or matching a specific floorplan.
 """
 
-import doroutes as dr
 import gdsfactory as gf
+
+from gpdk._optional import require_module
 
 
 @gf.cell(tags=["routing"])
@@ -16,6 +17,7 @@ def sample_routing_corners() -> gf.Component:
     Routes between two straights through four corners: east, north,
     west, then south to the destination.
     """
+    dr = require_module("doroutes", extra="routing")
     c = gf.Component()
 
     wg_in = c << gf.c.straight(length=1, width=1)

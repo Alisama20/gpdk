@@ -21,11 +21,10 @@ Shared routing helpers (``route_heaters_to_pads``, ``Column``,
 from __future__ import annotations
 
 import gdsfactory as gf
-import jax
-import playdough as pld
 from gdsfactory.typings import ComponentSpec, LayerSpec
 
 from gpdk import cells
+from gpdk._optional import require_module
 from gpdk.samples._die_layout_common import (
     _SHELF_HI,
     _SHELF_LO,
@@ -45,6 +44,8 @@ def _ensure_configured() -> None:
     playdough route is actually built, so importing this module does not
     change global jax precision for other users.
     """
+    pld = require_module("playdough", extra="routing")
+    jax = require_module("jax", extra="routing")
     global _CONFIGURED  # noqa: PLW0603
     if _CONFIGURED:
         return
@@ -151,6 +152,7 @@ def _route_tree_optical(
     minimum — there is plenty of clearance between tree columns, and
     small-radius corners read as kinks at layout scale).
     """
+    pld = require_module("playdough", extra="routing")
     _ensure_configured()
     xs = gf.get_cross_section("strip").copy(radius=radius, radius_min=radius / 2)
     for level, parents in enumerate(mzi_refs[:-1]):

@@ -3,6 +3,7 @@
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
+from importlib.util import find_spec
 from typing import Any
 
 import gdsfactory as gf
@@ -14,13 +15,12 @@ from gpdk import (
     _schematic,  # noqa: F401  # registers cell metadata annotations
     cells,
     config,
-    models,
     tech,
 )
 from gpdk._from_yaml import from_yaml
+from gpdk._optional import require_module
 from gpdk.config import PATH
 from gpdk.material_cards import MATERIAL_CARDS
-from gpdk.models import declarations as _model_declarations  # noqa: F401
 from gpdk.routing_strategies import routing_strategies
 from gpdk.simulation_settings import materials_index
 from gpdk.tech import (
@@ -33,7 +33,11 @@ from gpdk.tech import (
     cross_sections,
 )
 
-__version__ = "0.0.3"
+if find_spec("gpdk_py_models") is not None:
+    # Importing it declares the models, which is how ``gf.models()`` finds them.
+    from gpdk.models import declarations as _model_declarations  # noqa: F401
+
+__version__ = "0.0.4"
 
 # Every cell of ``gpdk.cells`` and, apart, those of ``gpdk.cells.containers`` (which are
 # among the first too), by leaf name.
@@ -78,10 +82,11 @@ class GpdkKit:
 
     @property
     def models(self) -> dict[str, Callable[..., Any]]:
-        """The SAX models by cell name, a new dict on each access."""
-        from gpdk.models import get_models
+        """The SAX models by cell name, a new dict on each access.
 
-        return get_models()
+        Empty when ``gpdk-py-models`` is not installed.
+        """
+        return get_models() if find_spec("gpdk_py_models") is not None else {}
 
     @property
     def name(self) -> str:
@@ -170,6 +175,20 @@ class GpdkKit:
         discovered from the calling package). Kept so that ``gpdk.PDK.activate()``
         in code written for gdsfactory 9 keeps running.
         """
+
+
+def get_models() -> dict:
+    """Return Python circuit models, requiring the optional model distribution."""
+    return require_module("gpdk_py_models", extra="models").get_models()
+
+
+def __getattr__(name: str) -> Any:
+    if name == "models":
+        require_module("gpdk_py_models", extra="models")
+        from importlib import import_module
+
+        return import_module("gpdk.models")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 @lru_cache
