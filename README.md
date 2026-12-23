@@ -25,8 +25,9 @@ pip check
 technology. Its base runtime dependency closure excludes JAX/JAXlib, SAX and
 Circulax. `gpdk` is a dependency aggregate and installs no `gpdk/` files.
 `gpdk-py-models` owns `gpdk_py_models`; existing `gpdk.models` imports and full
-PDK model registration are preserved when that distribution is installed.
-A core-only PDK has an empty Python model registry. Requesting Python models
+PDK model registration are preserved when its `[jax]` dependencies are installed.
+Installing only model sources leaves the core PDK model registry empty.
+Requesting Python models
 or optional routing without their dependencies raises installation guidance.
 `gpdk-core[models]`, `[routing]` and `[plugins]` opt into those integrations.
 
@@ -67,10 +68,14 @@ that a matching optical model is available for that solver.
 
 ## Circuit models without layout tools
 
-`gpdk-py-models` provides the SAX models and their lookup data independently of
-layout tools. Import it as `gpdk_py_models`. Install `gpdk-py-models[active]` for
-its Circulax active models. GPDK includes the Python package by default and
-keeps the existing `gpdk.models` imports as compatibility exports.
+`gpdk-py-models` provides Python model sources and lookup data without JAX or
+layout tools, for source-capture consumers such as Frosdi. Install
+`gpdk-py-models[jax]` for ordinary `import gpdk_py_models` and SAX execution,
+or `gpdk-py-models[active]` for its Circulax active models. GPDK includes the Python package by default and
+keeps the existing `gpdk.models` imports as compatibility exports. The analytical
+waveguide/MMI/grating/crossing laws live in GPDK; their installed sources can
+be captured through Frosdi without installing JAX or SAX. See the
+[model package guide](packages/gpdk-py-models/README.md).
 
 `gpdk-va-models` provides the [Verilog-A sources and precompiled OSDI models](packages/gpdk-va-models/README.md).
 Install it on its own for simulation, or select `gpdk[verilog-a]` alongside

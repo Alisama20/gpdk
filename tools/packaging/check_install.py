@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata as md
 import json
 import sys
+import warnings
 from importlib import import_module
 from pathlib import Path
 
@@ -14,8 +15,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--va", action="store_true")
+    parser.add_argument(
+        "--sources", action="store_true", help="Check JAX-free Python model sources"
+    )
     args = parser.parse_args()
-    import gpdk
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", UserWarning)
+        import gpdk
+    model_warnings = [w for w in caught if "PDK.models is empty" in str(w.message)]
+    if args.sources:
+        assert len(model_warnings) == 1
+        assert "gpdk-py-models[jax]" in str(model_warnings[0].message)
+    else:
+        assert not model_warnings
     from gpdk.routing_strategies import add_bundle_astar
 
     assert Path(gpdk.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
@@ -25,7 +37,7 @@ def main():
     assert len(gpdk.PDK.cells) > 100
     for name in ("straight", "bend_euler", "mmi1x2"):
         assert len(gpdk.PDK.cells[name]().ports) >= 2
-    forbidden = {"jax", "jaxlib", "sax", "circulax"}
+    forbidden = {"jax", "jaxlib", "jaxtyping", "sax", "circulax"}
     installed = {d.metadata["Name"].lower() for d in md.distributions()}
     if args.full:
         import gpdk_py_models
@@ -38,6 +50,24 @@ def main():
         assert straight(length=10)
     else:
         assert not forbidden & installed
+        assert not gpdk.PDK.models
+        if args.sources:
+            distribution = md.distribution("gpdk-py-models")
+            sources = {str(file): file for file in distribution.files or []}
+            for name in (
+                "__init__.py",
+                "waveguides.py",
+                "_sax_models.py",
+                "passive.py",
+                "LICENSE-SAX",
+                "couplers.py",
+                "active.py",
+                "directional_coupler_strip.nc",
+                "coupler_racetrack_strip.nc",
+            ):
+                file = sources[f"gpdk_py_models/{name}"]
+                assert file.locate().is_file(), name
+                assert file.locate().stat().st_size, name
         assert not (forbidden | {"gpdk_py_models", "gpdk.models"}) & sys.modules.keys()
         samples = [
             import_module(f"gpdk.samples.{name}")

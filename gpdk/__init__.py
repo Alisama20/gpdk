@@ -1,5 +1,6 @@
 """Generic PDK for gdsfactory."""
 
+import warnings
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -33,7 +34,15 @@ from gpdk.tech import (
     cross_sections,
 )
 
-if find_spec("gpdk_py_models") is not None:
+_MODEL_EXECUTION_MODULES = ("jax", "sax", "jaxtyping")
+
+
+def _missing_model_modules() -> list[str]:
+    """The modules that run the Python models and are not installed."""
+    return [name for name in _MODEL_EXECUTION_MODULES if find_spec(name) is None]
+
+
+if find_spec("gpdk_py_models") is not None and not _missing_model_modules():
     # Importing it declares the models, which is how ``gf.models()`` finds them.
     from gpdk.models import declarations as _model_declarations  # noqa: F401
 
@@ -84,9 +93,11 @@ class GpdkKit:
     def models(self) -> dict[str, Callable[..., Any]]:
         """The SAX models by cell name, a new dict on each access.
 
-        Empty when ``gpdk-py-models`` is not installed.
+        Empty when ``gpdk-py-models``, or what runs its models, is not installed.
         """
-        return get_models() if find_spec("gpdk_py_models") is not None else {}
+        if find_spec("gpdk_py_models") is None or _missing_model_modules():
+            return {}
+        return get_models()
 
     @property
     def name(self) -> str:
@@ -179,6 +190,8 @@ class GpdkKit:
 
 def get_models() -> dict:
     """Return Python circuit models, requiring the optional model distribution."""
+    for name in _MODEL_EXECUTION_MODULES:
+        require_module(name, extra="models")
     return require_module("gpdk_py_models", extra="models").get_models()
 
 
@@ -198,8 +211,18 @@ def get_pdk() -> GpdkKit:
     ``cells`` holds every cell of ``gpdk.cells`` by leaf name, ``containers`` those of
     ``gpdk.cells.containers``. ``models`` is not a field: gdsfactory 10 declares models
     with ``@gf.model``, which ``gpdk.models.declarations`` does for every model of
-    ``gpdk_py_models``.
+    ``gpdk_py_models``. It warns once when the model sources are installed without
+    what runs them.
     """
+    missing = _missing_model_modules()
+    if missing and find_spec("gpdk_py_models") is not None:
+        warnings.warn(
+            "Python model sources are installed, but PDK.models is empty because "
+            f"execution dependencies are missing: {', '.join(missing)}. "
+            "Install 'gpdk-py-models[jax]' to enable Python model execution.",
+            UserWarning,
+            stacklevel=2,
+        )
     return GpdkKit(
         tech=TECH,
         cells=_cells,
