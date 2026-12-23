@@ -27,7 +27,7 @@ def main():
     args = parser.parse_args()
     wheels = args.wheels.resolve()
     with tempfile.TemporaryDirectory(prefix="gpdk-wheel-contract-") as temporary:
-        for name in ("light", "full"):
+        for name in ("light", "sources", "full"):
             environment = Path(temporary) / name
             venv.EnvBuilder(with_pip=True).create(environment)
             python = environment / (
@@ -37,14 +37,18 @@ def main():
             if name == "full" and args.previous:
                 run(*pip, "install", f"gpdk=={args.previous}")
                 run(*pip, "uninstall", "-y", "gpdk")
-            packages = (
-                (f"gpdk-core=={VERSION}", f"gpdk-va-models=={VERSION}")
-                if name == "light"
-                else (f"gpdk[active,verilog-a]=={VERSION}",)
-            )
+            packages = [f"gpdk-core=={VERSION}", f"gpdk-va-models=={VERSION}"]
+            if name == "full":
+                packages = [f"gpdk[active,verilog-a]=={VERSION}"]
+            elif name == "sources":
+                packages.append(f"gpdk-py-models=={VERSION}")
             run(*pip, "install", "--find-links", wheels, *packages)
             run(*pip, "check")
-            flags = ("--va",) if name == "light" else ("--full", "--va")
+            flags = {
+                "light": ("--va",),
+                "sources": ("--sources", "--va"),
+                "full": ("--full", "--va"),
+            }[name]
             run(python, "-I", ROOT / "tools/packaging/check_install.py", *flags)
             if name == "full":
                 run(

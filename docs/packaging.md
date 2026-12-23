@@ -15,6 +15,30 @@ requests. playdough 0.6.6 in the development lock requires JAX and belongs only 
 the full aggregate. No dependency suppression flags or resolver overrides
 are part of the supported installation.
 
+## Python sources without JAX
+
+`gpdk-py-models` base dependencies are NumPy, xarray and SciPy. JAX, SAX and
+jaxtyping belong to its `[jax]` extra; `[active]` includes that execution stack
+and Circulax. The full `gpdk` aggregate and `gpdk-core[models]` explicitly select
+`gpdk-py-models[jax]`, preserving ordinary model execution and registration.
+
+For source capture alongside layout and compiled models, install:
+
+```sh
+python -m pip install gpdk-core==0.0.4 gpdk-va-models==0.0.4 gpdk-py-models==0.0.4
+python -m pip check
+python -I tools/packaging/check_install.py --sources --va
+```
+
+The core PDK stays usable with an empty Python model registry when source models
+are present without JAX, SAX or jaxtyping. A warning points to
+`gpdk-py-models[jax]` when execution dependencies are missing. Frosdi consumers
+locate sources through distribution
+metadata without importing `gpdk_py_models`; see the
+[model package guide](../packages/gpdk-py-models/README.md). GPDK does not depend
+on Frosdi or install a JAX shim. Capture support is qualified separately against
+the consuming adapter; installation alone makes no capture or simulation claim.
+
 ## Build and verify
 
 ```sh

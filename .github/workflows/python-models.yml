@@ -32,7 +32,9 @@ jobs:
       - name: Test installed models without layout dependencies
         run: |
           python -m venv build/python-consumer
-          build/python-consumer/bin/python -m pip install python-wheels/*.whl
+          for wheel in python-wheels/*.whl; do
+            build/python-consumer/bin/python -m pip install "$wheel[jax]"
+          done
           build/python-consumer/bin/python -I -m unittest discover -s packages/gpdk-py-models/tests -v
       - name: Test the optional active models
         run: |

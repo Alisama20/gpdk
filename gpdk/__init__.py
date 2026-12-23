@@ -1,5 +1,6 @@
 """Generic PDK for gdsfactory."""
 
+import warnings
 from functools import lru_cache
 from importlib.util import find_spec
 from typing import Any
@@ -38,6 +39,7 @@ _cells = {name: cell for name, cell in _cells.items() if name not in _containers
 
 
 _material_cards_adapter = TypeAdapter(dict[str, MaterialCard])
+_MODEL_EXECUTION_MODULES = ("jax", "sax", "jaxtyping")
 
 
 class _MaterialCardPdk(Pdk):
@@ -54,6 +56,8 @@ class _MaterialCardPdk(Pdk):
 
 def get_models() -> dict:
     """Return Python circuit models, requiring the optional model distribution."""
+    for name in _MODEL_EXECUTION_MODULES:
+        require_module(name, extra="models")
     return require_module("gpdk_py_models", extra="models").get_models()
 
 
@@ -69,6 +73,19 @@ def __getattr__(name: str) -> Any:
 @lru_cache
 def get_pdk() -> _MaterialCardPdk:
     """Return the generic PDK."""
+    models = {}
+    if find_spec("gpdk_py_models") is not None:
+        missing = [name for name in _MODEL_EXECUTION_MODULES if find_spec(name) is None]
+        if missing:
+            warnings.warn(
+                "Python model sources are installed, but PDK.models is empty because "
+                f"execution dependencies are missing: {', '.join(missing)}. "
+                "Install 'gpdk-py-models[jax]' to enable Python model execution.",
+                UserWarning,
+                stacklevel=2,
+            )
+        else:
+            models = get_models()
     return _MaterialCardPdk(
         name="gpdk",
         version=__version__,
@@ -84,7 +101,7 @@ def get_pdk() -> _MaterialCardPdk:
         constants=GenericConstants(),
         connectivity=LAYER_CONNECTIVITY,
         routing_strategies=routing_strategies,
-        models=get_models() if find_spec("gpdk_py_models") is not None else {},
+        models=models,
     )
 
 

@@ -5,7 +5,7 @@ requires = ["setuptools>=77"]
 [project]
 dependencies = [
   "gpdk-core==0.0.4",
-  "gpdk-py-models==0.0.4",
+  "gpdk-py-models[jax]==0.0.4",
   "gplugins~=2.1.0",
   "doroutes>=1.5,<1.7",
   "playdough>=0.5.2,<0.7.0"
