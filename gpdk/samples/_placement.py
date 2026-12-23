@@ -165,6 +165,17 @@ def set_transform(inst: gf.Instance, tf: Tf) -> None:
     transform(inst, tf * Tf.of_instance(inst).inverted())
 
 
+def place_apart(inst: gf.Instance, port: str, target: gf.Port, x: float) -> None:
+    """Turn ``inst`` so ``port`` faces ``target`` and leave it ``x`` um away from it.
+
+    ``connect`` followed by ``movex`` gives the same place, but gdsfactory 10 records
+    the connection, and the netlist keeps it after the move.
+    """
+    facing = Tf(rot=2) * Tf.of_port(inst.ports[port]).inverted()
+    towards = Tf(_quarter_turns(target.orientation), False, *target.center)
+    set_transform(inst, Tf(x=x) * towards * facing * Tf.of_instance(inst))
+
+
 def inst_box(inst: gf.Instance, layer: gf.typings.LayerSpec | None = None) -> Box:
     """Bounding box of an instance in its parent's coordinates (``Instance.dbbox``).
 

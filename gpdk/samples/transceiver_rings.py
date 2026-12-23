@@ -27,6 +27,7 @@ from gpdk.samples._placement import (
     comp_box,
     finish_steps,
     inst_box,
+    place_apart,
     set_transform,
     straights_length,
     transform,
@@ -521,10 +522,9 @@ def transceiver_rings(fill: bool = False) -> gf.Component:
         )
         lbin_spl = c << mmi1x2()
         lbin_spl.name = f"LBIN_SPL_{i}"
-        lbin_spl.connect("o1", lb_sw.ports["o3"])
 
         # comment out for error in connectivity
-        lbin_spl.movex(-100)
+        place_apart(lbin_spl, "o1", lb_sw.ports["o3"], x=-100)
         route_bundle([lbin_spl.ports["o1"]], [lb_sw.ports["o3"]])
         # comment out
 
@@ -615,8 +615,7 @@ def transceiver_rings(fill: bool = False) -> gf.Component:
         if i > 0:
             lb_coarse_mpd = c << flat_det()
             lb_coarse_mpd.name = f"LB_COARSE_MPD_{i}"
-            lb_coarse_mpd.connect("o1", coarse_amzi, "o4", allow_width_mismatch=True)
-            lb_coarse_mpd.movex(1250)
+            place_apart(lb_coarse_mpd, "o1", coarse_amzi.ports["o4"], x=1250)
             route_bundle(
                 [coarse_amzi.ports["o4"]],
                 [lb_coarse_mpd.ports["o1"]],
