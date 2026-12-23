@@ -7,7 +7,7 @@ requires = ["flit_core>=3.2,<5"]
 [dependency-groups]
 dev = [
   # Not the full gpdk: it brings doroutes and playdough, which do not run on gdsfactory 10 yet.
-  "gpdk-py-models==0.0.4",
+  "gpdk-py-models[jax]==0.0.4",
   "ruff>=0.16.5"
 ]
 

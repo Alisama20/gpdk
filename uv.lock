@@ -724,7 +724,7 @@ verilog-a = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "gpdk-py-models" },
+    { name = "gpdk-py-models", extra = ["jax"] },
     { name = "ruff" },
 ]
 
@@ -773,7 +773,7 @@ provides-extras = ["active", "dev", "docs", "femwell", "klayout", "models", "plu
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "gpdk-py-models", editable = "packages/gpdk-py-models" },
+    { name = "gpdk-py-models", extras = ["jax"], editable = "packages/gpdk-py-models" },
     { name = "ruff", specifier = ">=0.16.5" },
 ]
 
